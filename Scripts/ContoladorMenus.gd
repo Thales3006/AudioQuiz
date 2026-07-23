@@ -6,8 +6,7 @@ extends Node
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	pass
-	add_child(load("res://Scenes/Title.tscn").instantiate())
-	#add_child(load("res://Scenes/MainMenu.tscn").instance())
+	add_child(load("res://Scenes/MainMenu.tscn").instantiate())
 
 func loadQuizes():
 	pass
