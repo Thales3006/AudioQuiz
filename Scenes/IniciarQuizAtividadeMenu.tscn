@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3 uid="uid://7or0bhk5fwof"]
+[gd_scene load_steps=10 format=3 uid="uid://7or0bhk5fwof"]
 
 [ext_resource type="PackedScene" uid="uid://dbii1g5napm1a" path="res://Scenes/MenuBase.tscn" id="1_jnwmn"]
 [ext_resource type="Texture2D" uid="uid://be5kwfkxp40l4" path="res://Assets/Elementos/7_0002_Group-6.png" id="2_61ud5"]
@@ -6,6 +6,16 @@
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_jbixl"]
 load_path = "res://.godot/imported/7_0002_Group-6.png-a01a6d1bc1195b0839e91341a65fe55c.ctex"
+
+[sub_resource type="GDScript" id="GDScript_root_ctx"]
+script/source = "extends Control
+
+func _ready():
+	call_deferred(\"_announce\")
+
+func _announce():
+	get_tree().get_root().get_child(0).get_node(\"ControladorAudio\").say(\"Seleção atual: Iniciar quiz.\")
+"
 
 [sub_resource type="GDScript" id="GDScript_vb36b"]
 script/source = "extends TextureButton
@@ -29,7 +39,7 @@ func _ready():
 func _on_TextureButton_pressed():
 	print_debug(\"pressed\")
 	self.modulate = Color(0.615686, 0.615686, 0.486275)
-	get_tree().get_root().get_child(0).get_node(\"ControladorAudio\").say(\"iniciar quiz\")
+	get_tree().get_root().get_child(0).get_node(\"ControladorAudio\").say(\"Selecionado: Iniciar atividade\")
 	get_tree().get_root().get_child(0).get_node(\"ControladorMenus\").add_child(load(\"res://Scenes/SelecaoAtividadeMenu.tscn\").instantiate())
 	get_tree().get_root().get_child(0).get_node(\"ControladorMenus\").get_node(\"IniciarQuizAtividadeMenu\").queue_free()
 
@@ -44,7 +54,7 @@ func _on_TextureButton_button_up():
 
 func _on_TextureButton_focus_entered():
 	self.modulate = Color(0.160784, 0.878431, 0.235294)
-	get_tree().get_root().get_child(0).get_node(\"ControladorAudio\").say(\"iniciar quiz\")
+	get_tree().get_root().get_child(0).get_node(\"ControladorAudio\").say(\"Iniciar atividade\")
 
 
 func _on_TextureButton_focus_exited():
@@ -62,8 +72,7 @@ script/source = "extends TextureButton
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
-	self.grab_focus()
-	pass # Replace with function body.
+	call_deferred(\"grab_focus\")
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -74,7 +83,7 @@ func _ready():
 func _on_TextureButton_pressed():
 	print_debug(\"pressed\")
 	self.modulate = Color(0.615686, 0.615686, 0.486275)
-	get_tree().get_root().get_child(0).get_node(\"ControladorAudio\").say(\"iniciar quiz\")
+	get_tree().get_root().get_child(0).get_node(\"ControladorAudio\").say(\"Selecionado: Iniciar quiz\")
 	get_tree().get_root().get_child(0).get_node(\"ControladorMenus\").add_child(load(\"res://Scenes/SelecaoQuizMenu.tscn\").instantiate())
 	get_tree().get_root().get_child(0).get_node(\"ControladorMenus\").get_node(\"IniciarQuizAtividadeMenu\").queue_free()
 
@@ -85,11 +94,11 @@ func _on_TextureButton_button_down():
 
 func _on_TextureButton_button_up():
 	self.modulate = Color(1, 1, 1)
-	
-	
+
+
 func _on_TextureButton_focus_entered():
 	self.modulate = Color(0.160784, 0.878431, 0.235294)
-	get_tree().get_root().get_child(0).get_node(\"ControladorAudio\").say(\"iniciar quiz\")
+	get_tree().get_root().get_child(0).get_node(\"ControladorAudio\").say(\"Iniciar quiz\")
 
 
 func _on_TextureButton_focus_exited():
@@ -122,7 +131,7 @@ func _on_Voltar_pressed():
 	print_debug(\"pressed\")
 	self.modulate = Color(0.615686, 0.615686, 0.486275)
 	print(\"entrar menu principal\")
-	get_tree().get_root().get_child(0).get_node(\"ControladorAudio\").say(\"retornar ao menu principal\")
+	get_tree().get_root().get_child(0).get_node(\"ControladorAudio\").say(\"Selecionado: Voltar\")
 	get_tree().get_root().get_child(0).get_node(\"ControladorMenus\").add_child(load(\"res://Scenes/MainMenu.tscn\").instantiate())
 	get_tree().get_root().get_child(0).get_node(\"ControladorMenus\").get_node(\"IniciarQuizAtividadeMenu\").queue_free()
 
@@ -137,7 +146,7 @@ func _on_Voltar_button_up():
 
 func _on_Voltar_focus_entered():
 	self.modulate = Color(0.160784, 0.878431, 0.235294)
-	get_tree().get_root().get_child(0).get_node(\"ControladorAudio\").say(\"retornar ao menu principal\")
+	get_tree().get_root().get_child(0).get_node(\"ControladorAudio\").say(\"Voltar\")
 
 
 func _on_Voltar_focus_exited():
@@ -145,6 +154,7 @@ func _on_Voltar_focus_exited():
 "
 
 [node name="IniciarQuizAtividadeMenu" instance=ExtResource("1_jnwmn")]
+script = SubResource("GDScript_root_ctx")
 
 [node name="IniciarAtividadeBotao" type="TextureButton" parent="." index="1"]
 layout_mode = 1
@@ -153,6 +163,8 @@ anchor_left = 0.127
 anchor_top = 0.375
 anchor_right = 0.437
 anchor_bottom = 0.549
+focus_neighbor_top = NodePath("../Voltar")
+focus_neighbor_bottom = NodePath("../IniciarQuizBotao")
 offset_left = -0.559998
 offset_top = -3.05176e-05
 offset_right = -0.359985
@@ -199,6 +211,8 @@ anchor_left = 0.559
 anchor_top = 0.375
 anchor_right = 0.869
 anchor_bottom = 0.549
+focus_neighbor_top = NodePath("../IniciarAtividadeBotao")
+focus_neighbor_bottom = NodePath("../Voltar")
 offset_left = -0.52002
 offset_top = -3.05176e-05
 offset_right = -0.320068
@@ -242,6 +256,8 @@ text = "[center]Iniciar[/center]
 layout_mode = 1
 anchors_preset = -1
 anchor_top = 0.81
+focus_neighbor_top = NodePath("../IniciarQuizBotao")
+focus_neighbor_bottom = NodePath("../IniciarAtividadeBotao")
 anchor_right = 1.0
 anchor_bottom = 0.964
 offset_top = -0.200073
@@ -255,6 +271,8 @@ script = SubResource("GDScript_4n5cy")
 
 [connection signal="button_down" from="IniciarAtividadeBotao" to="IniciarAtividadeBotao" method="_on_TextureButton_button_down"]
 [connection signal="button_up" from="IniciarAtividadeBotao" to="IniciarAtividadeBotao" method="_on_TextureButton_button_up"]
+[connection signal="focus_entered" from="IniciarAtividadeBotao" to="IniciarAtividadeBotao" method="_on_TextureButton_focus_entered"]
+[connection signal="focus_exited" from="IniciarAtividadeBotao" to="IniciarAtividadeBotao" method="_on_TextureButton_focus_exited"]
 [connection signal="pressed" from="IniciarAtividadeBotao" to="IniciarAtividadeBotao" method="_on_TextureButton_pressed"]
 [connection signal="button_down" from="IniciarQuizBotao" to="IniciarQuizBotao" method="_on_TextureButton_button_down"]
 [connection signal="button_up" from="IniciarQuizBotao" to="IniciarQuizBotao" method="_on_TextureButton_button_up"]

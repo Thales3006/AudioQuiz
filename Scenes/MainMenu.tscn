@@ -34,7 +34,7 @@ func _ready():
 func _on_Iniciar_pressed():
 	print_debug(\"pressed\")
 	self.modulate = Color(0.615686, 0.615686, 0.486275)
-	get_tree().get_root().get_child(0).get_node(\"ControladorAudio\").say(\"Abrindo seleção de quiz\")
+	get_tree().get_root().get_child(0).get_node(\"ControladorAudio\").say(\"Selecionado: Iniciar\")
 	get_tree().get_root().get_child(0).get_node(\"ControladorMenus\").add_child(load(\"res://Scenes/IniciarQuizAtividadeMenu.tscn\").instantiate())
 	get_tree().get_root().get_child(0).get_node(\"ControladorMenus\").get_node(\"MainMenu\").queue_free()
 
@@ -80,7 +80,7 @@ func _on_Opcoes_pressed():
 	print_debug(\"pressed\")
 	self.modulate = Color(0.615686, 0.615686, 0.486275)
 	print(\"entrar menu principal opcoes\")
-	get_tree().get_root().get_child(0).get_node(\"ControladorAudio\").say(\"Abrindo opções\")
+	get_tree().get_root().get_child(0).get_node(\"ControladorAudio\").say(\"Selecionado: Opções\")
 	get_tree().get_root().get_child(0).get_node(\"ControladorMenus\").add_child(load(\"res://Scenes/Opcoes.tscn\").instantiate())
 	get_tree().get_root().get_child(0).get_node(\"ControladorMenus\").get_node(\"MainMenu\").queue_free()
 
@@ -123,7 +123,7 @@ func _ready():
 
 func _on_Sair_pressed():
 	print_debug(\"pressed\")
-	get_tree().get_root().get_child(0).get_node(\"ControladorAudio\").say(\"Saindo\")
+	get_tree().get_root().get_child(0).get_node(\"ControladorAudio\").say(\"Selecionado: Sair\")
 	self.modulate = Color(0.615686, 0.615686, 0.486275)
 	get_tree().quit()
 
@@ -166,7 +166,7 @@ func _ready():
 
 func _on_Sobre_pressed():
 	print_debug(\"pressed\")
-	get_tree().get_root().get_child(0).get_node(\"ControladorAudio\").say(\"Abrindo sobre\")
+	get_tree().get_root().get_child(0).get_node(\"ControladorAudio\").say(\"Selecionado: Sobre\")
 	self.modulate = Color(0.615686, 0.615686, 0.486275)
 	get_tree().get_root().get_child(0).get_node(\"ControladorMenus\").add_child(load(\"res://Scenes/Sobre.tscn\").instantiate())
 	get_tree().get_root().get_child(0).get_node(\"ControladorMenus\").get_node(\"MainMenu\").queue_free()
@@ -212,7 +212,7 @@ func _on_Editor_pressed():
 	print_debug(\"pressed\")
 	self.modulate = Color(0.615686, 0.615686, 0.486275)
 	print(\"entrar menu principal editor\")
-	get_tree().get_root().get_child(0).get_node(\"ControladorAudio\").say(\"Abrindo editor\")
+	get_tree().get_root().get_child(0).get_node(\"ControladorAudio\").say(\"Selecionado: Editor\")
 	get_tree().get_root().get_child(0).get_node(\"ControladorMenus\").add_child(load(\"res://Scenes/MainMenuEditor.tscn\").instantiate())
 	get_tree().get_root().get_child(0).get_node(\"ControladorMenus\").get_node(\"MainMenu\").queue_free()
 

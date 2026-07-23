@@ -20,7 +20,7 @@ func _on_pressed():
 	print_debug("pressed")
 	self.modulate = Color(0.615686, 0.615686, 0.486275)
 	print("entrar menu principal editor")
-	get_tree().get_root().get_child(0).get_node("ControladorAudio").say("Voltando ao menu principal")
+	get_tree().get_root().get_child(0).get_node("ControladorAudio").say("Selecionado: Voltar")
 	get_tree().get_root().get_child(0).get_node("ControladorMenus").add_child(load("res://Scenes/MainMenu.tscn").instantiate())
 	get_tree().get_root().get_child(0).get_node("ControladorMenus").get_node("Opcoes").queue_free()
 
@@ -35,7 +35,7 @@ func _on_button_up():
 
 func _on_focus_entered():
 	self.modulate = Color(0.160784, 0.878431, 0.235294)
-	get_tree().get_root().get_child(0).get_node("ControladorAudio").say("Voltar ao menu principal")
+	get_tree().get_root().get_child(0).get_node("ControladorAudio").say("Voltar")
 
 
 func _on_focus_exited():
