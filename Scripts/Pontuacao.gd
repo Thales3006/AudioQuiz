@@ -7,7 +7,7 @@ func _ready():
 
 func setPontuacao(pontos:int, total:int):
 	$PontuacaoLabel.text = "[center]Sua pontuação:\n\n" + str(pontos) + " de " + str(total) + "[/center]"
-	get_tree().get_root().get_child(0).get_node("ControladorAudio").say("Sua pontuação: " + str(pontos) + " de " + str(total))
+	get_tree().get_root().get_child(0).get_node("ControladorAudio").say("Quiz concluído. Pontuação: " + str(pontos) + " de " + str(total) + " perguntas.")
 	
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

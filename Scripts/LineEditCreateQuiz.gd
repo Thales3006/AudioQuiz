@@ -25,7 +25,7 @@ func _on_LineEdit_focus_exited():
 
 
 func _on_LineEdit_focus_entered():
-		get_tree().get_root().get_child(0).get_node("ControladorAudio").say("Título")
+		get_tree().get_root().get_child(0).get_node("ControladorAudio").say("Campo: título do quiz")
 
 
 func _on_LineEdit_gui_input(event):

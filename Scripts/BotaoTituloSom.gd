@@ -19,7 +19,7 @@ func _ready():
 func _on_SomTituloBotao_pressed():
 	print_debug("pressed")
 	self.modulate = Color(0.615686, 0.615686, 0.486275)
-	get_tree().get_root().get_child(0).get_node("ControladorAudio").say("Escolher som de título.")
+	get_tree().get_root().get_child(0).get_node("ControladorAudio").say("Abrindo seleção de arquivo")
 	get_tree().get_root().get_child(0).get_node("ControladorDialog").chooseFile("tituloAudio")
 
 
@@ -33,7 +33,7 @@ func _on_SomTituloBotao_button_up():
 
 func _on_SomTituloBotao_focus_entered():
 	self.modulate = Color(0.160784, 0.878431, 0.235294)
-	get_tree().get_root().get_child(0).get_node("ControladorAudio").say("Escolher som de título.")
+	get_tree().get_root().get_child(0).get_node("ControladorAudio").say("Escolher áudio do título")
 
 
 func _on_SomTituloBotao_focus_exited():

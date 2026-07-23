@@ -62,7 +62,7 @@ func darFeedbackErrado():
 	$AlternativasContainer.get_child(alternativaEscolhida).texture_pressed = load("res://Assets/Elementos/alt" + str(alternativaEscolhida+1) + "R.png")
 	
 	get_tree().get_root().get_child(0).get_node("ControladorAudio").play(somErrado)
-	get_tree().get_root().get_child(0).get_node("ControladorAudio").say("A alternativa correta é:")
+	get_tree().get_root().get_child(0).get_node("ControladorAudio").say("Incorreto. A alternativa correta é:")
 	
 	for i in range(perguntaAtual.alternativasTexto.size()):
 			if perguntaAtual.alternativasCorretas[i]:

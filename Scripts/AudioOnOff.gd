@@ -36,12 +36,12 @@ func _on_AudioOnOff_pressed():
 		self.modulate = Color(1, 1, 1)
 		print("som ligado")
 		get_tree().get_root().get_child(0).get_node("ControladorAudio").soundOn = true
-		get_tree().get_root().get_child(0).get_node("ControladorAudio").say("áudio ligado. aperte o botão novamente para desligar o áudio.")
+		get_tree().get_root().get_child(0).get_node("ControladorAudio").say("Áudio ligado.")
 	else:
 		print("som desligado")
 		self.modulate = Color(0.615686, 0.615686, 0.486275)
 		get_tree().get_root().get_child(0).get_node("ControladorAudio").soundOn = false
-		get_tree().get_root().get_child(0).get_node("ControladorAudio").say("áudio desligado. aperte o botão novamente para ligar o áudio.")
+		get_tree().get_root().get_child(0).get_node("ControladorAudio").say("Áudio desligado.")
 
 
 func _on_AudioOnOff_focus_entered():
@@ -50,9 +50,9 @@ func _on_AudioOnOff_focus_entered():
 		print("testando menu")
 		return
 	if get_tree().get_root().get_child(0).get_node("ControladorAudio").soundOn == false:
-		get_tree().get_root().get_child(0).get_node("ControladorAudio").say("áudio desligado. aperte o botão novamente para ligar o áudio.")
+		get_tree().get_root().get_child(0).get_node("ControladorAudio").say("Áudio desligado. Pressione para ligar.")
 	else:
-		get_tree().get_root().get_child(0).get_node("ControladorAudio").say("áudio ligado. aperte o botão novamente para desligar o áudio.")
+		get_tree().get_root().get_child(0).get_node("ControladorAudio").say("Áudio ligado. Pressione para desligar.")
 
 
 func _on_AudioOnOff_focus_exited():
