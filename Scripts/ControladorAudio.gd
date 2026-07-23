@@ -18,7 +18,7 @@ func tts_speak(text):
 	if _espeak_pid > 0:
 		OS.kill(_espeak_pid)
 		_espeak_pid = -1
-	_espeak_pid = OS.create_process("espeak-ng", ["-v", "pt-br", "-s", "160", text])
+	_espeak_pid = OS.create_process("espeak-ng", ["-v", "pt-br", "-s", "160", "-a", str(volume_tts), text])
 	if _espeak_pid < 0:
 		push_warning("TTS: espeak-ng not found in PATH. Run Godot from inside 'nix develop'.")
 		tts_available = false
@@ -26,7 +26,7 @@ func tts_speak(text):
 func say(text):
 	if not tts_available:
 		return
-	if soundOn or text == "áudio desligado. aperte o botão novamente para ligar o áudio.":
+	if soundOn or text == "Áudio desligado.":
 		print("tts: " + text)
 		tts_speak(text)
 
