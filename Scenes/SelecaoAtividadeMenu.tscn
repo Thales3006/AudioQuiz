@@ -13,9 +13,26 @@ script/source = "extends TextureButton
 func _ready():
 	pass
 
+func _input(event):
+	if not has_focus():
+		return
+	if not (event is InputEventKey and event.pressed):
+		return
+	var grid = get_node(\"../TextureRect/ScrollContainer/GridContainer\")
+	if grid.get_child_count() == 0:
+		return
+	if event.keycode == KEY_DOWN:
+		get_viewport().set_input_as_handled()
+		grid.get_child(0).get_node(\"Botao\").grab_focus()
+	elif event.keycode == KEY_UP:
+		get_viewport().set_input_as_handled()
+		grid.get_child(grid.get_child_count() - 1).get_node(\"Botao\").grab_focus()
+	elif event.keycode == KEY_LEFT or event.keycode == KEY_RIGHT:
+		get_viewport().set_input_as_handled()
+
 func _on_Voltar_pressed():
 	self.modulate = Color(0.615686, 0.615686, 0.486275)
-	get_tree().get_root().get_child(0).get_node(\"ControladorAudio\").say(\"voltar\")
+	get_tree().get_root().get_child(0).get_node(\"ControladorAudio\").say(\"Selecionado: Voltar\")
 	get_tree().get_root().get_child(0).get_node(\"ControladorMenus\").add_child(load(\"res://Scenes/MainMenu.tscn\").instantiate())
 	get_tree().get_root().get_child(0).get_node(\"ControladorMenus\").get_node(\"SelecaoAtividadeMenu\").queue_free()
 
@@ -27,7 +44,7 @@ func _on_Voltar_button_up():
 
 func _on_Voltar_focus_entered():
 	self.modulate = Color(0.160784, 0.878431, 0.235294)
-	get_tree().get_root().get_child(0).get_node(\"ControladorAudio\").say(\"voltar\")
+	get_tree().get_root().get_child(0).get_node(\"ControladorAudio\").say(\"Voltar\")
 
 func _on_Voltar_focus_exited():
 	self.modulate = Color(1, 1, 1)

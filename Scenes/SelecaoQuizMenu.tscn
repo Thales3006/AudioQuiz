@@ -10,42 +10,41 @@ load_path = "res://.godot/imported/Group 15.png-e66dc38af062747a202b3e2e02af5469
 [sub_resource type="GDScript" id="GDScript_wodcw"]
 script/source = "extends TextureButton
 
-
-# Declare member variables here. Examples:
-# var a = 2
-# var b = \"text\"
-
-
-# Called when the node enters the scene tree for the first time.
 func _ready():
-	pass # Replace with function body.
+	pass
 
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-#func _process(delta):
-#	pass
-
+func _input(event):
+	if not has_focus():
+		return
+	if not (event is InputEventKey and event.pressed):
+		return
+	var grid = get_node(\"../TextureRect/ScrollContainer/GridContainer\")
+	if grid.get_child_count() == 0:
+		return
+	if event.keycode == KEY_DOWN:
+		get_viewport().set_input_as_handled()
+		grid.get_child(0).get_node(\"Botao\").grab_focus()
+	elif event.keycode == KEY_UP:
+		get_viewport().set_input_as_handled()
+		grid.get_child(grid.get_child_count() - 1).get_node(\"Botao\").grab_focus()
+	elif event.keycode == KEY_LEFT or event.keycode == KEY_RIGHT:
+		get_viewport().set_input_as_handled()
 
 func _on_Sair_pressed():
-	print_debug(\"pressed\")
 	self.modulate = Color(0.615686, 0.615686, 0.486275)
-	get_tree().get_root().get_child(0).get_node(\"ControladorAudio\").say(\"voltar\")
+	get_tree().get_root().get_child(0).get_node(\"ControladorAudio\").say(\"Selecionado: Voltar\")
 	get_tree().get_root().get_child(0).get_node(\"ControladorMenus\").add_child(load(\"res://Scenes/MainMenu.tscn\").instantiate())
 	get_tree().get_root().get_child(0).get_node(\"ControladorMenus\").get_node(\"SelecaoQuizMenu\").queue_free()
-
 
 func _on_Sair_button_down():
 	self.modulate = Color(0.615686, 0.615686, 0.486275)
 
-
 func _on_Sair_button_up():
 	self.modulate = Color(1, 1, 1)
 
-
 func _on_Sair_focus_entered():
 	self.modulate = Color(0.160784, 0.878431, 0.235294)
-	get_tree().get_root().get_child(0).get_node(\"ControladorAudio\").say(\"voltar\")
-
+	get_tree().get_root().get_child(0).get_node(\"ControladorAudio\").say(\"Voltar\")
 
 func _on_Sair_focus_exited():
 	self.modulate = Color(1, 1, 1)
@@ -101,8 +100,6 @@ offset_top = -0.200012
 grow_horizontal = 2
 grow_vertical = 0
 size_flags_horizontal = 0
-focus_neighbor_top = NodePath("../EditarAtividade")
-focus_neighbor_bottom = NodePath("../../../AudioOnOff")
 texture_normal = SubResource("CompressedTexture2D_tup3h")
 ignore_texture_size = true
 stretch_mode = 5
