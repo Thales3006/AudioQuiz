@@ -1,0 +1,94 @@
+[gd_scene format=3 uid="uid://da2v0a5l4udyy"]
+
+[ext_resource type="PackedScene" uid="uid://dbii1g5napm1a" path="res://Scenes/MenuBase.tscn" id="1_vj7jr"]
+[ext_resource type="Texture2D" uid="uid://dp8eviljr7q2t" path="res://Assets/Elementos/7_0003_Triangle-1-copy.png" id="2_rp1sd"]
+[ext_resource type="Script" path="res://Scripts/SelecaoQuizParaEditarMenu.gd" id="3_sqpe"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_voltar"]
+load_path = "res://.godot/imported/Group 15.png-e66dc38af062747a202b3e2e02af5469.ctex"
+
+[sub_resource type="GDScript" id="GDScript_voltar"]
+script/source = "extends TextureButton
+
+func _ready():
+	pass
+
+func _on_Voltar_pressed():
+	self.modulate = Color(0.615686, 0.615686, 0.486275)
+	get_tree().get_root().get_child(0).get_node(\"ControladorAudio\").say(\"voltar\")
+	get_tree().get_root().get_child(0).get_node(\"ControladorMenus\").add_child(load(\"res://Scenes/MainMenuEditor.tscn\").instantiate())
+	get_tree().get_root().get_child(0).get_node(\"ControladorMenus\").get_node(\"SelecaoQuizParaEditarMenu\").queue_free()
+
+func _on_Voltar_button_down():
+	self.modulate = Color(0.615686, 0.615686, 0.486275)
+
+func _on_Voltar_button_up():
+	self.modulate = Color(1, 1, 1)
+
+func _on_Voltar_focus_entered():
+	self.modulate = Color(0.160784, 0.878431, 0.235294)
+	get_tree().get_root().get_child(0).get_node(\"ControladorAudio\").say(\"voltar\")
+
+func _on_Voltar_focus_exited():
+	self.modulate = Color(1, 1, 1)
+"
+
+[node name="SelecaoQuizParaEditarMenu" instance=ExtResource("1_vj7jr")]
+script = ExtResource("3_sqpe")
+
+[node name="TextureRect" type="TextureRect" parent="." index="1"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -507.5
+offset_top = -223.5
+offset_right = 507.5
+offset_bottom = 223.5
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_rp1sd")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ScrollContainer" type="ScrollContainer" parent="TextureRect" index="0"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 13.0
+offset_top = 10.0
+offset_right = -16.0
+offset_bottom = -15.0
+grow_horizontal = 2
+grow_vertical = 2
+follow_focus = true
+
+[node name="GridContainer" type="GridContainer" parent="TextureRect/ScrollContainer" index="0"]
+layout_mode = 2
+theme_override_constants/h_separation = 13
+theme_override_constants/v_separation = 13
+columns = 3
+
+[node name="Voltar" type="TextureButton" parent="." index="2"]
+custom_minimum_size = Vector2(425, 100)
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.835
+anchor_right = 1.0
+anchor_bottom = 0.973611
+offset_top = -0.200012
+grow_horizontal = 2
+grow_vertical = 0
+texture_normal = SubResource("CompressedTexture2D_voltar")
+ignore_texture_size = true
+stretch_mode = 5
+script = SubResource("GDScript_voltar")
+
+[connection signal="button_down" from="Voltar" to="Voltar" method="_on_Voltar_button_down"]
+[connection signal="button_up" from="Voltar" to="Voltar" method="_on_Voltar_button_up"]
+[connection signal="focus_entered" from="Voltar" to="Voltar" method="_on_Voltar_focus_entered"]
+[connection signal="focus_exited" from="Voltar" to="Voltar" method="_on_Voltar_focus_exited"]
+[connection signal="pressed" from="Voltar" to="Voltar" method="_on_Voltar_pressed"]

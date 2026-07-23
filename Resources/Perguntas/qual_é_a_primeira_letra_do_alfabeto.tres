@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="Pergunta" load_steps=7 format=3 uid="uid://ckim3k4by2d5w"]
+
+[ext_resource type="Script" path="res://Scripts/ResourcesScripts/Pergunta.gd" id="1"]
+[ext_resource type="AudioStream" uid="uid://ddqql0ym2vd56" path="res://Assets/User/Sons/Leitura/A MP3 +8dB.mp3" id="1_x7i8h"]
+[ext_resource type="Texture2D" uid="uid://bl1km1sqmr2vn" path="res://Assets/User/Imagens/letter-n-sand-stick-beach-preview.jpg" id="2"]
+[ext_resource type="AudioStream" uid="uid://cwrk0eh4jpdqo" path="res://Assets/User/Sons/Leitura/B MP3 +8dB.mp3" id="2_udti1"]
+[ext_resource type="AudioStream" uid="uid://gohm11y82bb8" path="res://Assets/User/Sons/Leitura/C MP3 +8dB.mp3" id="3_s7py4"]
+[ext_resource type="AudioStream" uid="uid://dki71rleqxtgm" path="res://Assets/User/Sons/Leitura/Qual_é_a_primeira_letra_do_alfabeto MP3 +5dB.mp3" id="4_u57te"]
+
+[resource]
+script = ExtResource("1")
+enunciadoTexto = "Qual é a primeira letra do alfabeto?"
+enunciadoAudio = ExtResource("4_u57te")
+enunciadoImagem = ExtResource("2")
+alternativasTexto = Array[String](["A", "B", "C"])
+alternativasCorretas = Array[bool]([true, false, false])
+alternativasAudios = Array[AudioStream]([ExtResource("1_x7i8h"), ExtResource("2_udti1"), ExtResource("3_s7py4")])

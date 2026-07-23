@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="Pergunta" load_steps=7 format=3 uid="uid://dunjqbkwpmxtf"]
+
+[ext_resource type="Script" path="res://Scripts/ResourcesScripts/Pergunta.gd" id="1"]
+[ext_resource type="AudioStream" uid="uid://nrrquf8xt4vk" path="res://Assets/User/Sons/Leitura/Cogumelo MP3 +9dB.mp3" id="1_km8by"]
+[ext_resource type="AudioStream" uid="uid://puq04brnm4m6" path="res://Assets/User/Sons/Leitura/Pinheiro MP3 +4dB.mp3" id="2_uv6r5"]
+[ext_resource type="AudioStream" uid="uid://263wqbe5qvhw" path="res://Assets/User/Sons/Leitura/Margarida MP3 +5dB.mp3" id="3_k1o28"]
+[ext_resource type="AudioStream" uid="uid://bnyytrsn1ygyn" path="res://Assets/User/Sons/Leitura/Levedura MP3 +4dB.mp3" id="4_eppqh"]
+[ext_resource type="AudioStream" uid="uid://wk6awx0hihsl" path="res://Assets/User/Sons/Leitura/Escolha_opção_planta MP3 +6dB.mp3" id="5_v45wg"]
+
+[resource]
+script = ExtResource("1")
+enunciadoTexto = "Escolha uma das opções que não contenha uma planta:"
+enunciadoAudio = ExtResource("5_v45wg")
+alternativasTexto = Array[String](["Cogumelo", "Pinheiro", "Margarida", "Levedura"])
+alternativasCorretas = Array[bool]([true, false, false, true])
+alternativasAudios = Array[AudioStream]([ExtResource("1_km8by"), ExtResource("2_uv6r5"), ExtResource("3_k1o28"), ExtResource("4_eppqh")])

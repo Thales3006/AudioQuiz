@@ -1,0 +1,79 @@
+[gd_scene load_steps=6 format=3 uid="uid://bwdnjkscqlwb"]
+
+[ext_resource type="PackedScene" uid="uid://dbii1g5napm1a" path="res://Scenes/MenuBase.tscn" id="1"]
+[ext_resource type="FontFile" uid="uid://cq7u10ccvx11r" path="res://Assets/Fonte/LuckiestGuy-Regular.ttf" id="2"]
+[ext_resource type="PackedScene" uid="uid://b0sijielhgl7g" path="res://Scenes/Text.tscn" id="3"]
+[ext_resource type="Script" path="res://Scripts/Title.gd" id="4"]
+
+[sub_resource type="FontFile" id="1"]
+fallbacks = Array[Font]([ExtResource("2")])
+face_index = null
+embolden = null
+transform = null
+
+[node name="Title" instance=ExtResource("1")]
+script = ExtResource("4")
+
+[node name="Logo" type="TextureRect" parent="." index="1"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -442.5
+offset_top = -250.587
+offset_right = 442.5
+offset_bottom = 247.413
+expand_mode = 1
+stretch_mode = 1
+
+[node name="Text" parent="." index="2" instance=ExtResource("3")]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -114.0
+offset_right = 0.0
+offset_bottom = 0.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 45
+text = "PRESSIONE ENTER PARA CONTINUAR"
+horizontal_alignment = 1
+
+[node name="Text3" parent="." index="3" instance=ExtResource("3")]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -640.0
+offset_top = -117.0
+offset_right = 640.0
+offset_bottom = 117.0
+theme_override_colors/font_color = Color(0.235294, 0.639216, 0.960784, 1)
+theme_override_fonts/font = SubResource("1")
+theme_override_font_sizes/font_size = 140
+text = "AUDIO
+QUIZ"
+horizontal_alignment = 1
+
+[node name="Text2" parent="." index="4" instance=ExtResource("3")]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -640.0
+offset_top = -117.0
+offset_right = 640.0
+offset_bottom = 160.0
+theme_override_colors/font_color = Color(0.94902, 0.760784, 0.301961, 1)
+theme_override_fonts/font = SubResource("1")
+theme_override_font_sizes/font_size = 140
+text = "AUDIO
+"
+horizontal_alignment = 1
+
+[connection signal="gui_input" from="." to="." method="_on_gui_input"]

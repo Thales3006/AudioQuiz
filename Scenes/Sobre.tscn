@@ -1,0 +1,98 @@
+[gd_scene load_steps=6 format=3 uid="uid://wdtyirfu1p84"]
+
+[ext_resource type="PackedScene" uid="uid://dbii1g5napm1a" path="res://Scenes/MenuBase.tscn" id="1_d358j"]
+[ext_resource type="FontFile" uid="uid://cq7u10ccvx11r" path="res://Assets/Fonte/LuckiestGuy-Regular.ttf" id="2_1131w"]
+[ext_resource type="Script" path="res://Scripts/SobreLabel.gd" id="3_ngjwe"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_5fxjg"]
+load_path = "res://.godot/imported/Group 15.png-e66dc38af062747a202b3e2e02af5469.ctex"
+
+[sub_resource type="GDScript" id="GDScript_iyrwj"]
+script/source = "extends TextureButton
+
+
+# Declare member variables here. Examples:
+# var a = 2
+# var b = \"text\"
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready():
+	pass
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+#func _process(delta):
+#	pass
+
+
+func _on_Voltar_pressed():
+	print_debug(\"pressed\")
+	self.modulate = Color(0.615686, 0.615686, 0.486275)
+	print(\"entrar menu principal\")
+	get_tree().get_root().get_child(0).get_node(\"ControladorAudio\").say(\"retornar ao menu principal\")
+	get_tree().get_root().get_child(0).get_node(\"ControladorMenus\").add_child(load(\"res://Scenes/MainMenu.tscn\").instantiate())
+	get_tree().get_root().get_child(0).get_node(\"ControladorMenus\").get_node(\"Sobre\").queue_free()
+
+func _on_Voltar_button_down():
+	self.modulate = Color(0.615686, 0.615686, 0.486275)
+
+
+
+func _on_Voltar_button_up():
+	self.modulate = Color(1, 1, 1)
+
+
+func _on_Voltar_focus_entered():
+	self.modulate = Color(0.160784, 0.878431, 0.235294)
+	get_tree().get_root().get_child(0).get_node(\"ControladorAudio\").say(\"retornar ao menu principal\")
+
+
+func _on_Voltar_focus_exited():
+	self.modulate = Color(1, 1, 1)
+"
+
+[node name="Sobre" instance=ExtResource("1_d358j")]
+
+[node name="SobreLabel" type="RichTextLabel" parent="." index="1"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.0597222
+anchor_right = 1.0
+anchor_bottom = 0.801389
+grow_horizontal = 2
+theme_override_fonts/normal_font = ExtResource("2_1131w")
+theme_override_font_sizes/normal_font_size = 42
+bbcode_enabled = true
+text = "[center]
+jogo apresentado como parte do trabalho de conclusão de curso \"AUDIOQUIZ: UM JOGO SÉRIO PARA PESSOAS COM DEFICIÊNCIA VISUAL\", feito pelo aluno bruno dos santos koga, sob a orientação da Profa. Dra. Simone Nasser Matos.
+
+Programação: Bruno dos santos Koga.
+
+design das interfaces gráficas: Bruno dos santos koga, Rafael de Andrade.
+
+software e ferramentas utilizadas: Photoshop, godot 4.0.
+[/center]"
+script = ExtResource("3_ngjwe")
+metadata/_edit_use_anchors_ = true
+
+[node name="Voltar" type="TextureButton" parent="." index="2"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.81
+anchor_right = 1.0
+anchor_bottom = 0.964
+offset_top = -0.200073
+offset_bottom = -0.0800171
+grow_horizontal = 2
+grow_vertical = 0
+texture_normal = SubResource("CompressedTexture2D_5fxjg")
+ignore_texture_size = true
+stretch_mode = 5
+script = SubResource("GDScript_iyrwj")
+
+[connection signal="button_down" from="Voltar" to="Voltar" method="_on_Voltar_button_down"]
+[connection signal="button_up" from="Voltar" to="Voltar" method="_on_Voltar_button_up"]
+[connection signal="focus_entered" from="Voltar" to="Voltar" method="_on_Voltar_focus_entered"]
+[connection signal="focus_exited" from="Voltar" to="Voltar" method="_on_Voltar_focus_exited"]
+[connection signal="pressed" from="Voltar" to="Voltar" method="_on_Voltar_pressed"]

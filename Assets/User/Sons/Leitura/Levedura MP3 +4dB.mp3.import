@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bnyytrsn1ygyn"
+path="res://.godot/imported/Levedura MP3 +4dB.mp3-8ee6441455a2f67589c8337dbfa793fb.mp3str"
+
+[deps]
+
+source_file="res://Assets/User/Sons/Leitura/Levedura MP3 +4dB.mp3"
+dest_files=["res://.godot/imported/Levedura MP3 +4dB.mp3-8ee6441455a2f67589c8337dbfa793fb.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

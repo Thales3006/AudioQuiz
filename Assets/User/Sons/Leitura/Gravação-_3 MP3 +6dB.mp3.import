@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://c6cw31rvth7cu"
+path="res://.godot/imported/Gravação-_3 MP3 +6dB.mp3-834dfd5fa7fcb3d78c7a2c5aa463a685.mp3str"
+
+[deps]
+
+source_file="res://Assets/User/Sons/Leitura/Gravação-_3 MP3 +6dB.mp3"
+dest_files=["res://.godot/imported/Gravação-_3 MP3 +6dB.mp3-834dfd5fa7fcb3d78c7a2c5aa463a685.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

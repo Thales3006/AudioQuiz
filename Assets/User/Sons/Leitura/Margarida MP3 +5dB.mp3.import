@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://263wqbe5qvhw"
+path="res://.godot/imported/Margarida MP3 +5dB.mp3-4d3f0d42ddf46dc363b03924f78fb7e0.mp3str"
+
+[deps]
+
+source_file="res://Assets/User/Sons/Leitura/Margarida MP3 +5dB.mp3"
+dest_files=["res://.godot/imported/Margarida MP3 +5dB.mp3-4d3f0d42ddf46dc363b03924f78fb7e0.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

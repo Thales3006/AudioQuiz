@@ -1,0 +1,594 @@
+[gd_scene load_steps=28 format=3 uid="uid://xo1a7y2s3jro"]
+
+[ext_resource type="PackedScene" uid="uid://dbii1g5napm1a" path="res://Scenes/MenuBase.tscn" id="1"]
+[ext_resource type="Texture2D" uid="uid://dsb4v75d2aov2" path="res://Assets/Elementos/3_0000_Group-6-copy-4.png" id="2"]
+[ext_resource type="Texture2D" uid="uid://dmcpop23oumft" path="res://Assets/Elementos/3_0009_Título.png" id="3"]
+[ext_resource type="Texture2D" uid="uid://clbbxsh3030d" path="res://Assets/Elementos/6_0006_Rectangle-2.png" id="4"]
+[ext_resource type="Script" path="res://Scripts/NovoQuiz.gd" id="5"]
+[ext_resource type="Texture2D" uid="uid://ciniwjox61oa4" path="res://Assets/Elementos/3_0006_imagem-de-capa.png" id="7"]
+[ext_resource type="Texture2D" uid="uid://kie3obxiufmx" path="res://Assets/Elementos/3_0001_Layer-12.png" id="8"]
+[ext_resource type="Texture2D" uid="uid://gdr35sj4j0i1" path="res://Assets/Elementos/3_0008_Tags.png" id="8_iteud"]
+[ext_resource type="Texture2D" uid="uid://cc5tcn2p8ex0w" path="res://Assets/Elementos/5_0000s_0003_Group-6-copy-2.png" id="9"]
+[ext_resource type="Texture2D" uid="uid://du58ngu8ccsmk" path="res://Assets/Elementos/3_0005_SOM-DE-ACERTO.png" id="10"]
+[ext_resource type="Texture2D" uid="uid://dqciiq7ire7lh" path="res://Assets/Elementos/4_0006_Group-6-copy-2.png" id="10_3j6rm"]
+[ext_resource type="Texture2D" uid="uid://csrf6jy1rrubr" path="res://Assets/Elementos/3_0004_SOM-DE-ERRO.png" id="11"]
+[ext_resource type="Texture2D" uid="uid://clcb5d6cnwmuv" path="res://Assets/Elementos/3_0007_Som-do-título.png" id="12"]
+[ext_resource type="FontFile" uid="uid://cq7u10ccvx11r" path="res://Assets/Fonte/LuckiestGuy-Regular.ttf" id="15"]
+[ext_resource type="Script" path="res://Scripts/BotaoTituloSom.gd" id="16"]
+[ext_resource type="Texture2D" uid="uid://jk1q3fqkmru0" path="res://Assets/Elementos/3_0002_Layer-13.png" id="16_qimoe"]
+[ext_resource type="Script" path="res://Scripts/LineEditCreateQuiz.gd" id="17"]
+[ext_resource type="Texture2D" uid="uid://bbx5iwuoy46uw" path="res://Assets/Elementos/3_0003_Group-15-copy.png" id="18_wlpvm"]
+
+[sub_resource type="FontFile" id="3"]
+fallbacks = Array[Font]([ExtResource("15")])
+face_index = null
+embolden = null
+transform = null
+
+[sub_resource type="StyleBoxEmpty" id="2"]
+
+[sub_resource type="StyleBoxEmpty" id="1"]
+
+[sub_resource type="GDScript" id="8"]
+script/source = "extends LineEdit
+
+
+# Declare member variables here. Examples:
+# var a = 2
+# var b = \"text\"
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready():
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+#func _process(delta):
+#	pass
+
+
+func _on_LineEdit2_text_entered(new_text):
+	get_tree().get_root().get_child(0).get_node(\"ControladorCriacaoQuiz\").updateQuizField(\"tagsTexto\", new_text)
+
+
+func _on_LineEdit2_focus_exited():
+	get_tree().get_root().get_child(0).get_node(\"ControladorCriacaoQuiz\").updateQuizField(\"tagsTexto\", self.text)
+	
+func _on_LineEdit2_focus_entered():
+		get_tree().get_root().get_child(0).get_node(\"ControladorAudio\").say(\"tags\")
+	
+func _on_LineEdit2_gui_input(event):
+	if event is InputEventKey and event.pressed:
+		get_tree().get_root().get_child(0).get_node(\"ControladorAudio\").say(char(event.get_unicode()))
+
+"
+
+[sub_resource type="GDScript" id="10"]
+script/source = "extends TextureButton
+
+
+# Declare member variables here. Examples:
+# var a = 2
+# var b = \"text\"
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready():
+	pass
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+#func _process(delta):
+#	pass
+
+
+func _on_ImagemCapaBotao_pressed():
+	print_debug(\"pressed\")
+	self.modulate = Color(0.615686, 0.615686, 0.486275)
+	get_tree().get_root().get_child(0).get_node(\"ControladorAudio\").say(\"escolher imagem de capa.\")
+	get_tree().get_root().get_child(0).get_node(\"ControladorDialog\").chooseFile(\"capaImagem\")
+
+
+func _on_ImagemCapaBotao_button_down():
+	self.modulate = Color(0.615686, 0.615686, 0.486275)
+
+
+func _on_ImagemCapaBotao_button_up():
+	self.modulate = Color(1, 1, 1)
+
+
+func _on_ImagemCapaBotao_focus_entered():
+	self.modulate = Color(0.160784, 0.878431, 0.235294)
+	get_tree().get_root().get_child(0).get_node(\"ControladorAudio\").say(\"escolher imagem de capa.\")
+
+
+func _on_ImagemCapaBotao_focus_exited():
+	self.modulate = Color(1, 1, 1)
+
+
+"
+
+[sub_resource type="GDScript" id="12"]
+script/source = "extends TextureButton
+
+
+# Declare member variables here. Examples:
+# var a = 2
+# var b = \"text\"
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready():
+	pass
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+#func _process(delta):
+#	pass
+
+
+func _on_SomAcertoBotao_pressed():
+	print_debug(\"pressed\")
+	self.modulate = Color(0.615686, 0.615686, 0.486275)
+	get_tree().get_root().get_child(0).get_node(\"ControladorAudio\").say(\"escolher som de acerto\")
+	get_tree().get_root().get_child(0).get_node(\"ControladorDialog\").chooseFile(\"somCorreto\")
+
+
+func _on_SomAcertoBotao_button_down():
+	self.modulate = Color(0.615686, 0.615686, 0.486275)
+
+
+func _on_SomAcertoBotao_button_up():
+	self.modulate = Color(1, 1, 1)
+
+
+func _on_SomAcertoBotao_focus_entered():
+	self.modulate = Color(0.160784, 0.878431, 0.235294)
+	get_tree().get_root().get_child(0).get_node(\"ControladorAudio\").say(\"escolher som de acerto\")
+
+
+func _on_SomAcertoBotao_focus_exited():
+	self.modulate = Color(1, 1, 1)
+
+"
+
+[sub_resource type="GDScript" id="14"]
+script/source = "extends TextureButton
+
+
+# Declare member variables here. Examples:
+# var a = 2
+# var b = \"text\"
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready():
+	pass
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+#func _process(delta):
+#	pass
+
+
+func _on_SomErroBotao_pressed():
+	print_debug(\"pressed\")
+	self.modulate = Color(0.615686, 0.615686, 0.486275)
+	get_tree().get_root().get_child(0).get_node(\"ControladorAudio\").say(\"escolher som de erro\")
+	get_tree().get_root().get_child(0).get_node(\"ControladorDialog\").chooseFile(\"somErrado\")
+
+
+func _on_SomErroBotao_button_down():
+	self.modulate = Color(0.615686, 0.615686, 0.486275)
+
+
+func _on_SomErroBotao_button_up():
+	self.modulate = Color(1, 1, 1)
+
+
+func _on_SomErroBotao_focus_entered():
+	self.modulate = Color(0.160784, 0.878431, 0.235294)
+	get_tree().get_root().get_child(0).get_node(\"ControladorAudio\").say(\"escolher som de erro\")
+
+
+func _on_SomErroBotao_focus_exited():
+	self.modulate = Color(1, 1, 1)
+
+
+"
+
+[sub_resource type="GDScript" id="16"]
+script/source = "extends TextureButton
+
+
+# Declare member variables here. Examples:
+# var a = 2
+# var b = \"text\"
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready():
+	pass
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+#func _process(delta):
+#	pass
+
+
+func _on_BotaoVoltar_pressed():
+	print_debug(\"pressed\")
+	self.modulate = Color(0.615686, 0.615686, 0.486275)
+	print(\"entrar menu principal editor\")
+	get_tree().get_root().get_child(0).get_node(\"ControladorAudio\").say(\"voltar\")
+	get_tree().get_root().get_child(0).get_node(\"ControladorMenus\").add_child(load(\"res://Scenes/MainMenuEditor.tscn\").instantiate())
+	get_tree().get_root().get_child(0).get_node(\"ControladorMenus\").get_node(\"NovoQuiz\").queue_free()
+
+func _on_BotaoVoltar_button_down():
+	self.modulate = Color(0.615686, 0.615686, 0.486275)
+
+
+
+func _on_BotaoVoltar_button_up():
+	self.modulate = Color(1, 1, 1)
+
+
+func _on_BotaoVoltar_focus_entered():
+	self.modulate = Color(0.160784, 0.878431, 0.235294)
+	get_tree().get_root().get_child(0).get_node(\"ControladorAudio\").say(\"voltar\")
+
+
+func _on_BotaoVoltar_focus_exited():
+	self.modulate = Color(1, 1, 1)
+"
+
+[sub_resource type="GDScript" id="18"]
+script/source = "extends TextureButton
+
+
+# Declare member variables here. Examples:
+# var a = 2
+# var b = \"text\"
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready():
+	pass
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+#func _process(delta):
+#	pass
+
+
+func _on_BotaoAvancar_pressed():
+	print_debug(\"pressed\")
+	self.modulate = Color(0.615686, 0.615686, 0.486275)
+	print(\"entrar menu principal editor\")
+	get_tree().get_root().get_child(0).get_node(\"ControladorAudio\").say(\"avançar para o menu de criação de questões\")
+	get_tree().get_root().get_child(0).get_node(\"ControladorMenus\").add_child(load(\"res://Scenes/NovaPerguntaMenuAux.tscn\").instantiate())
+	get_tree().get_root().get_child(0).get_node(\"ControladorMenus\").get_node(\"NovoQuiz\").queue_free()
+
+func _on_BotaoAvancar_button_down():
+	self.modulate = Color(0.615686, 0.615686, 0.486275)
+
+
+func _on_BotaoAvancar_button_up():
+	self.modulate = Color(1, 1, 1)
+
+
+func _on_BotaoAvancar_focus_entered():
+	self.modulate = Color(0.160784, 0.878431, 0.235294)
+	get_tree().get_root().get_child(0).get_node(\"ControladorAudio\").say(\"avançar para o menu de criação de questões\")
+
+
+func _on_BotaoAvancar_focus_exited():
+	self.modulate = Color(1, 1, 1)
+"
+
+[node name="NovoQuiz" instance=ExtResource("1")]
+script = ExtResource("5")
+
+[node name="Opcoes" type="TextureRect" parent="." index="1"]
+custom_minimum_size = Vector2(0, 150)
+layout_mode = 0
+offset_top = 50.0
+offset_right = 1280.0
+offset_bottom = 200.0
+size_flags_horizontal = 3
+size_flags_vertical = 0
+texture = ExtResource("2")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TituloHBox" type="HBoxContainer" parent="." index="2"]
+layout_mode = 0
+offset_left = -119.0
+offset_top = 230.0
+offset_right = 1161.0
+offset_bottom = 314.0
+theme_override_constants/separation = 30
+alignment = 1
+
+[node name="AspectRatioContainer" type="AspectRatioContainer" parent="TituloHBox" index="0"]
+layout_mode = 2
+
+[node name="CenterContainer" type="CenterContainer" parent="TituloHBox/AspectRatioContainer" index="0"]
+layout_mode = 2
+
+[node name="TituloLabel" type="TextureRect" parent="TituloHBox/AspectRatioContainer/CenterContainer" index="0"]
+layout_mode = 2
+texture = ExtResource("3")
+
+[node name="AspectRatioContainer2" type="AspectRatioContainer" parent="TituloHBox" index="1"]
+layout_mode = 2
+
+[node name="TituloBarra" type="TextureRect" parent="TituloHBox/AspectRatioContainer2" index="0"]
+custom_minimum_size = Vector2(700, 0)
+layout_mode = 2
+texture = ExtResource("4")
+expand_mode = 1
+
+[node name="LineEdit" type="LineEdit" parent="TituloHBox/AspectRatioContainer2/TituloBarra" index="0"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = 13.0
+offset_right = -10.0
+offset_bottom = -1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = SubResource("3")
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("2")
+theme_override_styles/focus = SubResource("1")
+placeholder_text = "TÍTULO DO QUIZ"
+script = ExtResource("17")
+
+[node name="TagsHBox" type="HBoxContainer" parent="." index="3"]
+layout_mode = 0
+offset_left = -98.9949
+offset_top = 346.721
+offset_right = 1181.01
+offset_bottom = 430.721
+theme_override_constants/separation = 30
+alignment = 1
+
+[node name="AspectRatioContainer" type="AspectRatioContainer" parent="TagsHBox" index="0"]
+layout_mode = 2
+
+[node name="CenterContainer" type="CenterContainer" parent="TagsHBox/AspectRatioContainer" index="0"]
+layout_mode = 2
+
+[node name="TagLabel" type="TextureRect" parent="TagsHBox/AspectRatioContainer/CenterContainer" index="0"]
+layout_mode = 2
+texture = ExtResource("8_iteud")
+
+[node name="AspectRatioContainer2" type="AspectRatioContainer" parent="TagsHBox" index="1"]
+layout_mode = 2
+
+[node name="TagsBarra" type="TextureRect" parent="TagsHBox/AspectRatioContainer2" index="0"]
+custom_minimum_size = Vector2(700, 0)
+layout_mode = 2
+texture = ExtResource("4")
+expand_mode = 1
+
+[node name="LineEdit2" type="LineEdit" parent="TagsHBox/AspectRatioContainer2/TagsBarra" index="0"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = 13.0
+offset_right = -10.0
+offset_bottom = -1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = SubResource("3")
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("2")
+theme_override_styles/focus = SubResource("1")
+placeholder_text = "TAG 1, TAG 2, TAG 3..."
+script = SubResource("8")
+
+[node name="SomTituloHBox" type="HBoxContainer" parent="." index="4"]
+layout_mode = 0
+offset_left = 968.07
+offset_top = 235.605
+offset_right = 1211.07
+offset_bottom = 303.605
+theme_override_constants/separation = 6
+alignment = 1
+
+[node name="AspectRatioContainer" type="AspectRatioContainer" parent="SomTituloHBox" index="0"]
+layout_mode = 2
+
+[node name="SomTituloLabel" type="TextureRect" parent="SomTituloHBox/AspectRatioContainer" index="0"]
+custom_minimum_size = Vector2(100, 50)
+layout_mode = 2
+texture = ExtResource("12")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="AspectRatioContainer3" type="AspectRatioContainer" parent="SomTituloHBox" index="1"]
+layout_mode = 2
+
+[node name="SomTituloBotao" type="TextureButton" parent="SomTituloHBox/AspectRatioContainer3" index="0"]
+custom_minimum_size = Vector2(100, 50)
+layout_mode = 2
+texture_normal = ExtResource("9")
+ignore_texture_size = true
+stretch_mode = 5
+script = ExtResource("16")
+
+[node name="SonsHBox" type="HBoxContainer" parent="." index="5"]
+layout_mode = 0
+offset_left = 123.0
+offset_top = 454.0
+offset_right = 824.0
+offset_bottom = 527.0
+theme_override_constants/separation = 30
+alignment = 1
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="SonsHBox" index="0"]
+layout_mode = 2
+theme_override_constants/separation = 6
+alignment = 1
+
+[node name="AspectRatioContainer" type="AspectRatioContainer" parent="SonsHBox/HBoxContainer3" index="0"]
+layout_mode = 2
+
+[node name="ImagemCapaLabel" type="TextureRect" parent="SonsHBox/HBoxContainer3/AspectRatioContainer" index="0"]
+custom_minimum_size = Vector2(100, 50)
+layout_mode = 2
+texture = ExtResource("7")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="AspectRatioContainer3" type="AspectRatioContainer" parent="SonsHBox/HBoxContainer3" index="1"]
+layout_mode = 2
+
+[node name="ImagemCapaBotao" type="TextureButton" parent="SonsHBox/HBoxContainer3/AspectRatioContainer3" index="0"]
+custom_minimum_size = Vector2(100, 50)
+layout_mode = 2
+texture_normal = ExtResource("10_3j6rm")
+ignore_texture_size = true
+stretch_mode = 5
+script = SubResource("10")
+
+[node name="HBoxContainer4" type="HBoxContainer" parent="SonsHBox" index="1"]
+layout_mode = 2
+theme_override_constants/separation = 6
+alignment = 1
+
+[node name="AspectRatioContainer" type="AspectRatioContainer" parent="SonsHBox/HBoxContainer4" index="0"]
+layout_mode = 2
+
+[node name="SomAcertoLabel" type="TextureRect" parent="SonsHBox/HBoxContainer4/AspectRatioContainer" index="0"]
+custom_minimum_size = Vector2(100, 50)
+layout_mode = 2
+texture = ExtResource("10")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="AspectRatioContainer3" type="AspectRatioContainer" parent="SonsHBox/HBoxContainer4" index="1"]
+layout_mode = 2
+
+[node name="SomAcertoBotao" type="TextureButton" parent="SonsHBox/HBoxContainer4/AspectRatioContainer3" index="0"]
+custom_minimum_size = Vector2(100, 50)
+layout_mode = 2
+texture_normal = ExtResource("9")
+ignore_texture_size = true
+stretch_mode = 5
+script = SubResource("12")
+
+[node name="HBoxContainer5" type="HBoxContainer" parent="SonsHBox" index="2"]
+layout_mode = 2
+theme_override_constants/separation = 6
+alignment = 1
+
+[node name="AspectRatioContainer" type="AspectRatioContainer" parent="SonsHBox/HBoxContainer5" index="0"]
+layout_mode = 2
+
+[node name="SomErroLabel" type="TextureRect" parent="SonsHBox/HBoxContainer5/AspectRatioContainer" index="0"]
+custom_minimum_size = Vector2(100, 50)
+layout_mode = 2
+texture = ExtResource("11")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="AspectRatioContainer3" type="AspectRatioContainer" parent="SonsHBox/HBoxContainer5" index="1"]
+layout_mode = 2
+
+[node name="SomErroBotao" type="TextureButton" parent="SonsHBox/HBoxContainer5/AspectRatioContainer3" index="0"]
+custom_minimum_size = Vector2(100, 50)
+layout_mode = 2
+texture_normal = ExtResource("9")
+ignore_texture_size = true
+stretch_mode = 5
+script = SubResource("14")
+
+[node name="EtapaHBox" type="HBoxContainer" parent="." index="6"]
+layout_mode = 0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -103.0
+offset_bottom = -18.0
+alignment = 1
+
+[node name="AspectRatioContainer4" type="AspectRatioContainer" parent="EtapaHBox" index="0"]
+layout_mode = 2
+
+[node name="BotaoVoltar" type="TextureButton" parent="EtapaHBox/AspectRatioContainer4" index="0"]
+custom_minimum_size = Vector2(100, 50)
+layout_mode = 2
+texture_normal = ExtResource("16_qimoe")
+ignore_texture_size = true
+stretch_mode = 5
+script = SubResource("16")
+
+[node name="AspectRatioContainer" type="AspectRatioContainer" parent="EtapaHBox" index="1"]
+layout_mode = 2
+size_flags_horizontal = 0
+
+[node name="TextureRect" type="TextureRect" parent="EtapaHBox/AspectRatioContainer" index="0"]
+custom_minimum_size = Vector2(350, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+texture = ExtResource("8")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="AspectRatioContainer3" type="AspectRatioContainer" parent="EtapaHBox" index="2"]
+layout_mode = 2
+
+[node name="BotaoAvancar" type="TextureButton" parent="EtapaHBox/AspectRatioContainer3" index="0"]
+custom_minimum_size = Vector2(100, 50)
+layout_mode = 2
+texture_normal = ExtResource("18_wlpvm")
+ignore_texture_size = true
+stretch_mode = 5
+script = SubResource("18")
+
+[connection signal="focus_entered" from="TituloHBox/AspectRatioContainer2/TituloBarra/LineEdit" to="TituloHBox/AspectRatioContainer2/TituloBarra/LineEdit" method="_on_LineEdit_focus_entered"]
+[connection signal="focus_exited" from="TituloHBox/AspectRatioContainer2/TituloBarra/LineEdit" to="TituloHBox/AspectRatioContainer2/TituloBarra/LineEdit" method="_on_LineEdit_focus_exited"]
+[connection signal="gui_input" from="TituloHBox/AspectRatioContainer2/TituloBarra/LineEdit" to="TituloHBox/AspectRatioContainer2/TituloBarra/LineEdit" method="_on_LineEdit_gui_input"]
+[connection signal="text_submitted" from="TituloHBox/AspectRatioContainer2/TituloBarra/LineEdit" to="TituloHBox/AspectRatioContainer2/TituloBarra/LineEdit" method="_on_LineEdit_text_entered"]
+[connection signal="focus_entered" from="TagsHBox/AspectRatioContainer2/TagsBarra/LineEdit2" to="TagsHBox/AspectRatioContainer2/TagsBarra/LineEdit2" method="_on_LineEdit2_focus_entered"]
+[connection signal="focus_exited" from="TagsHBox/AspectRatioContainer2/TagsBarra/LineEdit2" to="TagsHBox/AspectRatioContainer2/TagsBarra/LineEdit2" method="_on_LineEdit2_focus_exited"]
+[connection signal="gui_input" from="TagsHBox/AspectRatioContainer2/TagsBarra/LineEdit2" to="TagsHBox/AspectRatioContainer2/TagsBarra/LineEdit2" method="_on_LineEdit2_gui_input"]
+[connection signal="text_submitted" from="TagsHBox/AspectRatioContainer2/TagsBarra/LineEdit2" to="TagsHBox/AspectRatioContainer2/TagsBarra/LineEdit2" method="_on_LineEdit2_text_entered"]
+[connection signal="button_down" from="SomTituloHBox/AspectRatioContainer3/SomTituloBotao" to="SomTituloHBox/AspectRatioContainer3/SomTituloBotao" method="_on_SomTituloBotao_button_down"]
+[connection signal="button_up" from="SomTituloHBox/AspectRatioContainer3/SomTituloBotao" to="SomTituloHBox/AspectRatioContainer3/SomTituloBotao" method="_on_SomTituloBotao_button_up"]
+[connection signal="focus_entered" from="SomTituloHBox/AspectRatioContainer3/SomTituloBotao" to="SomTituloHBox/AspectRatioContainer3/SomTituloBotao" method="_on_SomTituloBotao_focus_entered"]
+[connection signal="focus_exited" from="SomTituloHBox/AspectRatioContainer3/SomTituloBotao" to="SomTituloHBox/AspectRatioContainer3/SomTituloBotao" method="_on_SomTituloBotao_focus_exited"]
+[connection signal="pressed" from="SomTituloHBox/AspectRatioContainer3/SomTituloBotao" to="SomTituloHBox/AspectRatioContainer3/SomTituloBotao" method="_on_SomTituloBotao_pressed"]
+[connection signal="button_down" from="SonsHBox/HBoxContainer3/AspectRatioContainer3/ImagemCapaBotao" to="SonsHBox/HBoxContainer3/AspectRatioContainer3/ImagemCapaBotao" method="_on_ImagemCapaBotao_button_down"]
+[connection signal="button_up" from="SonsHBox/HBoxContainer3/AspectRatioContainer3/ImagemCapaBotao" to="SonsHBox/HBoxContainer3/AspectRatioContainer3/ImagemCapaBotao" method="_on_ImagemCapaBotao_button_up"]
+[connection signal="focus_entered" from="SonsHBox/HBoxContainer3/AspectRatioContainer3/ImagemCapaBotao" to="SonsHBox/HBoxContainer3/AspectRatioContainer3/ImagemCapaBotao" method="_on_ImagemCapaBotao_focus_entered"]
+[connection signal="focus_exited" from="SonsHBox/HBoxContainer3/AspectRatioContainer3/ImagemCapaBotao" to="SonsHBox/HBoxContainer3/AspectRatioContainer3/ImagemCapaBotao" method="_on_ImagemCapaBotao_focus_exited"]
+[connection signal="pressed" from="SonsHBox/HBoxContainer3/AspectRatioContainer3/ImagemCapaBotao" to="SonsHBox/HBoxContainer3/AspectRatioContainer3/ImagemCapaBotao" method="_on_ImagemCapaBotao_pressed"]
+[connection signal="button_down" from="SonsHBox/HBoxContainer4/AspectRatioContainer3/SomAcertoBotao" to="SonsHBox/HBoxContainer4/AspectRatioContainer3/SomAcertoBotao" method="_on_SomAcertoBotao_button_down"]
+[connection signal="button_up" from="SonsHBox/HBoxContainer4/AspectRatioContainer3/SomAcertoBotao" to="SonsHBox/HBoxContainer4/AspectRatioContainer3/SomAcertoBotao" method="_on_SomAcertoBotao_button_up"]
+[connection signal="focus_entered" from="SonsHBox/HBoxContainer4/AspectRatioContainer3/SomAcertoBotao" to="SonsHBox/HBoxContainer4/AspectRatioContainer3/SomAcertoBotao" method="_on_SomAcertoBotao_focus_entered"]
+[connection signal="focus_exited" from="SonsHBox/HBoxContainer4/AspectRatioContainer3/SomAcertoBotao" to="SonsHBox/HBoxContainer4/AspectRatioContainer3/SomAcertoBotao" method="_on_SomAcertoBotao_focus_exited"]
+[connection signal="pressed" from="SonsHBox/HBoxContainer4/AspectRatioContainer3/SomAcertoBotao" to="SonsHBox/HBoxContainer4/AspectRatioContainer3/SomAcertoBotao" method="_on_SomAcertoBotao_pressed"]
+[connection signal="button_down" from="SonsHBox/HBoxContainer5/AspectRatioContainer3/SomErroBotao" to="SonsHBox/HBoxContainer5/AspectRatioContainer3/SomErroBotao" method="_on_SomErroBotao_button_down"]
+[connection signal="button_up" from="SonsHBox/HBoxContainer5/AspectRatioContainer3/SomErroBotao" to="SonsHBox/HBoxContainer5/AspectRatioContainer3/SomErroBotao" method="_on_SomErroBotao_button_up"]
+[connection signal="focus_entered" from="SonsHBox/HBoxContainer5/AspectRatioContainer3/SomErroBotao" to="SonsHBox/HBoxContainer5/AspectRatioContainer3/SomErroBotao" method="_on_SomErroBotao_focus_entered"]
+[connection signal="focus_exited" from="SonsHBox/HBoxContainer5/AspectRatioContainer3/SomErroBotao" to="SonsHBox/HBoxContainer5/AspectRatioContainer3/SomErroBotao" method="_on_SomErroBotao_focus_exited"]
+[connection signal="pressed" from="SonsHBox/HBoxContainer5/AspectRatioContainer3/SomErroBotao" to="SonsHBox/HBoxContainer5/AspectRatioContainer3/SomErroBotao" method="_on_SomErroBotao_pressed"]
+[connection signal="button_down" from="EtapaHBox/AspectRatioContainer4/BotaoVoltar" to="EtapaHBox/AspectRatioContainer4/BotaoVoltar" method="_on_BotaoVoltar_button_down"]
+[connection signal="button_up" from="EtapaHBox/AspectRatioContainer4/BotaoVoltar" to="EtapaHBox/AspectRatioContainer4/BotaoVoltar" method="_on_BotaoVoltar_button_up"]
+[connection signal="focus_entered" from="EtapaHBox/AspectRatioContainer4/BotaoVoltar" to="EtapaHBox/AspectRatioContainer4/BotaoVoltar" method="_on_BotaoVoltar_focus_entered"]
+[connection signal="focus_exited" from="EtapaHBox/AspectRatioContainer4/BotaoVoltar" to="EtapaHBox/AspectRatioContainer4/BotaoVoltar" method="_on_BotaoVoltar_focus_exited"]
+[connection signal="pressed" from="EtapaHBox/AspectRatioContainer4/BotaoVoltar" to="EtapaHBox/AspectRatioContainer4/BotaoVoltar" method="_on_BotaoVoltar_pressed"]
+[connection signal="button_down" from="EtapaHBox/AspectRatioContainer3/BotaoAvancar" to="EtapaHBox/AspectRatioContainer3/BotaoAvancar" method="_on_BotaoAvancar_button_down"]
+[connection signal="button_up" from="EtapaHBox/AspectRatioContainer3/BotaoAvancar" to="EtapaHBox/AspectRatioContainer3/BotaoAvancar" method="_on_BotaoAvancar_button_up"]
+[connection signal="focus_entered" from="EtapaHBox/AspectRatioContainer3/BotaoAvancar" to="EtapaHBox/AspectRatioContainer3/BotaoAvancar" method="_on_BotaoAvancar_focus_entered"]
+[connection signal="focus_exited" from="EtapaHBox/AspectRatioContainer3/BotaoAvancar" to="EtapaHBox/AspectRatioContainer3/BotaoAvancar" method="_on_BotaoAvancar_focus_exited"]
+[connection signal="pressed" from="EtapaHBox/AspectRatioContainer3/BotaoAvancar" to="EtapaHBox/AspectRatioContainer3/BotaoAvancar" method="_on_BotaoAvancar_pressed"]

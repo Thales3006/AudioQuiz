@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bm8vb3b2s8xys"
+path="res://.godot/imported/Cobra MP3 +8dB.mp3-d553dc5076b9fe684b3412464493292d.mp3str"
+
+[deps]
+
+source_file="res://Assets/User/Sons/Leitura/Cobra MP3 +8dB.mp3"
+dest_files=["res://.godot/imported/Cobra MP3 +8dB.mp3-d553dc5076b9fe684b3412464493292d.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

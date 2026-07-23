@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="Quiz" load_steps=9 format=3 uid="uid://b2u7i8r5a0wtj"]
+
+[ext_resource type="Texture2D" uid="uid://be6ai0sqqo1gr" path="res://Assets/User/Imagens/quiz-2432440_1280.png" id="1_vo7xd"]
+[ext_resource type="Resource" uid="uid://ckim3k4by2d5w" path="res://Resources/Perguntas/Teste/qual_é_a_primeira_letra_do_alfabeto.tres" id="2_p0e7g"]
+[ext_resource type="Resource" uid="uid://0hxkm2nq4cwk" path="res://Resources/Perguntas/Teste/qual_desses_animais_é_um_mamifero.tres" id="3_ry1he"]
+[ext_resource type="Resource" uid="uid://lwj2y6vorvf2" path="res://Resources/Perguntas/Teste/escolha_uma_das_opções_que_não_iniclua_uma_planta.tres" id="4_og0g5"]
+[ext_resource type="Resource" uid="uid://e0kfdpj0hich" path="res://Resources/Perguntas/Teste/esfinge.tres" id="5_4w43m"]
+[ext_resource type="Script" path="res://Scripts/ResourcesScripts/Quiz.gd" id="6_06tqw"]
+[ext_resource type="AudioStream" uid="uid://ccmhhfqrgwh4h" path="res://Assets/User/Sons/EfeitosSonoros/OK message-incoming-132126 V3 -10dB.mp3" id="7_g5abi"]
+[ext_resource type="AudioStream" uid="uid://djtfja7htvmp0" path="res://Assets/User/Sons/EfeitosSonoros/OK error-2-126514 V2 -12dB.mp3" id="8_vsjkd"]
+
+[resource]
+script = ExtResource("6_06tqw")
+tituloTexto = "Quiz teste"
+tagsTexto = PackedStringArray("teste 1", " abc")
+capaImagem = ExtResource("1_vo7xd")
+somCorreto = ExtResource("7_g5abi")
+somErrado = ExtResource("8_vsjkd")
+perguntasArray = Array[Resource("res://Scripts/ResourcesScripts/Pergunta.gd")]([ExtResource("2_p0e7g"), ExtResource("3_ry1he"), ExtResource("4_og0g5"), ExtResource("5_4w43m")])

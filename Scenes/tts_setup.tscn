@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://c0bpujoltfyok"]
+
+[ext_resource type="Script" path="res://Scripts/tts_setup.gd" id="1_35oxf"]
+
+[node name="Node" type="Node"]
+script = ExtResource("1_35oxf")

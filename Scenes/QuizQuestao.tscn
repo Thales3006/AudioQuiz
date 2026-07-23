@@ -1,0 +1,451 @@
+[gd_scene load_steps=23 format=3 uid="uid://r72s1ukgy51a"]
+
+[ext_resource type="PackedScene" uid="uid://dbii1g5napm1a" path="res://Scenes/MenuBase.tscn" id="1"]
+[ext_resource type="Texture2D" uid="uid://b58s28cuvgn55" path="res://Assets/Elementos/8_0007_Group-8.png" id="2"]
+[ext_resource type="Script" path="res://Scripts/QuizQuestao.gd" id="2_rgs36"]
+[ext_resource type="Script" path="res://Scripts/PerguntaLabel.gd" id="3_l4yhu"]
+[ext_resource type="FontFile" uid="uid://cq7u10ccvx11r" path="res://Assets/Fonte/LuckiestGuy-Regular.ttf" id="3_sqr8e"]
+[ext_resource type="ButtonGroup" uid="uid://32rd1qdmj4jk" path="res://Scripts/ResourcesScripts/alternativas_button_group.tres" id="6_5lmwl"]
+[ext_resource type="Script" path="res://Scripts/AlternativasContainer.gd" id="6_da7pi"]
+[ext_resource type="Texture2D" uid="uid://bhd7mqyu2icxg" path="res://Assets/Elementos/8_0002_Rectangle-2-copy-2.png" id="7"]
+[ext_resource type="Texture2D" uid="uid://byf5oguxjbt5d" path="res://Assets/Elementos/alt1G.png" id="8_2evfd"]
+[ext_resource type="Texture2D" uid="uid://xd3ptqxbwdgj" path="res://Assets/Elementos/alt2.png" id="8_4la00"]
+[ext_resource type="Texture2D" uid="uid://ijicexls1ijp" path="res://Assets/Elementos/alt1.png" id="8_ua7nd"]
+[ext_resource type="Texture2D" uid="uid://77g5h7uuid36" path="res://Assets/Elementos/alt2G.png" id="9_w4e3c"]
+[ext_resource type="Texture2D" uid="uid://b84lylurhg1mp" path="res://Assets/Elementos/alt3G.png" id="10_78vy6"]
+[ext_resource type="Texture2D" uid="uid://cpm1ixjposs1q" path="res://Assets/Elementos/alt4G.png" id="11_l3c7u"]
+[ext_resource type="Texture2D" uid="uid://c477wnqskp73g" path="res://Assets/Elementos/alt3.png" id="12_5bf2i"]
+[ext_resource type="Texture2D" uid="uid://dc0rmpudjy7bj" path="res://Assets/Elementos/alt4.png" id="14_juxm5"]
+
+[sub_resource type="GDScript" id="GDScript_56sgt"]
+script/source = "extends TextureButton
+
+signal playSound(i:int)
+signal atualizarAlt(i:int)
+
+# Called when the node enters the scene tree for the first time.
+func _ready():
+	pass # Replace with function body.
+
+
+
+
+
+func _on_pressed():
+	print_debug(\"pressed\")
+	atualizarAlt.emit(0)
+	get_tree().get_root().get_child(0).get_node(\"ControladorAudio\").say(\"Alternativa selecionada\")
+	#self.modulate = Color(0.160784, 0.878431, 0.235295)
+
+
+func _on_button_down():
+	pass
+	#self.modulate = Color(0.615686, 0.615686, 0.486276)
+
+
+func _on_button_up():
+	pass
+#	if !self.button_pressed:
+#		self.modulate = Color(1, 1, 1)
+#	else:
+#		self.modulate = Color(0.160784, 0.878431, 0.235295)
+
+
+func _on_focus_entered():
+	playSound.emit(0)
+	self.modulate = Color(0.615686, 0.615686, 0.486276)
+	
+
+
+func _on_focus_exited():
+	self.modulate = Color(1, 1, 1)
+"
+
+[sub_resource type="GDScript" id="GDScript_f42lh"]
+script/source = "extends TextureButton
+
+signal playSound(i:int)
+signal atualizarAlt(i:int)
+
+# Called when the node enters the scene tree for the first time.
+func _ready():
+	pass # Replace with function body.
+
+
+
+
+
+func _on_pressed():
+	print_debug(\"pressed\")
+	atualizarAlt.emit(1)
+	get_tree().get_root().get_child(0).get_node(\"ControladorAudio\").say(\"Alternativa selecionada\")
+	#self.modulate = Color(0.160784, 0.878431, 0.235295)
+
+
+func _on_button_down():
+	pass
+	#self.modulate = Color(0.615686, 0.615686, 0.486276)
+
+
+func _on_button_up():
+	pass
+	#self.modulate = Color(1, 1, 1)
+
+
+func _on_focus_entered():
+	playSound.emit(1)
+	self.modulate = Color(0.615686, 0.615686, 0.486276)
+	
+
+
+func _on_focus_exited():
+	pass
+	self.modulate = Color(1, 1, 1)
+"
+
+[sub_resource type="GDScript" id="GDScript_s0qij"]
+script/source = "extends TextureButton
+
+signal playSound(i:int)
+signal atualizarAlt(i:int)
+
+# Called when the node enters the scene tree for the first time.
+func _ready():
+	pass # Replace with function body.
+
+
+
+
+func _on_pressed():
+	print_debug(\"pressed\")
+	atualizarAlt.emit(2)
+	get_tree().get_root().get_child(0).get_node(\"ControladorAudio\").say(\"Alternativa selecionada\")
+	#self.modulate = Color(0.160784, 0.878431, 0.235295)
+
+
+func _on_button_down():
+	pass
+	#self.modulate = Color(0.615686, 0.615686, 0.486276)
+
+
+func _on_button_up():
+	pass
+	#self.modulate = Color(1, 1, 1)
+
+
+func _on_focus_entered():
+	playSound.emit(2)
+	self.modulate = Color(0.615686, 0.615686, 0.486276)
+	
+
+
+func _on_focus_exited():
+	pass
+	self.modulate = Color(1, 1, 1)
+"
+
+[sub_resource type="GDScript" id="GDScript_qyihl"]
+script/source = "extends TextureButton
+
+signal playSound(i:int)
+signal atualizarAlt(i:int)
+
+# Called when the node enters the scene tree for the first time.
+func _ready():
+
+	pass # Replace with function body.
+
+
+
+
+
+func _on_pressed():
+	print_debug(\"pressed\")
+	atualizarAlt.emit(3)
+	get_tree().get_root().get_child(0).get_node(\"ControladorAudio\").say(\"Alternativa selecionada\")
+	#self.modulate = Color(0.160784, 0.878431, 0.235295)
+
+
+func _on_button_down():
+	pass
+	#self.modulate = Color(0.615686, 0.615686, 0.486276)
+
+
+func _on_button_up():
+	pass
+	#self.modulate = Color(1, 1, 1)
+
+
+func _on_focus_entered():
+	playSound.emit(3)
+	self.modulate = Color(0.615686, 0.615686, 0.486276)
+	
+
+
+func _on_focus_exited():
+	pass
+	self.modulate = Color(1, 1, 1)
+"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_16x4a"]
+load_path = "res://.godot/imported/8_0000_Group-6.png-0abb49e9bf158c8f464f12a9ca97f7be.ctex"
+
+[sub_resource type="GDScript" id="GDScript_vp7mt"]
+script/source = "extends TextureButton
+
+
+# Declare member variables here. Examples:
+# var a = 2
+# var b = \"text\"
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready():
+	pass
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+#func _process(delta):
+#	pass
+
+
+func _on_pressed():
+	print_debug(\"pressed\")
+	self.modulate = Color(0.615686, 0.615686, 0.486275)
+	#get_tree().get_root().get_child(0).get_node(\"ControladorAudio\").say(\"Confirmar\")
+
+func _on_button_down():
+	self.modulate = Color(0.615686, 0.615686, 0.486275)
+
+
+
+func _on_button_up():
+	self.modulate = Color(1, 1, 1)
+
+
+func _on_focus_entered():
+	self.modulate = Color(0.160784, 0.878431, 0.235294)
+	get_tree().get_root().get_child(0).get_node(\"ControladorAudio\").say(\"Confirmar\")
+
+
+func _on_focus_exited():
+	self.modulate = Color(1, 1, 1)
+"
+
+[node name="QuizQuestao" instance=ExtResource("1")]
+script = ExtResource("2_rgs36")
+
+[node name="PerguntaTextura" type="TextureRect" parent="." index="1"]
+layout_mode = 0
+offset_top = 24.0
+offset_right = 771.0
+offset_bottom = 256.0
+focus_mode = 2
+texture = ExtResource("2")
+expand_mode = 1
+
+[node name="PerguntaLabel" type="RichTextLabel" parent="PerguntaTextura" index="0"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.095
+anchor_right = 0.921
+anchor_bottom = 0.819
+offset_top = 25.96
+offset_right = -0.0910034
+offset_bottom = -0.00799561
+grow_horizontal = 2
+grow_vertical = 2
+focus_mode = 2
+mouse_filter = 2
+theme_override_fonts/normal_font = ExtResource("3_sqr8e")
+theme_override_font_sizes/normal_font_size = 50
+bbcode_enabled = true
+script = ExtResource("3_l4yhu")
+
+[node name="AlternativasContainer" type="VBoxContainer" parent="." index="2"]
+layout_mode = 0
+anchor_bottom = 1.0
+offset_left = 19.0
+offset_top = 274.0
+offset_right = 716.0
+offset_bottom = -26.0
+theme_override_constants/separation = 8
+script = ExtResource("6_da7pi")
+
+[node name="AlternativaA" type="TextureButton" parent="AlternativasContainer" index="0"]
+custom_minimum_size = Vector2(0, 102)
+layout_mode = 2
+toggle_mode = true
+button_group = ExtResource("6_5lmwl")
+texture_normal = ExtResource("8_ua7nd")
+texture_pressed = ExtResource("8_2evfd")
+ignore_texture_size = true
+stretch_mode = 5
+script = SubResource("GDScript_56sgt")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="AlternativasContainer/AlternativaA" index="0"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 115.0
+offset_top = 34.0
+offset_right = -11.0
+offset_bottom = -21.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_fonts/normal_font = ExtResource("3_sqr8e")
+theme_override_font_sizes/normal_font_size = 38
+bbcode_enabled = true
+
+[node name="AlternativaB" type="TextureButton" parent="AlternativasContainer" index="1"]
+custom_minimum_size = Vector2(0, 102)
+layout_mode = 2
+toggle_mode = true
+button_group = ExtResource("6_5lmwl")
+texture_normal = ExtResource("8_4la00")
+texture_pressed = ExtResource("9_w4e3c")
+ignore_texture_size = true
+stretch_mode = 5
+script = SubResource("GDScript_f42lh")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="AlternativasContainer/AlternativaB" index="0"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 115.0
+offset_top = 34.0
+offset_right = -11.0
+offset_bottom = -21.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_fonts/normal_font = ExtResource("3_sqr8e")
+theme_override_font_sizes/normal_font_size = 38
+bbcode_enabled = true
+
+[node name="AlternativaC" type="TextureButton" parent="AlternativasContainer" index="2"]
+custom_minimum_size = Vector2(0, 102)
+layout_mode = 2
+toggle_mode = true
+button_group = ExtResource("6_5lmwl")
+texture_normal = ExtResource("12_5bf2i")
+texture_pressed = ExtResource("10_78vy6")
+ignore_texture_size = true
+stretch_mode = 5
+script = SubResource("GDScript_s0qij")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="AlternativasContainer/AlternativaC" index="0"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 115.0
+offset_top = 34.0
+offset_right = -11.0
+offset_bottom = -21.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_fonts/normal_font = ExtResource("3_sqr8e")
+theme_override_font_sizes/normal_font_size = 38
+bbcode_enabled = true
+
+[node name="AlternativaD" type="TextureButton" parent="AlternativasContainer" index="3"]
+custom_minimum_size = Vector2(0, 102)
+layout_mode = 2
+toggle_mode = true
+button_group = ExtResource("6_5lmwl")
+texture_normal = ExtResource("14_juxm5")
+texture_pressed = ExtResource("11_l3c7u")
+ignore_texture_size = true
+stretch_mode = 5
+script = SubResource("GDScript_qyihl")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="AlternativasContainer/AlternativaD" index="0"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 115.0
+offset_top = 34.0
+offset_right = -11.0
+offset_bottom = -21.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_fonts/normal_font = ExtResource("3_sqr8e")
+theme_override_font_sizes/normal_font_size = 38
+bbcode_enabled = true
+
+[node name="PerguntaImagem" type="TextureRect" parent="." index="3"]
+layout_mode = 0
+offset_left = 779.0
+offset_top = 32.0
+offset_right = 1245.0
+offset_bottom = 362.0
+texture = ExtResource("7")
+expand_mode = 1
+
+[node name="Texture" type="TextureRect" parent="PerguntaImagem" index="0"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 5.0
+offset_top = 5.0
+offset_right = -5.0
+offset_bottom = -5.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ConfirmarBotao" type="TextureButton" parent="." index="4"]
+layout_mode = 0
+offset_left = 779.0
+offset_top = 596.0
+offset_right = 1258.0
+offset_bottom = 703.0
+texture_normal = SubResource("CompressedTexture2D_16x4a")
+ignore_texture_size = true
+stretch_mode = 4
+script = SubResource("GDScript_vp7mt")
+
+[connection signal="focus_entered" from="PerguntaTextura/PerguntaLabel" to="." method="_on_pergunta_label_focus_entered"]
+[connection signal="atualizarAlt" from="AlternativasContainer/AlternativaA" to="." method="atualizarAltSelecao"]
+[connection signal="button_down" from="AlternativasContainer/AlternativaA" to="AlternativasContainer/AlternativaA" method="_on_button_down"]
+[connection signal="button_up" from="AlternativasContainer/AlternativaA" to="AlternativasContainer/AlternativaA" method="_on_button_up"]
+[connection signal="focus_entered" from="AlternativasContainer/AlternativaA" to="AlternativasContainer/AlternativaA" method="_on_focus_entered"]
+[connection signal="focus_exited" from="AlternativasContainer/AlternativaA" to="AlternativasContainer/AlternativaA" method="_on_focus_exited"]
+[connection signal="playSound" from="AlternativasContainer/AlternativaA" to="." method="playsound"]
+[connection signal="pressed" from="AlternativasContainer/AlternativaA" to="AlternativasContainer/AlternativaA" method="_on_pressed"]
+[connection signal="atualizarAlt" from="AlternativasContainer/AlternativaB" to="." method="atualizarAltSelecao"]
+[connection signal="button_down" from="AlternativasContainer/AlternativaB" to="AlternativasContainer/AlternativaB" method="_on_button_down"]
+[connection signal="button_up" from="AlternativasContainer/AlternativaB" to="AlternativasContainer/AlternativaB" method="_on_button_up"]
+[connection signal="focus_entered" from="AlternativasContainer/AlternativaB" to="AlternativasContainer/AlternativaB" method="_on_focus_entered"]
+[connection signal="focus_exited" from="AlternativasContainer/AlternativaB" to="AlternativasContainer/AlternativaB" method="_on_focus_exited"]
+[connection signal="playSound" from="AlternativasContainer/AlternativaB" to="." method="playsound"]
+[connection signal="pressed" from="AlternativasContainer/AlternativaB" to="AlternativasContainer/AlternativaB" method="_on_pressed"]
+[connection signal="atualizarAlt" from="AlternativasContainer/AlternativaC" to="." method="atualizarAltSelecao"]
+[connection signal="button_down" from="AlternativasContainer/AlternativaC" to="AlternativasContainer/AlternativaC" method="_on_button_down"]
+[connection signal="button_up" from="AlternativasContainer/AlternativaC" to="AlternativasContainer/AlternativaC" method="_on_button_up"]
+[connection signal="focus_entered" from="AlternativasContainer/AlternativaC" to="AlternativasContainer/AlternativaC" method="_on_focus_entered"]
+[connection signal="focus_exited" from="AlternativasContainer/AlternativaC" to="AlternativasContainer/AlternativaC" method="_on_focus_exited"]
+[connection signal="playSound" from="AlternativasContainer/AlternativaC" to="." method="playsound"]
+[connection signal="pressed" from="AlternativasContainer/AlternativaC" to="AlternativasContainer/AlternativaC" method="_on_pressed"]
+[connection signal="atualizarAlt" from="AlternativasContainer/AlternativaD" to="." method="atualizarAltSelecao"]
+[connection signal="button_down" from="AlternativasContainer/AlternativaD" to="AlternativasContainer/AlternativaD" method="_on_button_down"]
+[connection signal="button_up" from="AlternativasContainer/AlternativaD" to="AlternativasContainer/AlternativaD" method="_on_button_up"]
+[connection signal="focus_entered" from="AlternativasContainer/AlternativaD" to="AlternativasContainer/AlternativaD" method="_on_focus_entered"]
+[connection signal="focus_exited" from="AlternativasContainer/AlternativaD" to="AlternativasContainer/AlternativaD" method="_on_focus_exited"]
+[connection signal="playSound" from="AlternativasContainer/AlternativaD" to="." method="playsound"]
+[connection signal="pressed" from="AlternativasContainer/AlternativaD" to="AlternativasContainer/AlternativaD" method="_on_pressed"]
+[connection signal="button_down" from="ConfirmarBotao" to="ConfirmarBotao" method="_on_button_down"]
+[connection signal="button_up" from="ConfirmarBotao" to="ConfirmarBotao" method="_on_button_up"]
+[connection signal="focus_entered" from="ConfirmarBotao" to="ConfirmarBotao" method="_on_focus_entered"]
+[connection signal="focus_exited" from="ConfirmarBotao" to="ConfirmarBotao" method="_on_focus_exited"]
+[connection signal="pressed" from="ConfirmarBotao" to="." method="corrigirSelecao"]
+[connection signal="pressed" from="ConfirmarBotao" to="ConfirmarBotao" method="_on_pressed"]

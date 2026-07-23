@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://ccmhhfqrgwh4h"
+path="res://.godot/imported/OK message-incoming-132126 V3 -10dB.mp3-6d7d3707c8a81db66fd80c17faa0225f.mp3str"
+
+[deps]
+
+source_file="res://Assets/User/Sons/EfeitosSonoros/OK message-incoming-132126 V3 -10dB.mp3"
+dest_files=["res://.godot/imported/OK message-incoming-132126 V3 -10dB.mp3-6d7d3707c8a81db66fd80c17faa0225f.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

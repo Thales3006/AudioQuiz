@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://wk6awx0hihsl"
+path="res://.godot/imported/Escolha_opção_planta MP3 +6dB.mp3-42f838df6ae552ecc8e4b16adee0d676.mp3str"
+
+[deps]
+
+source_file="res://Assets/User/Sons/Leitura/Escolha_opção_planta MP3 +6dB.mp3"
+dest_files=["res://.godot/imported/Escolha_opção_planta MP3 +6dB.mp3-42f838df6ae552ecc8e4b16adee0d676.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

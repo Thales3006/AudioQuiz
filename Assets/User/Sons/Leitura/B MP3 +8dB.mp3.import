@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://cwrk0eh4jpdqo"
+path="res://.godot/imported/B MP3 +8dB.mp3-b0e49e1beee94d4b01585135db1e86d2.mp3str"
+
+[deps]
+
+source_file="res://Assets/User/Sons/Leitura/B MP3 +8dB.mp3"
+dest_files=["res://.godot/imported/B MP3 +8dB.mp3-b0e49e1beee94d4b01585135db1e86d2.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

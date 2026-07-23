@@ -1,0 +1,405 @@
+[gd_scene load_steps=21 format=3 uid="uid://b27ca7fm27obw"]
+
+[ext_resource type="PackedScene" uid="uid://dbii1g5napm1a" path="res://Scenes/MenuBase.tscn" id="1"]
+[ext_resource type="Texture2D" uid="uid://bof4tojs1r0jx" path="res://Assets/Elementos/5_0000s_0004_alternativa.png" id="2"]
+[ext_resource type="Texture2D" uid="uid://6cyde4ii3r4g" path="res://Assets/Elementos/5_0000s_0002_Som-da-alternativa.png" id="3"]
+[ext_resource type="Texture2D" uid="uid://clbbxsh3030d" path="res://Assets/Elementos/6_0006_Rectangle-2.png" id="4"]
+[ext_resource type="Script" path="res://Scripts/NovaAlternativa.gd" id="5"]
+[ext_resource type="Texture2D" uid="uid://dimg06u6kucb3" path="res://Assets/Elementos/5_0001_Group-6-copy.png" id="6"]
+[ext_resource type="Texture2D" uid="uid://bwdiy3ncslgun" path="res://Assets/Elementos/5_0000s_0000_alternativa-correta_.png" id="7"]
+[ext_resource type="Texture2D" uid="uid://cc5tcn2p8ex0w" path="res://Assets/Elementos/5_0000s_0003_Group-6-copy-2.png" id="7_row0v"]
+[ext_resource type="Texture2D" uid="uid://ckdf1a4r8oeas" path="res://Assets/Elementos/5_0003_Group-8.png" id="8"]
+[ext_resource type="FontFile" uid="uid://cq7u10ccvx11r" path="res://Assets/Fonte/LuckiestGuy-Regular.ttf" id="9"]
+[ext_resource type="Texture2D" uid="uid://df0im4tbaahr0" path="res://Assets/Elementos/5_0000s_0001_Ellipse-3-copy.png" id="12_myrkl"]
+
+[sub_resource type="FontFile" id="3"]
+fallbacks = Array[Font]([ExtResource("9")])
+face_index = null
+embolden = null
+transform = null
+
+[sub_resource type="StyleBoxEmpty" id="2"]
+
+[sub_resource type="StyleBoxEmpty" id="1"]
+
+[sub_resource type="GDScript" id="10"]
+script/source = "extends LineEdit
+
+
+# Declare member variables here. Examples:
+# var a = 2
+# var b = \"text\"
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready():
+	self.grab_focus()
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+#func _process(delta):
+#	pass
+
+
+func _on_LineEdit_text_entered(new_text):
+	pass
+	#get_tree().get_root().get_child(0).get_node(\"ControladorCriacaoQuiz\").updateQuestionField(\"enunciadoTexto\", new_text)
+
+
+func _on_LineEdit_focus_exited():
+	pass
+	#get_tree().get_root().get_child(0).get_node(\"ControladorCriacaoQuiz\").updateQuestionField(\"enunciadoTexto\", self.text)
+
+
+func _on_LineEdit_focus_entered():
+	pass # Replace with function body.
+"
+
+[sub_resource type="GDScript" id="GDScript_qvekm"]
+script/source = "extends TextureButton
+
+
+# Declare member variables here. Examples:
+# var a = 2
+# var b = \"text\"
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready():
+	pass
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+#func _process(delta):
+#	pass
+
+
+func _on_SomAlternativaBotao_pressed():
+	print_debug(\"pressed\")
+	self.modulate = Color(0.615686, 0.615686, 0.486275)
+	get_tree().get_root().get_child(0).get_node(\"ControladorAudio\").say(\"selecionar som da alternativa\")
+	get_tree().get_root().get_child(0).get_node(\"ControladorDialog\").chooseFile3(\"alternativasAudios\")
+
+
+func _on_SomAlternativaBotao_button_down():
+	self.modulate = Color(0.615686, 0.615686, 0.486275)
+
+
+func _on_SomAlternativaBotao_button_up():
+	self.modulate = Color(1, 1, 1)
+
+
+func _on_SomAlternativaBotao_focus_entered():
+	self.modulate = Color(0.160784, 0.878431, 0.235294)
+	get_tree().get_root().get_child(0).get_node(\"ControladorAudio\").say(\"selecionar som da alternativa\")
+
+
+func _on_SomAlternativaBotao_focus_exited():
+	self.modulate = Color(1, 1, 1)
+"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_b4rde"]
+load_path = "res://.godot/imported/5_0002_Group-6.png-fa9fae7c37b00eb37c313e3e120cf9b4.ctex"
+
+[sub_resource type="GDScript" id="GDScript_outme"]
+script/source = "extends TextureButton
+
+
+# Declare member variables here. Examples:
+# var a = 2
+# var b = \"text\"
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready():
+	self.grab_focus()
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+#func _process(delta):
+#	pass
+
+
+func _on_Cancelar_pressed():
+	print_debug(\"pressed\")
+	self.modulate = Color(0.615686, 0.615686, 0.486275)
+	print(\"entrar menu principal editor\")
+	get_tree().get_root().get_child(0).get_node(\"ControladorAudio\").say(\"cancelar\")
+	get_tree().get_root().get_child(0).get_node(\"ControladorMenus\").add_child(load(\"res://Scenes/MainMenu.tscn\").instantiate())
+	get_tree().get_root().get_child(0).get_node(\"ControladorMenus\").get_node(\"Opcoes\").queue_free()
+
+func _on_Cancelar_button_down():
+	self.modulate = Color(0.615686, 0.615686, 0.486275)
+
+
+
+func _on_Cancelar_button_up():
+	self.modulate = Color(1, 1, 1)
+
+
+func _on_Cancelar_focus_entered():
+	self.modulate = Color(0.160784, 0.878431, 0.235294)
+	get_tree().get_root().get_child(0).get_node(\"ControladorAudio\").say(\"cancelar\")
+
+
+func _on_Cancelar_focus_exited():
+	self.modulate = Color(1, 1, 1)
+"
+
+[sub_resource type="GDScript" id="6"]
+script/source = "extends TextureButton
+
+
+# Declare member variables here. Examples:
+# var a = 2
+# var b = \"text\"
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready():
+	pass
+
+
+func _on_SalvarAlternativa_pressed():
+	print_debug(\"pressed\")
+	self.modulate = Color(0.615686, 0.615686, 0.486275)
+	if $\"../../../TituloHBox/AspectRatioContainer2/TituloBarra/LineEdit\".text == \"\":
+		return
+	self.get_parent().get_parent().get_parent().updateAlternativa()
+	get_tree().get_root().get_child(0).get_node(\"ControladorAudio\").say(\"salvar alternativa\")
+	get_tree().get_root().get_child(0).get_node(\"ControladorMenus\").add_child(load(\"res://Scenes/NovaPergunta.tscn\").instantiate())
+	get_tree().get_root().get_child(0).get_node(\"ControladorMenus\").get_node(\"NovaAlternativa\").queue_free()
+
+func _on_SalvarAlternativa_button_down():
+	self.modulate = Color(0.615686, 0.615686, 0.486275)
+
+
+func _on_SalvarAlternativa_button_up():
+	self.modulate = Color(1, 1, 1)
+
+
+func _on_SalvarAlternativa_focus_entered():
+	self.modulate = Color(0.160784, 0.878431, 0.235294)
+	get_tree().get_root().get_child(0).get_node(\"ControladorAudio\").say(\"salvar alternativa\")
+
+
+func _on_SalvarAlternativa_focus_exited():
+	self.modulate = Color(1, 1, 1)
+"
+
+[sub_resource type="GDScript" id="4"]
+script/source = "extends TextureButton
+
+
+# Declare member variables here. Examples:
+# var a = 2
+# var b = \"text\"
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready():
+	pass
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+#func _process(delta):
+#	pass
+
+
+func _on_AltCorr_pressed():
+	print_debug(self.pressed)
+	if self.button_pressed == false:
+		self.modulate = Color(1, 1, 1)
+		print(\"a alternativa foi selecionada como incorreta\")
+		get_tree().get_root().get_child(0).get_node(\"ControladorAudio\").say(\"A alternativa foi selecionada como incorreta\")
+	else:
+		print(\"a alternativa foi selecionada como correta\")
+		get_tree().get_root().get_child(0).get_node(\"ControladorAudio\").say(\"A alternativa foi selecionada como correta\")
+		self.modulate = Color(0, 1, 0.952941)
+
+
+func _on_AltCorr_focus_entered():
+	if self.button_pressed == false:
+		get_tree().get_root().get_child(0).get_node(\"ControladorAudio\").say(\"A alternativa foi selecionada como incorreta\")
+	else:
+		get_tree().get_root().get_child(0).get_node(\"ControladorAudio\").say(\"A foi selecionada como correta\")
+"
+
+[node name="NovaAlternativa" instance=ExtResource("1")]
+script = ExtResource("5")
+
+[node name="Background" parent="." index="0"]
+pivot_offset = Vector2(640, 510.081)
+
+[node name="Opcoes" type="TextureRect" parent="." index="1"]
+custom_minimum_size = Vector2(0, 150)
+layout_mode = 0
+offset_top = 50.0
+offset_right = 1280.0
+offset_bottom = 200.0
+size_flags_horizontal = 3
+size_flags_vertical = 0
+texture = ExtResource("8")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TituloHBox" type="HBoxContainer" parent="." index="2"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -502.0
+offset_top = -72.0
+offset_right = 502.0
+offset_bottom = 12.0
+theme_override_constants/separation = 30
+alignment = 1
+
+[node name="AspectRatioContainer" type="AspectRatioContainer" parent="TituloHBox" index="0"]
+layout_mode = 2
+
+[node name="CenterContainer" type="CenterContainer" parent="TituloHBox/AspectRatioContainer" index="0"]
+layout_mode = 2
+
+[node name="TituloLabel" type="TextureRect" parent="TituloHBox/AspectRatioContainer/CenterContainer" index="0"]
+layout_mode = 2
+texture = ExtResource("2")
+
+[node name="AspectRatioContainer2" type="AspectRatioContainer" parent="TituloHBox" index="1"]
+layout_mode = 2
+
+[node name="TituloBarra" type="TextureRect" parent="TituloHBox/AspectRatioContainer2" index="0"]
+custom_minimum_size = Vector2(700, 0)
+layout_mode = 2
+texture = ExtResource("4")
+expand_mode = 1
+
+[node name="LineEdit" type="LineEdit" parent="TituloHBox/AspectRatioContainer2/TituloBarra" index="0"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = 13.0
+offset_right = -10.0
+offset_bottom = -1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = SubResource("3")
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("2")
+theme_override_styles/focus = SubResource("1")
+placeholder_text = "ALTERNATIVA"
+script = SubResource("10")
+
+[node name="SonsHBox" type="HBoxContainer" parent="." index="3"]
+layout_mode = 0
+offset_left = 374.732
+offset_top = 402.871
+offset_right = 580.732
+offset_bottom = 475.871
+theme_override_constants/separation = 30
+alignment = 1
+
+[node name="HBoxContainer4" type="HBoxContainer" parent="SonsHBox" index="0"]
+layout_mode = 2
+theme_override_constants/separation = 6
+alignment = 1
+
+[node name="AspectRatioContainer3" type="AspectRatioContainer" parent="SonsHBox/HBoxContainer4" index="0"]
+layout_mode = 2
+
+[node name="SomAlternativaBotao" type="TextureButton" parent="SonsHBox/HBoxContainer4/AspectRatioContainer3" index="0"]
+custom_minimum_size = Vector2(100, 50)
+layout_mode = 2
+texture_normal = ExtResource("7_row0v")
+ignore_texture_size = true
+stretch_mode = 5
+script = SubResource("GDScript_qvekm")
+
+[node name="EtapaHBox" type="HBoxContainer" parent="." index="4"]
+layout_mode = 0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -103.0
+offset_bottom = -18.0
+alignment = 1
+
+[node name="AspectRatioContainer" type="AspectRatioContainer" parent="EtapaHBox" index="0"]
+layout_mode = 2
+size_flags_horizontal = 0
+
+[node name="Cancelar" type="TextureButton" parent="EtapaHBox/AspectRatioContainer" index="0"]
+custom_minimum_size = Vector2(350, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+texture_normal = SubResource("CompressedTexture2D_b4rde")
+ignore_texture_size = true
+stretch_mode = 5
+script = SubResource("GDScript_outme")
+
+[node name="AspectRatioContainer2" type="AspectRatioContainer" parent="EtapaHBox" index="1"]
+layout_mode = 2
+size_flags_horizontal = 0
+
+[node name="SalvarAlternativa" type="TextureButton" parent="EtapaHBox/AspectRatioContainer2" index="0"]
+custom_minimum_size = Vector2(350, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+texture_normal = ExtResource("6")
+ignore_texture_size = true
+stretch_mode = 5
+script = SubResource("6")
+
+[node name="TextureRect" type="TextureRect" parent="." index="5"]
+layout_mode = 0
+offset_left = 182.0
+offset_top = 402.0
+offset_right = 415.0
+offset_bottom = 473.0
+pivot_offset = Vector2(428.965, 73.8711)
+texture = ExtResource("3")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="TextureRect2" type="TextureRect" parent="." index="6"]
+layout_mode = 0
+offset_left = 547.0
+offset_top = 402.0
+offset_right = 973.0
+offset_bottom = 473.0
+pivot_offset = Vector2(428.965, 73.8711)
+texture = ExtResource("7")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="AltCorr" type="TextureButton" parent="." index="7"]
+layout_mode = 0
+offset_left = 988.0
+offset_top = 402.0
+offset_right = 1042.0
+offset_bottom = 473.0
+pivot_offset = Vector2(428.965, 73.8711)
+toggle_mode = true
+texture_normal = ExtResource("12_myrkl")
+ignore_texture_size = true
+stretch_mode = 5
+script = SubResource("4")
+
+[connection signal="focus_entered" from="TituloHBox/AspectRatioContainer2/TituloBarra/LineEdit" to="TituloHBox/AspectRatioContainer2/TituloBarra/LineEdit" method="_on_LineEdit_focus_entered"]
+[connection signal="focus_exited" from="TituloHBox/AspectRatioContainer2/TituloBarra/LineEdit" to="TituloHBox/AspectRatioContainer2/TituloBarra/LineEdit" method="_on_LineEdit_focus_exited"]
+[connection signal="text_submitted" from="TituloHBox/AspectRatioContainer2/TituloBarra/LineEdit" to="TituloHBox/AspectRatioContainer2/TituloBarra/LineEdit" method="_on_LineEdit_text_entered"]
+[connection signal="button_down" from="SonsHBox/HBoxContainer4/AspectRatioContainer3/SomAlternativaBotao" to="SonsHBox/HBoxContainer4/AspectRatioContainer3/SomAlternativaBotao" method="_on_SomAlternativaBotao_button_down"]
+[connection signal="button_up" from="SonsHBox/HBoxContainer4/AspectRatioContainer3/SomAlternativaBotao" to="SonsHBox/HBoxContainer4/AspectRatioContainer3/SomAlternativaBotao" method="_on_SomAlternativaBotao_button_up"]
+[connection signal="focus_entered" from="SonsHBox/HBoxContainer4/AspectRatioContainer3/SomAlternativaBotao" to="SonsHBox/HBoxContainer4/AspectRatioContainer3/SomAlternativaBotao" method="_on_SomAlternativaBotao_focus_entered"]
+[connection signal="focus_exited" from="SonsHBox/HBoxContainer4/AspectRatioContainer3/SomAlternativaBotao" to="SonsHBox/HBoxContainer4/AspectRatioContainer3/SomAlternativaBotao" method="_on_SomAlternativaBotao_focus_exited"]
+[connection signal="pressed" from="SonsHBox/HBoxContainer4/AspectRatioContainer3/SomAlternativaBotao" to="SonsHBox/HBoxContainer4/AspectRatioContainer3/SomAlternativaBotao" method="_on_SomAlternativaBotao_pressed"]
+[connection signal="button_down" from="EtapaHBox/AspectRatioContainer2/SalvarAlternativa" to="EtapaHBox/AspectRatioContainer2/SalvarAlternativa" method="_on_SalvarAlternativa_button_down"]
+[connection signal="button_up" from="EtapaHBox/AspectRatioContainer2/SalvarAlternativa" to="EtapaHBox/AspectRatioContainer2/SalvarAlternativa" method="_on_SalvarAlternativa_button_up"]
+[connection signal="focus_entered" from="EtapaHBox/AspectRatioContainer2/SalvarAlternativa" to="EtapaHBox/AspectRatioContainer2/SalvarAlternativa" method="_on_SalvarAlternativa_focus_entered"]
+[connection signal="focus_exited" from="EtapaHBox/AspectRatioContainer2/SalvarAlternativa" to="EtapaHBox/AspectRatioContainer2/SalvarAlternativa" method="_on_SalvarAlternativa_focus_exited"]
+[connection signal="pressed" from="EtapaHBox/AspectRatioContainer2/SalvarAlternativa" to="EtapaHBox/AspectRatioContainer2/SalvarAlternativa" method="_on_SalvarAlternativa_pressed"]
+[connection signal="focus_entered" from="AltCorr" to="AltCorr" method="_on_AltCorr_focus_entered"]
+[connection signal="pressed" from="AltCorr" to="AltCorr" method="_on_AltCorr_pressed"]

@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://s3tj54ufo08h"
+path="res://.godot/imported/Cadeira MP3 +8dB.mp3-700435b5d352be7fc41f5396a1b825fa.mp3str"
+
+[deps]
+
+source_file="res://Assets/User/Sons/Leitura/Cadeira MP3 +8dB.mp3"
+dest_files=["res://.godot/imported/Cadeira MP3 +8dB.mp3-700435b5d352be7fc41f5396a1b825fa.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

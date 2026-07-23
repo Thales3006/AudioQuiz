@@ -1,0 +1,47 @@
+extends Control
+
+var pasta = "res://Resources/Atividades/"
+
+func loadResources(pasta):
+	var dir = DirAccess.open(pasta)
+	if dir:
+		dir.list_dir_begin()
+		var file_name = dir.get_next()
+		while file_name != "":
+			if file_name == "." or file_name == "..":
+				file_name = dir.get_next()
+				continue
+			if dir.current_is_dir():
+				file_name = dir.get_next()
+				continue
+			if not file_name.ends_with(".tres"):
+				file_name = dir.get_next()
+				continue
+			var resource = ResourceLoader.load(pasta + file_name)
+			if resource == null or not resource is Atividade:
+				push_warning("SelecaoAtividadeParaEditarMenu: skipping non-Atividade resource: " + file_name)
+				file_name = dir.get_next()
+				continue
+			var newcontainer = load("res://Scenes/SelecaoQuizAtividadeContainer.tscn").instantiate()
+			newcontainer.get_node("NomeQuiz").bbcode_text = resource.tituloTexto
+			newcontainer.get_node("Imagem").texture = resource.capaImagem
+			newcontainer.path = pasta + file_name
+			newcontainer.modo = "editar_atividade"
+			if resource.tituloAudio is AudioStream:
+				newcontainer.get_node("Titulo").stream = resource.tituloAudio
+			if not resource.tagsTexto.is_empty():
+				newcontainer.get_node("TagsQuiz").bbcode_text = ",".join(resource.tagsTexto)
+			else:
+				newcontainer.get_node("TagsQuiz").bbcode_text = " "
+			$TextureRect/ScrollContainer/GridContainer.add_child(newcontainer)
+			file_name = dir.get_next()
+	else:
+		push_warning("SelecaoAtividadeParaEditarMenu: could not open directory: " + pasta)
+
+func _ready():
+	loadResources(pasta)
+	loadResources("user://Resources/Atividades/")
+	if $TextureRect/ScrollContainer/GridContainer.get_child_count() == 0:
+		$Voltar.grab_focus()
+	else:
+		$TextureRect/ScrollContainer/GridContainer.get_child(0).get_node("Botao").grab_focus()

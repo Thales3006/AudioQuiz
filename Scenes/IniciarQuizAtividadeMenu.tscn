@@ -1,0 +1,268 @@
+[gd_scene load_steps=9 format=3 uid="uid://7or0bhk5fwof"]
+
+[ext_resource type="PackedScene" uid="uid://dbii1g5napm1a" path="res://Scenes/MenuBase.tscn" id="1_jnwmn"]
+[ext_resource type="Texture2D" uid="uid://be5kwfkxp40l4" path="res://Assets/Elementos/7_0002_Group-6.png" id="2_61ud5"]
+[ext_resource type="FontFile" uid="uid://cq7u10ccvx11r" path="res://Assets/Fonte/LuckiestGuy-Regular.ttf" id="3_8eouw"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_jbixl"]
+load_path = "res://.godot/imported/7_0002_Group-6.png-a01a6d1bc1195b0839e91341a65fe55c.ctex"
+
+[sub_resource type="GDScript" id="GDScript_vb36b"]
+script/source = "extends TextureButton
+
+
+# Declare member variables here. Examples:
+# var a = 2
+# var b = \"text\"
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready():
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+#func _process(delta):
+#	pass
+
+
+func _on_TextureButton_pressed():
+	print_debug(\"pressed\")
+	self.modulate = Color(0.615686, 0.615686, 0.486275)
+	get_tree().get_root().get_child(0).get_node(\"ControladorAudio\").say(\"iniciar quiz\")
+	get_tree().get_root().get_child(0).get_node(\"ControladorMenus\").add_child(load(\"res://Scenes/SelecaoAtividadeMenu.tscn\").instantiate())
+	get_tree().get_root().get_child(0).get_node(\"ControladorMenus\").get_node(\"IniciarQuizAtividadeMenu\").queue_free()
+
+
+func _on_TextureButton_button_down():
+	self.modulate = Color(0.615686, 0.615686, 0.486275)
+
+
+func _on_TextureButton_button_up():
+	self.modulate = Color(1, 1, 1)
+
+
+func _on_TextureButton_focus_entered():
+	self.modulate = Color(0.160784, 0.878431, 0.235294)
+	get_tree().get_root().get_child(0).get_node(\"ControladorAudio\").say(\"iniciar quiz\")
+
+
+func _on_TextureButton_focus_exited():
+	self.modulate = Color(1, 1, 1)
+"
+
+[sub_resource type="GDScript" id="GDScript_gy2mu"]
+script/source = "extends TextureButton
+
+
+# Declare member variables here. Examples:
+# var a = 2
+# var b = \"text\"
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready():
+	self.grab_focus()
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+#func _process(delta):
+#	pass
+
+
+func _on_TextureButton_pressed():
+	print_debug(\"pressed\")
+	self.modulate = Color(0.615686, 0.615686, 0.486275)
+	get_tree().get_root().get_child(0).get_node(\"ControladorAudio\").say(\"iniciar quiz\")
+	get_tree().get_root().get_child(0).get_node(\"ControladorMenus\").add_child(load(\"res://Scenes/SelecaoQuizMenu.tscn\").instantiate())
+	get_tree().get_root().get_child(0).get_node(\"ControladorMenus\").get_node(\"IniciarQuizAtividadeMenu\").queue_free()
+
+
+func _on_TextureButton_button_down():
+	self.modulate = Color(0.615686, 0.615686, 0.486275)
+
+
+func _on_TextureButton_button_up():
+	self.modulate = Color(1, 1, 1)
+	
+	
+func _on_TextureButton_focus_entered():
+	self.modulate = Color(0.160784, 0.878431, 0.235294)
+	get_tree().get_root().get_child(0).get_node(\"ControladorAudio\").say(\"iniciar quiz\")
+
+
+func _on_TextureButton_focus_exited():
+	self.modulate = Color(1, 1, 1)
+"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_nhibr"]
+load_path = "res://.godot/imported/Group 15.png-e66dc38af062747a202b3e2e02af5469.ctex"
+
+[sub_resource type="GDScript" id="GDScript_4n5cy"]
+script/source = "extends TextureButton
+
+
+# Declare member variables here. Examples:
+# var a = 2
+# var b = \"text\"
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready():
+	pass
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+#func _process(delta):
+#	pass
+
+
+func _on_Voltar_pressed():
+	print_debug(\"pressed\")
+	self.modulate = Color(0.615686, 0.615686, 0.486275)
+	print(\"entrar menu principal\")
+	get_tree().get_root().get_child(0).get_node(\"ControladorAudio\").say(\"retornar ao menu principal\")
+	get_tree().get_root().get_child(0).get_node(\"ControladorMenus\").add_child(load(\"res://Scenes/MainMenu.tscn\").instantiate())
+	get_tree().get_root().get_child(0).get_node(\"ControladorMenus\").get_node(\"IniciarQuizAtividadeMenu\").queue_free()
+
+func _on_Voltar_button_down():
+	self.modulate = Color(0.615686, 0.615686, 0.486275)
+
+
+
+func _on_Voltar_button_up():
+	self.modulate = Color(1, 1, 1)
+
+
+func _on_Voltar_focus_entered():
+	self.modulate = Color(0.160784, 0.878431, 0.235294)
+	get_tree().get_root().get_child(0).get_node(\"ControladorAudio\").say(\"retornar ao menu principal\")
+
+
+func _on_Voltar_focus_exited():
+	self.modulate = Color(1, 1, 1)
+"
+
+[node name="IniciarQuizAtividadeMenu" instance=ExtResource("1_jnwmn")]
+
+[node name="IniciarAtividadeBotao" type="TextureButton" parent="." index="1"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.127
+anchor_top = 0.375
+anchor_right = 0.437
+anchor_bottom = 0.549
+offset_left = -0.559998
+offset_top = -3.05176e-05
+offset_right = -0.359985
+offset_bottom = -0.280029
+texture_normal = SubResource("CompressedTexture2D_jbixl")
+ignore_texture_size = true
+stretch_mode = 5
+script = SubResource("GDScript_vb36b")
+metadata/_edit_group_ = true
+
+[node name="ColorRect" type="ColorRect" parent="IniciarAtividadeBotao" index="0"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 27.0
+offset_top = 21.0
+offset_right = -21.0
+offset_bottom = -31.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.960784, 0.713726, 0.141176, 1)
+
+[node name="RichTextLabel" type="RichTextLabel" parent="IniciarAtividadeBotao" index="1"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 22.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_fonts/normal_font = ExtResource("3_8eouw")
+theme_override_font_sizes/normal_font_size = 40
+bbcode_enabled = true
+text = "[center]Iniciar[/center]
+[center]atividade[/center]"
+
+[node name="IniciarQuizBotao" type="TextureButton" parent="." index="2"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.559
+anchor_top = 0.375
+anchor_right = 0.869
+anchor_bottom = 0.549
+offset_left = -0.52002
+offset_top = -3.05176e-05
+offset_right = -0.320068
+offset_bottom = -0.280029
+texture_normal = ExtResource("2_61ud5")
+ignore_texture_size = true
+stretch_mode = 5
+script = SubResource("GDScript_gy2mu")
+metadata/_edit_group_ = true
+
+[node name="ColorRect" type="ColorRect" parent="IniciarQuizBotao" index="0"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 27.0
+offset_top = 21.0
+offset_right = -21.0
+offset_bottom = -31.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.960784, 0.713726, 0.141176, 1)
+
+[node name="RichTextLabel" type="RichTextLabel" parent="IniciarQuizBotao" index="1"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 22.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_fonts/normal_font = ExtResource("3_8eouw")
+theme_override_font_sizes/normal_font_size = 40
+bbcode_enabled = true
+text = "[center]Iniciar[/center]
+[center]Quiz[/center]"
+
+[node name="Voltar" type="TextureButton" parent="." index="3"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.81
+anchor_right = 1.0
+anchor_bottom = 0.964
+offset_top = -0.200073
+offset_bottom = -0.0800171
+grow_horizontal = 2
+grow_vertical = 0
+texture_normal = SubResource("CompressedTexture2D_nhibr")
+ignore_texture_size = true
+stretch_mode = 5
+script = SubResource("GDScript_4n5cy")
+
+[connection signal="button_down" from="IniciarAtividadeBotao" to="IniciarAtividadeBotao" method="_on_TextureButton_button_down"]
+[connection signal="button_up" from="IniciarAtividadeBotao" to="IniciarAtividadeBotao" method="_on_TextureButton_button_up"]
+[connection signal="pressed" from="IniciarAtividadeBotao" to="IniciarAtividadeBotao" method="_on_TextureButton_pressed"]
+[connection signal="button_down" from="IniciarQuizBotao" to="IniciarQuizBotao" method="_on_TextureButton_button_down"]
+[connection signal="button_up" from="IniciarQuizBotao" to="IniciarQuizBotao" method="_on_TextureButton_button_up"]
+[connection signal="focus_entered" from="IniciarQuizBotao" to="IniciarQuizBotao" method="_on_TextureButton_focus_entered"]
+[connection signal="focus_exited" from="IniciarQuizBotao" to="IniciarQuizBotao" method="_on_TextureButton_focus_exited"]
+[connection signal="pressed" from="IniciarQuizBotao" to="IniciarQuizBotao" method="_on_TextureButton_pressed"]
+[connection signal="button_down" from="Voltar" to="Voltar" method="_on_Voltar_button_down"]
+[connection signal="button_up" from="Voltar" to="Voltar" method="_on_Voltar_button_up"]
+[connection signal="focus_entered" from="Voltar" to="Voltar" method="_on_Voltar_focus_entered"]
+[connection signal="focus_exited" from="Voltar" to="Voltar" method="_on_Voltar_focus_exited"]
+[connection signal="pressed" from="Voltar" to="Voltar" method="_on_Voltar_pressed"]

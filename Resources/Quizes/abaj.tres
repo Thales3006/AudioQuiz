@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="Quiz" load_steps=2 format=3 uid="uid://cglu10d5ubi8k"]
+
+[ext_resource type="Script" path="res://Scripts/ResourcesScripts/Quiz.gd" id="1_adrac"]
+
+[resource]
+script = ExtResource("1_adrac")
+tituloTexto = "abaj"
+tagsTexto = PackedStringArray()
+perguntasArray = Array[Resource("res://Scripts/ResourcesScripts/Pergunta.gd")]([])

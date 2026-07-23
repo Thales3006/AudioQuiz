@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://c7e204lsvy1ds"
+path="res://.godot/imported/Esfinge MP3 +4dB.mp3-c183f73f0daa89c133d141cd687639ac.mp3str"
+
+[deps]
+
+source_file="res://Assets/User/Sons/Leitura/Esfinge MP3 +4dB.mp3"
+dest_files=["res://.godot/imported/Esfinge MP3 +4dB.mp3-c183f73f0daa89c133d141cd687639ac.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,254 @@
+[gd_scene load_steps=12 format=3 uid="uid://dvo5klixd415s"]
+
+[ext_resource type="PackedScene" uid="uid://dbii1g5napm1a" path="res://Scenes/MenuBase.tscn" id="1"]
+[ext_resource type="Texture2D" uid="uid://7s18l1feu7ek" path="res://Assets/Elementos/6_0002_Group-6-copy-3.png" id="2"]
+[ext_resource type="Texture2D" uid="uid://c3hgjwmjivd" path="res://Assets/Elementos/6_0004_volume-da-voz.png" id="3"]
+[ext_resource type="Texture2D" uid="uid://clbbxsh3030d" path="res://Assets/Elementos/6_0006_Rectangle-2.png" id="4"]
+[ext_resource type="Texture2D" uid="uid://jk1q3fqkmru0" path="res://Assets/Elementos/3_0002_Layer-13.png" id="5"]
+[ext_resource type="Script" path="res://Scripts/VolumeOpcoesContole.gd" id="5_iibdo"]
+[ext_resource type="Texture2D" uid="uid://bbx5iwuoy46uw" path="res://Assets/Elementos/3_0003_Group-15-copy.png" id="6"]
+[ext_resource type="Texture2D" uid="uid://dm37cpppdap73" path="res://Assets/Elementos/6_0003_volume-dos-efeitos.png" id="7"]
+[ext_resource type="Texture2D" uid="uid://mfk14pdgq073" path="res://Assets/Elementos/6_0000_Group-6-copy.png" id="8"]
+[ext_resource type="Texture2D" uid="uid://t0mdogqqknml" path="res://Assets/Elementos/6_0005_Group-6-copy-7.png" id="9"]
+[ext_resource type="Script" path="res://Scripts/BotaoMainMenu.gd" id="10"]
+
+[node name="Opcoes" instance=ExtResource("1")]
+
+[node name="Opcoes" type="TextureRect" parent="." index="1"]
+custom_minimum_size = Vector2(0, 150)
+layout_mode = 0
+offset_top = 50.0
+offset_right = 1280.0
+offset_bottom = 200.0
+size_flags_horizontal = 3
+size_flags_vertical = 0
+texture = ExtResource("2")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." index="2"]
+layout_mode = 0
+offset_top = 230.0
+offset_right = 1280.0
+offset_bottom = 314.0
+theme_override_constants/separation = 30
+alignment = 1
+
+[node name="AspectRatioContainer" type="AspectRatioContainer" parent="HBoxContainer" index="0"]
+layout_mode = 2
+
+[node name="VolumeVozLabel" type="TextureRect" parent="HBoxContainer/AspectRatioContainer" index="0"]
+layout_mode = 2
+texture = ExtResource("3")
+
+[node name="AspectRatioContainer2" type="AspectRatioContainer" parent="HBoxContainer" index="1"]
+layout_mode = 2
+
+[node name="VolumeVozBarra" type="TextureRect" parent="HBoxContainer/AspectRatioContainer2" index="0"]
+custom_minimum_size = Vector2(700, 0)
+layout_mode = 2
+texture = ExtResource("4")
+expand_mode = 1
+script = ExtResource("5_iibdo")
+
+[node name="MarginContainer" type="MarginContainer" parent="HBoxContainer/AspectRatioContainer2/VolumeVozBarra" index="0"]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 5.0
+offset_top = 5.0
+offset_right = -5.0
+offset_bottom = -5.0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="HBoxContainer/AspectRatioContainer2/VolumeVozBarra/MarginContainer" index="0"]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="HBoxContainer/AspectRatioContainer2/VolumeVozBarra/MarginContainer/HBoxContainer" index="0"]
+custom_minimum_size = Vector2(134, 74)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 3
+texture = ExtResource("9")
+expand_mode = 1
+
+[node name="TextureRect2" type="TextureRect" parent="HBoxContainer/AspectRatioContainer2/VolumeVozBarra/MarginContainer/HBoxContainer" index="1"]
+custom_minimum_size = Vector2(134, 74)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 3
+texture = ExtResource("9")
+expand_mode = 1
+
+[node name="TextureRect3" type="TextureRect" parent="HBoxContainer/AspectRatioContainer2/VolumeVozBarra/MarginContainer/HBoxContainer" index="2"]
+custom_minimum_size = Vector2(134, 74)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 3
+texture = ExtResource("9")
+expand_mode = 1
+
+[node name="TextureRect4" type="TextureRect" parent="HBoxContainer/AspectRatioContainer2/VolumeVozBarra/MarginContainer/HBoxContainer" index="3"]
+custom_minimum_size = Vector2(134, 74)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 3
+texture = ExtResource("9")
+expand_mode = 1
+
+[node name="TextureRect5" type="TextureRect" parent="HBoxContainer/AspectRatioContainer2/VolumeVozBarra/MarginContainer/HBoxContainer" index="4"]
+custom_minimum_size = Vector2(134, 74)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 3
+texture = ExtResource("9")
+expand_mode = 1
+
+[node name="AspectRatioContainer" type="AspectRatioContainer" parent="." index="3"]
+layout_mode = 0
+offset_left = 374.528
+offset_top = 321.0
+offset_right = 444.528
+offset_bottom = 380.0
+
+[node name="VozMenos" type="TextureButton" parent="AspectRatioContainer" index="0"]
+layout_mode = 2
+texture_normal = ExtResource("5")
+ignore_texture_size = true
+stretch_mode = 4
+
+[node name="AspectRatioContainer2" type="AspectRatioContainer" parent="." index="4"]
+layout_mode = 0
+offset_left = 436.528
+offset_top = 321.0
+offset_right = 506.528
+offset_bottom = 380.0
+
+[node name="VozMais" type="TextureButton" parent="AspectRatioContainer2" index="0"]
+layout_mode = 2
+texture_normal = ExtResource("6")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="AspectRatioContainer3" type="AspectRatioContainer" parent="." index="5"]
+layout_mode = 0
+offset_left = 374.528
+offset_top = 486.0
+offset_right = 444.528
+offset_bottom = 545.0
+
+[node name="TextureRect2" type="TextureButton" parent="AspectRatioContainer3" index="0"]
+layout_mode = 2
+texture_normal = ExtResource("5")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="AspectRatioContainer4" type="AspectRatioContainer" parent="." index="6"]
+layout_mode = 0
+offset_left = 436.528
+offset_top = 486.0
+offset_right = 506.528
+offset_bottom = 545.0
+
+[node name="TextureRect2" type="TextureButton" parent="AspectRatioContainer4" index="0"]
+layout_mode = 2
+texture_normal = ExtResource("6")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="." index="7"]
+layout_mode = 0
+offset_left = -44.0
+offset_top = 396.0
+offset_right = 1236.0
+offset_bottom = 480.0
+theme_override_constants/separation = 30
+alignment = 1
+
+[node name="AspectRatioContainer" type="AspectRatioContainer" parent="HBoxContainer2" index="0"]
+layout_mode = 2
+
+[node name="VolumeEfeitosLabel" type="TextureRect" parent="HBoxContainer2/AspectRatioContainer" index="0"]
+layout_mode = 2
+texture = ExtResource("7")
+
+[node name="AspectRatioContainer2" type="AspectRatioContainer" parent="HBoxContainer2" index="1"]
+layout_mode = 2
+
+[node name="VolumeVozBarra" type="TextureRect" parent="HBoxContainer2/AspectRatioContainer2" index="0"]
+custom_minimum_size = Vector2(700, 0)
+layout_mode = 2
+texture = ExtResource("4")
+expand_mode = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="HBoxContainer2/AspectRatioContainer2/VolumeVozBarra" index="0"]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 5.0
+offset_top = 5.0
+offset_right = -5.0
+offset_bottom = -5.0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="HBoxContainer2/AspectRatioContainer2/VolumeVozBarra/MarginContainer" index="0"]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="HBoxContainer2/AspectRatioContainer2/VolumeVozBarra/MarginContainer/HBoxContainer" index="0"]
+custom_minimum_size = Vector2(134, 74)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 3
+texture = ExtResource("9")
+expand_mode = 1
+
+[node name="TextureRect2" type="TextureRect" parent="HBoxContainer2/AspectRatioContainer2/VolumeVozBarra/MarginContainer/HBoxContainer" index="1"]
+custom_minimum_size = Vector2(134, 74)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 3
+texture = ExtResource("9")
+expand_mode = 1
+
+[node name="TextureRect3" type="TextureRect" parent="HBoxContainer2/AspectRatioContainer2/VolumeVozBarra/MarginContainer/HBoxContainer" index="2"]
+custom_minimum_size = Vector2(134, 74)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 3
+texture = ExtResource("9")
+expand_mode = 1
+
+[node name="TextureRect4" type="TextureRect" parent="HBoxContainer2/AspectRatioContainer2/VolumeVozBarra/MarginContainer/HBoxContainer" index="3"]
+custom_minimum_size = Vector2(134, 74)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 3
+texture = ExtResource("9")
+expand_mode = 1
+
+[node name="TextureRect5" type="TextureRect" parent="HBoxContainer2/AspectRatioContainer2/VolumeVozBarra/MarginContainer/HBoxContainer" index="4"]
+custom_minimum_size = Vector2(134, 74)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 3
+texture = ExtResource("9")
+expand_mode = 1
+
+[node name="Voltar" type="TextureButton" parent="." index="8"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -157.0
+offset_top = -127.0
+offset_right = 157.0
+offset_bottom = -50.0
+texture_normal = ExtResource("8")
+ignore_texture_size = true
+stretch_mode = 5
+script = ExtResource("10")
+
+[connection signal="button_down" from="Voltar" to="Voltar" method="_on_Voltar_button_down"]
+[connection signal="button_up" from="Voltar" to="Voltar" method="_on_Voltar_button_up"]
+[connection signal="focus_entered" from="Voltar" to="Voltar" method="_on_Voltar_focus_entered"]
+[connection signal="focus_exited" from="Voltar" to="Voltar" method="_on_Voltar_focus_exited"]
+[connection signal="pressed" from="Voltar" to="Voltar" method="_on_Voltar_pressed"]

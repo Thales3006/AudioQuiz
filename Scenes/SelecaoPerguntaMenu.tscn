@@ -1,0 +1,58 @@
+[gd_scene load_steps=4 format=3 uid="uid://bgtgyg7vnoe21"]
+
+[ext_resource type="PackedScene" uid="uid://dbii1g5napm1a" path="res://Scenes/MenuBase.tscn" id="1_polwq"]
+[ext_resource type="Texture2D" uid="uid://dp8eviljr7q2t" path="res://Assets/Elementos/7_0003_Triangle-1-copy.png" id="2_onac0"]
+[ext_resource type="PackedScene" uid="uid://cm2cf3xh8c0i2" path="res://Scenes/SelecaoQuizAtividadeContainer.tscn" id="3_eqgk3"]
+
+[node name="Control" instance=ExtResource("1_polwq")]
+
+[node name="TextureRect" type="TextureRect" parent="." index="1"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -507.5
+offset_top = -223.5
+offset_right = 507.5
+offset_bottom = 223.5
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_onac0")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ScrollContainer" type="ScrollContainer" parent="TextureRect" index="0"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 13.0
+offset_top = 10.0
+offset_right = -16.0
+offset_bottom = -15.0
+grow_horizontal = 2
+grow_vertical = 2
+follow_focus = true
+
+[node name="GridContainer" type="GridContainer" parent="TextureRect/ScrollContainer" index="0"]
+layout_mode = 2
+theme_override_constants/h_separation = 13
+theme_override_constants/v_separation = 13
+columns = 3
+
+[node name="Control" parent="TextureRect/ScrollContainer/GridContainer" index="0" instance=ExtResource("3_eqgk3")]
+layout_mode = 2
+
+[node name="Control5" parent="TextureRect/ScrollContainer/GridContainer" index="1" instance=ExtResource("3_eqgk3")]
+layout_mode = 2
+
+[node name="Control4" parent="TextureRect/ScrollContainer/GridContainer" index="2" instance=ExtResource("3_eqgk3")]
+layout_mode = 2
+
+[node name="Control2" parent="TextureRect/ScrollContainer/GridContainer" index="3" instance=ExtResource("3_eqgk3")]
+layout_mode = 2
+
+[node name="Control3" parent="TextureRect/ScrollContainer/GridContainer" index="4" instance=ExtResource("3_eqgk3")]
+layout_mode = 2

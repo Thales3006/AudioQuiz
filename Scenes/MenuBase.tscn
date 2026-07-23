@@ -1,0 +1,21 @@
+[gd_scene load_steps=2 format=3 uid="uid://dbii1g5napm1a"]
+
+[ext_resource type="Texture2D" uid="uid://odgfwr1ctuj5" path="res://Assets/Elementos/0_0002_BACKGROUND.png" id="1"]
+
+[node name="Control" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1")
+expand_mode = 1

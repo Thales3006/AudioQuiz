@@ -1,0 +1,420 @@
+[gd_scene load_steps=17 format=3 uid="uid://dholxapdn5c4r"]
+
+[ext_resource type="PackedScene" uid="uid://dbii1g5napm1a" path="res://Scenes/MenuBase.tscn" id="1"]
+[ext_resource type="Script" path="res://Scripts/AudioOnOff.gd" id="2"]
+[ext_resource type="Texture2D" uid="uid://krdosfm16ygv" path="res://Assets/Elementos/Group 11.png" id="2_v6anj"]
+[ext_resource type="Texture2D" uid="uid://dgme20x7um11r" path="res://Assets/Elementos/Group 12.png" id="3_6jcmg"]
+[ext_resource type="Texture2D" uid="uid://bv5vrm0lpq0ob" path="res://Assets/Elementos/Group 13.png" id="4_ims8h"]
+[ext_resource type="Texture2D" uid="uid://b8bo08x1dd634" path="res://Assets/Elementos/Group 14.png" id="5_fl55x"]
+[ext_resource type="Texture2D" uid="uid://de40w3frf6cfa" path="res://Assets/Elementos/Group 15.png" id="6_b7r6k"]
+[ext_resource type="PackedScene" uid="uid://b0sijielhgl7g" path="res://Scenes/Text.tscn" id="7"]
+[ext_resource type="Texture2D" uid="uid://de1hphav67jg7" path="res://Assets/Elementos/1_0000_Group-6-copy.png" id="8"]
+[ext_resource type="FontFile" uid="uid://cq7u10ccvx11r" path="res://Assets/Fonte/LuckiestGuy-Regular.ttf" id="9"]
+
+[sub_resource type="GDScript" id="2"]
+script/source = "extends TextureButton
+
+
+# Declare member variables here. Examples:
+# var a = 2
+# var b = \"text\"
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready():
+	self.grab_focus()
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+#func _process(delta):
+#	pass
+
+
+func _on_Iniciar_pressed():
+	print_debug(\"pressed\")
+	get_tree().get_root().get_child(0).get_node(\"ControladorAudio\").say(\"criar quiz\")
+	self.modulate = Color(0.615686, 0.615686, 0.486275)
+	get_tree().get_root().get_child(0).get_node(\"ControladorCriacaoQuiz\").newQuiz()
+	get_tree().get_root().get_child(0).get_node(\"ControladorMenus\").add_child(load(\"res://Scenes/NovoQuiz.tscn\").instantiate())
+	get_tree().get_root().get_child(0).get_node(\"ControladorMenus\").get_node(\"MainMenuEditor\").queue_free()
+
+
+func _on_Iniciar_button_down():
+	self.modulate = Color(0.615686, 0.615686, 0.486275)
+
+
+func _on_Iniciar_button_up():
+	self.modulate = Color(1, 1, 1)
+
+
+func _on_Iniciar_focus_entered():
+	self.modulate = Color(0.160784, 0.878431, 0.235294)
+	get_tree().get_root().get_child(0).get_node(\"ControladorAudio\").say(\"criar quiz\")
+
+
+func _on_Iniciar_focus_exited():
+		self.modulate = Color(1, 1, 1)
+
+
+func _on_AudioOnOff_focus_exited():
+	pass # Replace with function body.
+"
+
+[sub_resource type="GDScript" id="4"]
+script/source = "extends TextureButton
+
+
+# Declare member variables here. Examples:
+# var a = 2
+# var b = \"text\"
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready():
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+#func _process(delta):
+#	pass
+
+
+func _on_Editor_pressed():
+	print_debug(\"pressed\")
+	self.modulate = Color(0.615686, 0.615686, 0.486275)
+	get_tree().get_root().get_child(0).get_node(\"ControladorAudio\").say(\"editar quiz\")
+	get_tree().get_root().get_child(0).get_node(\"ControladorMenus\").add_child(load(\"res://Scenes/SelecaoQuizParaEditarMenu.tscn\").instantiate())
+	get_tree().get_root().get_child(0).get_node(\"ControladorMenus\").get_node(\"MainMenuEditor\").queue_free()
+
+func _on_Editor_button_down():
+	self.modulate = Color(0.615686, 0.615686, 0.486275)
+
+
+
+func _on_Editor_button_up():
+	self.modulate = Color(1, 1, 1)
+
+
+func _on_Editor_focus_entered():
+	self.modulate = Color(0.160784, 0.878431, 0.235294)
+	get_tree().get_root().get_child(0).get_node(\"ControladorAudio\").say(\"editar quiz\")
+
+
+func _on_Editor_focus_exited():
+	self.modulate = Color(1, 1, 1)
+"
+
+[sub_resource type="GDScript" id="6"]
+script/source = "extends TextureButton
+
+
+# Declare member variables here. Examples:
+# var a = 2
+# var b = \"text\"
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready():
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+#func _process(delta):
+#	pass
+
+
+func _on_Opcoes_pressed():
+	print_debug(\"pressed\")
+	self.modulate = Color(0.615686, 0.615686, 0.486275)
+	get_tree().get_root().get_child(0).get_node(\"ControladorAudio\").say(\"criar atividade\")
+	get_tree().get_root().get_child(0).get_node(\"ControladorCriacaoQuiz\").newAtividade()
+	get_tree().get_root().get_child(0).get_node(\"ControladorMenus\").add_child(load(\"res://Scenes/NovaAtividade.tscn\").instantiate())
+	get_tree().get_root().get_child(0).get_node(\"ControladorMenus\").get_node(\"MainMenuEditor\").queue_free()
+
+func _on_Opcoes_button_down():
+	self.modulate = Color(0.615686, 0.615686, 0.486275)
+
+
+func _on_Opcoes_button_up():
+	self.modulate = Color(1, 1, 1)
+
+
+func _on_Opcoes_focus_entered():
+	self.modulate = Color(0.160784, 0.878431, 0.235294)
+	get_tree().get_root().get_child(0).get_node(\"ControladorAudio\").say(\"criar atividade\")
+
+
+func _on_Opcoes_focus_exited():
+	self.modulate = Color(1, 1, 1)
+"
+
+[sub_resource type="GDScript" id="8"]
+script/source = "extends TextureButton
+
+
+# Declare member variables here. Examples:
+# var a = 2
+# var b = \"text\"
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready():
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+#func _process(delta):
+#	pass
+
+
+func _on_Sobre_pressed():
+	print_debug(\"pressed\")
+	self.modulate = Color(0.615686, 0.615686, 0.486275)
+	get_tree().get_root().get_child(0).get_node(\"ControladorAudio\").say(\"editar atividade\")
+	get_tree().get_root().get_child(0).get_node(\"ControladorMenus\").add_child(load(\"res://Scenes/SelecaoAtividadeParaEditarMenu.tscn\").instantiate())
+	get_tree().get_root().get_child(0).get_node(\"ControladorMenus\").get_node(\"MainMenuEditor\").queue_free()
+
+
+func _on_Sobre_button_down():
+	self.modulate = Color(0.615686, 0.615686, 0.486275)
+
+
+func _on_Sobre_button_up():
+	self.modulate = Color(1, 1, 1)
+
+
+func _on_Sobre_focus_entered():
+	self.modulate = Color(0.160784, 0.878431, 0.235294)
+	get_tree().get_root().get_child(0).get_node(\"ControladorAudio\").say(\"editar atividade\")
+
+
+func _on_Sobre_focus_exited():
+	self.modulate = Color(1, 1, 1)
+"
+
+[sub_resource type="GDScript" id="10"]
+script/source = "extends TextureButton
+
+
+# Declare member variables here. Examples:
+# var a = 2
+# var b = \"text\"
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready():
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+#func _process(delta):
+#	pass
+
+
+func _on_Sair_pressed():
+	print_debug(\"pressed\")
+	self.modulate = Color(0.615686, 0.615686, 0.486275)
+	get_tree().get_root().get_child(0).get_node(\"ControladorAudio\").say(\"voltar\")
+	get_tree().get_root().get_child(0).get_node(\"ControladorMenus\").add_child(load(\"res://Scenes/MainMenu.tscn\").instantiate())
+	get_tree().get_root().get_child(0).get_node(\"ControladorMenus\").get_node(\"MainMenuEditor\").queue_free()
+
+
+func _on_Sair_button_down():
+	self.modulate = Color(0.615686, 0.615686, 0.486275)
+
+
+func _on_Sair_button_up():
+	self.modulate = Color(1, 1, 1)
+
+
+func _on_Sair_focus_entered():
+	self.modulate = Color(0.160784, 0.878431, 0.235294)
+	get_tree().get_root().get_child(0).get_node(\"ControladorAudio\").say(\"voltar\")
+
+
+func _on_Sair_focus_exited():
+	self.modulate = Color(1, 1, 1)
+"
+
+[sub_resource type="FontFile" id="FontFile_cnh38"]
+fallbacks = Array[Font]([ExtResource("9")])
+face_index = null
+embolden = null
+transform = null
+cache/0/16/0/ascent = 0.0
+cache/0/16/0/descent = 0.0
+cache/0/16/0/underline_position = 0.0
+cache/0/16/0/underline_thickness = 0.0
+cache/0/16/0/scale = 1.0
+cache/0/16/0/kerning_overrides/16/0 = Vector2(0, 0)
+cache/0/16/0/kerning_overrides/140/0 = Vector2(0, 0)
+cache/0/140/0/ascent = 0.0
+cache/0/140/0/descent = 0.0
+cache/0/140/0/underline_position = 0.0
+cache/0/140/0/underline_thickness = 0.0
+cache/0/140/0/scale = 1.0
+cache/0/140/0/kerning_overrides/16/0 = Vector2(0, 0)
+cache/0/140/0/kerning_overrides/140/0 = Vector2(0, 0)
+
+[node name="MainMenuEditor" instance=ExtResource("1")]
+
+[node name="MarginContainer" type="MarginContainer" parent="." index="1"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 80.0
+offset_top = 75.0
+offset_right = 80.0
+offset_bottom = -75.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" index="0"]
+layout_mode = 2
+size_flags_vertical = 7
+theme_override_constants/separation = 15
+
+[node name="CriarQuiz" type="TextureButton" parent="MarginContainer/VBoxContainer" index="0"]
+custom_minimum_size = Vector2(425, 100)
+layout_mode = 2
+size_flags_horizontal = 0
+focus_neighbor_top = NodePath("../../../AudioOnOff")
+focus_neighbor_bottom = NodePath("../EditarQuiz")
+texture_normal = ExtResource("2_v6anj")
+ignore_texture_size = true
+stretch_mode = 4
+script = SubResource("2")
+
+[node name="EditarQuiz" type="TextureButton" parent="MarginContainer/VBoxContainer" index="1"]
+custom_minimum_size = Vector2(425, 100)
+layout_mode = 2
+size_flags_horizontal = 0
+focus_neighbor_top = NodePath("../CriarQuiz")
+focus_neighbor_bottom = NodePath("../CriarAtividade")
+texture_normal = ExtResource("3_6jcmg")
+ignore_texture_size = true
+stretch_mode = 4
+script = SubResource("4")
+
+[node name="CriarAtividade" type="TextureButton" parent="MarginContainer/VBoxContainer" index="2"]
+custom_minimum_size = Vector2(425, 100)
+layout_mode = 2
+size_flags_horizontal = 0
+focus_neighbor_top = NodePath("../EditarQuiz")
+focus_neighbor_bottom = NodePath("../EditarAtividade")
+texture_normal = ExtResource("4_ims8h")
+ignore_texture_size = true
+stretch_mode = 4
+script = SubResource("6")
+
+[node name="EditarAtividade" type="TextureButton" parent="MarginContainer/VBoxContainer" index="3"]
+custom_minimum_size = Vector2(425, 100)
+layout_mode = 2
+size_flags_horizontal = 0
+focus_neighbor_top = NodePath("../CriarAtividade")
+focus_neighbor_bottom = NodePath("../Sair")
+texture_normal = ExtResource("5_fl55x")
+ignore_texture_size = true
+stretch_mode = 4
+script = SubResource("8")
+
+[node name="Sair" type="TextureButton" parent="MarginContainer/VBoxContainer" index="4"]
+custom_minimum_size = Vector2(425, 100)
+layout_mode = 2
+size_flags_horizontal = 0
+focus_neighbor_top = NodePath("../EditarAtividade")
+focus_neighbor_bottom = NodePath("../../../AudioOnOff")
+texture_normal = ExtResource("6_b7r6k")
+ignore_texture_size = true
+stretch_mode = 4
+script = SubResource("10")
+
+[node name="Logo" type="TextureRect" parent="." index="2"]
+layout_mode = 0
+offset_left = 58.0
+offset_top = 58.0
+offset_right = 704.0
+offset_bottom = 721.0
+pivot_offset = Vector2(182.019, 193.231)
+expand_mode = 1
+stretch_mode = 5
+
+[node name="AudioOnOff" type="TextureButton" parent="." index="3"]
+layout_mode = 0
+offset_left = 95.7551
+offset_top = 577.755
+offset_right = 158.755
+offset_bottom = 640.755
+focus_neighbor_top = NodePath("../MarginContainer/VBoxContainer/Sair")
+focus_neighbor_bottom = NodePath("../MarginContainer/VBoxContainer/CriarQuiz")
+texture_normal = ExtResource("8")
+script = ExtResource("2")
+
+[node name="Text3" parent="." index="4" instance=ExtResource("7")]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -886.942
+offset_top = -135.459
+offset_right = 393.058
+offset_bottom = 152.541
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.235294, 0.639216, 0.960784, 1)
+theme_override_fonts/font = SubResource("FontFile_cnh38")
+theme_override_font_sizes/font_size = 140
+text = "AUDIO
+QUIZ"
+horizontal_alignment = 1
+
+[node name="Text2" parent="." index="5" instance=ExtResource("7")]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -886.942
+offset_top = -134.959
+offset_right = 393.058
+offset_bottom = 142.041
+grow_horizontal = 2
+grow_vertical = 2
+focus_neighbor_bottom = NodePath("../MarginContainer/VBoxContainer/Opcoes")
+theme_override_colors/font_color = Color(0.94902, 0.760784, 0.301961, 1)
+theme_override_fonts/font = SubResource("FontFile_cnh38")
+theme_override_font_sizes/font_size = 140
+text = "AUDIO
+"
+horizontal_alignment = 1
+
+[connection signal="button_down" from="MarginContainer/VBoxContainer/CriarQuiz" to="MarginContainer/VBoxContainer/CriarQuiz" method="_on_Iniciar_button_down"]
+[connection signal="button_up" from="MarginContainer/VBoxContainer/CriarQuiz" to="MarginContainer/VBoxContainer/CriarQuiz" method="_on_Iniciar_button_up"]
+[connection signal="focus_entered" from="MarginContainer/VBoxContainer/CriarQuiz" to="MarginContainer/VBoxContainer/CriarQuiz" method="_on_Iniciar_focus_entered"]
+[connection signal="focus_exited" from="MarginContainer/VBoxContainer/CriarQuiz" to="MarginContainer/VBoxContainer/CriarQuiz" method="_on_Iniciar_focus_exited"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/CriarQuiz" to="MarginContainer/VBoxContainer/CriarQuiz" method="_on_Iniciar_pressed"]
+[connection signal="button_down" from="MarginContainer/VBoxContainer/EditarQuiz" to="MarginContainer/VBoxContainer/EditarQuiz" method="_on_Editor_button_down"]
+[connection signal="button_up" from="MarginContainer/VBoxContainer/EditarQuiz" to="MarginContainer/VBoxContainer/EditarQuiz" method="_on_Editor_button_up"]
+[connection signal="focus_entered" from="MarginContainer/VBoxContainer/EditarQuiz" to="MarginContainer/VBoxContainer/EditarQuiz" method="_on_Editor_focus_entered"]
+[connection signal="focus_exited" from="MarginContainer/VBoxContainer/EditarQuiz" to="MarginContainer/VBoxContainer/EditarQuiz" method="_on_Editor_focus_exited"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/EditarQuiz" to="MarginContainer/VBoxContainer/EditarQuiz" method="_on_Editor_pressed"]
+[connection signal="button_down" from="MarginContainer/VBoxContainer/CriarAtividade" to="MarginContainer/VBoxContainer/CriarAtividade" method="_on_Opcoes_button_down"]
+[connection signal="button_up" from="MarginContainer/VBoxContainer/CriarAtividade" to="MarginContainer/VBoxContainer/CriarAtividade" method="_on_Opcoes_button_up"]
+[connection signal="focus_entered" from="MarginContainer/VBoxContainer/CriarAtividade" to="MarginContainer/VBoxContainer/CriarAtividade" method="_on_Opcoes_focus_entered"]
+[connection signal="focus_exited" from="MarginContainer/VBoxContainer/CriarAtividade" to="MarginContainer/VBoxContainer/CriarAtividade" method="_on_Opcoes_focus_exited"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/CriarAtividade" to="MarginContainer/VBoxContainer/CriarAtividade" method="_on_Opcoes_pressed"]
+[connection signal="button_down" from="MarginContainer/VBoxContainer/EditarAtividade" to="MarginContainer/VBoxContainer/EditarAtividade" method="_on_Sobre_button_down"]
+[connection signal="button_up" from="MarginContainer/VBoxContainer/EditarAtividade" to="MarginContainer/VBoxContainer/EditarAtividade" method="_on_Sobre_button_up"]
+[connection signal="focus_entered" from="MarginContainer/VBoxContainer/EditarAtividade" to="MarginContainer/VBoxContainer/EditarAtividade" method="_on_Sobre_focus_entered"]
+[connection signal="focus_exited" from="MarginContainer/VBoxContainer/EditarAtividade" to="MarginContainer/VBoxContainer/EditarAtividade" method="_on_Sobre_focus_exited"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/EditarAtividade" to="MarginContainer/VBoxContainer/EditarAtividade" method="_on_Sobre_pressed"]
+[connection signal="button_down" from="MarginContainer/VBoxContainer/Sair" to="MarginContainer/VBoxContainer/Sair" method="_on_Sair_button_down"]
+[connection signal="button_up" from="MarginContainer/VBoxContainer/Sair" to="MarginContainer/VBoxContainer/Sair" method="_on_Sair_button_up"]
+[connection signal="focus_entered" from="MarginContainer/VBoxContainer/Sair" to="MarginContainer/VBoxContainer/Sair" method="_on_Sair_focus_entered"]
+[connection signal="focus_exited" from="MarginContainer/VBoxContainer/Sair" to="MarginContainer/VBoxContainer/Sair" method="_on_Sair_focus_exited"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/Sair" to="MarginContainer/VBoxContainer/Sair" method="_on_Sair_pressed"]
+[connection signal="focus_entered" from="AudioOnOff" to="AudioOnOff" method="_on_AudioOnOff_focus_entered"]
+[connection signal="focus_exited" from="AudioOnOff" to="AudioOnOff" method="_on_AudioOnOff_focus_exited"]
+[connection signal="pressed" from="AudioOnOff" to="AudioOnOff" method="_on_AudioOnOff_pressed"]
