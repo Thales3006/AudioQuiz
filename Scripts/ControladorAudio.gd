@@ -35,6 +35,9 @@ func play(stream):
 		return
 	if stream.instantiate_playback() == null:
 		return
+	if _espeak_pid > 0:
+		OS.kill(_espeak_pid)
+		_espeak_pid = -1
 	$AudioStreamPlayer.stop()
 	$AudioStreamPlayer.stream = stream
 	$AudioStreamPlayer.play()
