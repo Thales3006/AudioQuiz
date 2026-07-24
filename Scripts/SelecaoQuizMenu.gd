@@ -45,8 +45,16 @@ func _ready():
 		$Voltar.grab_focus()
 	else:
 		$TextureRect/ScrollContainer/GridContainer.get_child(0).get_node("Botao").grab_focus()
-	
+	call_deferred("_announce")
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _announce():
+	var grid = $TextureRect/ScrollContainer/GridContainer
+	var audio = get_tree().get_root().get_child(0).get_node("ControladorAudio")
+	if grid.get_child_count() > 0:
+		var nome = grid.get_child(0).get_node("NomeQuiz").get_parsed_text()
+		audio.say("Selecione um quiz para iniciar. Seleção atual: " + nome)
+	else:
+		audio.say("Selecione um quiz para iniciar. Nenhum quiz disponível.")
+
 func _process(delta):
 	pass
