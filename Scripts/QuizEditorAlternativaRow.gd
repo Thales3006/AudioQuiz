@@ -42,7 +42,37 @@ func _ready() -> void:
 	%TextoEdit.add_theme_stylebox_override("normal", field)
 	%TextoEdit.add_theme_color_override("font_color", Color.WHITE)
 	%TextoEdit.add_theme_color_override("font_placeholder_color", Color(0.75, 0.75, 0.75, 0.7))
+	%CorretaCheck.add_theme_icon_override("unchecked", _make_check_icon(false))
+	%CorretaCheck.add_theme_icon_override("checked", _make_check_icon(true))
 	%CorretaCheck.add_theme_color_override("font_color", Color.WHITE)
+
+func _make_check_icon(checked: bool) -> ImageTexture:
+	const SIZE := 16
+	const BORDER := 2
+	var img := Image.create(SIZE, SIZE, false, Image.FORMAT_RGBA8)
+	var bg := Color(0.1, 0.05, 0.2, 1.0) if not checked else Color(0.08, 0.28, 0.12, 1.0)
+	var border_col := Color(0.78, 0.65, 1.0, 1.0) if not checked else Color(0.3, 0.88, 0.42, 1.0)
+	img.fill(bg)
+	for x in SIZE:
+		for y in SIZE:
+			if x < BORDER or x >= SIZE - BORDER or y < BORDER or y >= SIZE - BORDER:
+				img.set_pixel(x, y, border_col)
+	if checked:
+		# 2px-thick checkmark; left arm down-right then right arm up-right
+		for px in [
+			Vector2i(3, 9), Vector2i(3, 10),
+			Vector2i(4, 10), Vector2i(4, 11),
+			Vector2i(5, 11), Vector2i(5, 12),
+			Vector2i(6, 10), Vector2i(6, 11),
+			Vector2i(7, 9), Vector2i(7, 10),
+			Vector2i(8, 8), Vector2i(8, 9),
+			Vector2i(9, 7), Vector2i(9, 8),
+			Vector2i(10, 6), Vector2i(10, 7),
+			Vector2i(11, 5), Vector2i(11, 6),
+			Vector2i(12, 4), Vector2i(12, 5),
+		]:
+			img.set_pixel(px.x, px.y, Color.WHITE)
+	return ImageTexture.create_from_image(img)
 
 func _make_slot_stylebox(filled: bool) -> StyleBoxFlat:
 	var s := StyleBoxFlat.new()
