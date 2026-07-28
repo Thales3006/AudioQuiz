@@ -1,0 +1,90 @@
+[gd_scene format=3 uid="uid://dsjtj30mi2ihr"]
+
+[ext_resource type="Script" path="res://Scripts/QuizEditorPerguntaCard.gd" id="1_pc"]
+
+[node name="QuizEditorPerguntaCard" type="PanelContainer"]
+script = ExtResource("1_pc")
+
+[node name="CardVBox" type="VBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="CardHeader" type="HBoxContainer" parent="CardVBox"]
+layout_mode = 2
+
+[node name="NumeroLabel" type="Label" parent="CardVBox/CardHeader"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Pergunta"
+theme_override_font_sizes/font_size = 16
+
+[node name="BotaoDeletar" type="Button" parent="CardVBox/CardHeader"]
+layout_mode = 2
+text = "✕ Deletar"
+
+[node name="EnunciadoEdit" type="TextEdit" parent="CardVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 80)
+placeholder_text = "Escreva o enunciado da pergunta..."
+wrap_mode = 1
+
+[node name="MediaHBox" type="HBoxContainer" parent="CardVBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="AudioSlot" type="PanelContainer" parent="CardVBox/MediaHBox"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="SlotHBox" type="HBoxContainer" parent="CardVBox/MediaHBox/AudioSlot"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="BotaoReproduzirAudio" type="Button" parent="CardVBox/MediaHBox/AudioSlot/SlotHBox"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(36, 0)
+text = "▶"
+visible = false
+
+[node name="BotaoAudio" type="Button" parent="CardVBox/MediaHBox/AudioSlot/SlotHBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Áudio"
+
+[node name="BotaoLimparAudio" type="Button" parent="CardVBox/MediaHBox/AudioSlot/SlotHBox"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(36, 0)
+text = "✕"
+visible = false
+
+[node name="BotaoImagem" type="Button" parent="CardVBox/MediaHBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Imagem"
+
+[node name="AlternativasLabel" type="Label" parent="CardVBox"]
+layout_mode = 2
+text = "Alternativas"
+theme_override_font_sizes/font_size = 13
+
+[node name="AlternativasContainer" type="VBoxContainer" parent="CardVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="BotaoAdicionarAlternativa" type="Button" parent="CardVBox"]
+layout_mode = 2
+text = "+ Adicionar Alternativa"
+
+[node name="AudioPlayer" type="AudioStreamPlayer" parent="."]
+
+[connection signal="pressed" from="CardVBox/CardHeader/BotaoDeletar" to="." method="_on_botao_deletar_pressed"]
+[connection signal="pressed" from="CardVBox/MediaHBox/AudioSlot/SlotHBox/BotaoReproduzirAudio" to="." method="_on_botao_reproduzir_audio_pressed"]
+[connection signal="pressed" from="CardVBox/MediaHBox/AudioSlot/SlotHBox/BotaoAudio" to="." method="_on_botao_audio_pressed"]
+[connection signal="pressed" from="CardVBox/MediaHBox/AudioSlot/SlotHBox/BotaoLimparAudio" to="." method="_on_botao_limpar_audio_pressed"]
+[connection signal="pressed" from="CardVBox/MediaHBox/BotaoImagem" to="." method="_on_botao_imagem_pressed"]
+[connection signal="pressed" from="CardVBox/BotaoAdicionarAlternativa" to="." method="_on_botao_adicionar_alternativa_pressed"]

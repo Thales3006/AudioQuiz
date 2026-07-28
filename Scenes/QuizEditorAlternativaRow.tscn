@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://ltrow8x2lam3"]
+
+[ext_resource type="Script" path="res://Scripts/QuizEditorAlternativaRow.gd" id="1_alt"]
+
+[node name="QuizEditorAlternativaRow" type="HBoxContainer"]
+script = ExtResource("1_alt")
+theme_override_constants/separation = 8
+
+[node name="TextoEdit" type="LineEdit" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+custom_minimum_size = Vector2(0, 36)
+placeholder_text = "Texto da alternativa..."
+
+[node name="CorretaCheck" type="CheckBox" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Correta"
+
+[node name="AudioSlot" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="SlotHBox" type="HBoxContainer" parent="AudioSlot"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="BotaoReproduzirAudio" type="Button" parent="AudioSlot/SlotHBox"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(30, 36)
+text = "▶"
+visible = false
+
+[node name="BotaoAudio" type="Button" parent="AudioSlot/SlotHBox"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(36, 36)
+text = "Áudio"
+
+[node name="BotaoLimparAudio" type="Button" parent="AudioSlot/SlotHBox"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(30, 36)
+text = "✕"
+visible = false
+
+[node name="BotaoDeletar" type="Button" parent="."]
+layout_mode = 2
+custom_minimum_size = Vector2(36, 36)
+text = "✕"
+
+[node name="AudioPlayer" type="AudioStreamPlayer" parent="."]
+
+[connection signal="pressed" from="AudioSlot/SlotHBox/BotaoReproduzirAudio" to="." method="_on_botao_reproduzir_audio_pressed"]
+[connection signal="pressed" from="AudioSlot/SlotHBox/BotaoAudio" to="." method="_on_botao_audio_pressed"]
+[connection signal="pressed" from="AudioSlot/SlotHBox/BotaoLimparAudio" to="." method="_on_botao_limpar_audio_pressed"]
+[connection signal="pressed" from="BotaoDeletar" to="." method="_on_botao_deletar_pressed"]

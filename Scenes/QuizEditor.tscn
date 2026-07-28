@@ -1,0 +1,303 @@
+[gd_scene format=3 uid="uid://wp1hg35hf50p"]
+
+[ext_resource type="Script" path="res://Scripts/QuizEditor.gd" id="1_qe"]
+[ext_resource type="Texture2D" path="res://Assets/Elementos/0_0002_BACKGROUND.png" id="2_bg"]
+[ext_resource type="Texture2D" path="res://Assets/Elementos/3_0002_Layer-13.png" id="3_back"]
+[ext_resource type="FontFile" path="res://Assets/Fonte/LuckiestGuy-Regular.ttf" id="4_font"]
+
+[sub_resource type="FontFile" id="FontFile_lucky"]
+fallbacks = Array[Font]([ExtResource("4_font")])
+
+[node name="QuizEditor" type="Control"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_qe")
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_bg")
+expand_mode = 1
+
+[node name="MainLayout" type="VBoxContainer" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TopBar" type="PanelContainer" parent="MainLayout"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 0
+
+[node name="TopBarHBox" type="HBoxContainer" parent="MainLayout/TopBar"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="BotaoVoltar" type="TextureButton" parent="MainLayout/TopBar/TopBarHBox"]
+layout_mode = 2
+custom_minimum_size = Vector2(130, 54)
+focus_mode = 2
+texture_normal = ExtResource("3_back")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="TituloEditorLabel" type="Label" parent="MainLayout/TopBar/TopBarHBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Editor de Quiz"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = SubResource("FontFile_lucky")
+theme_override_font_sizes/font_size = 28
+
+[node name="BotaoSalvar" type="Button" parent="MainLayout/TopBar/TopBarHBox"]
+layout_mode = 2
+custom_minimum_size = Vector2(160, 54)
+focus_mode = 2
+text = "SALVAR"
+theme_override_fonts/font = SubResource("FontFile_lucky")
+theme_override_font_sizes/font_size = 22
+
+[node name="ScrollContainer" type="ScrollContainer" parent="MainLayout"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Margin" type="MarginContainer" parent="MainLayout/ScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_bottom = 40
+
+[node name="EditorVBox" type="VBoxContainer" parent="MainLayout/ScrollContainer/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="InfoRow" type="HBoxContainer" parent="MainLayout/ScrollContainer/Margin/EditorVBox"]
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_constants/separation = 16
+
+[node name="QuizInfoCard" type="PanelContainer" parent="MainLayout/ScrollContainer/Margin/EditorVBox/InfoRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+
+[node name="QuizInfoVBox" type="VBoxContainer" parent="MainLayout/ScrollContainer/Margin/EditorVBox/InfoRow/QuizInfoCard"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="InfoSectionLabel" type="Label" parent="MainLayout/ScrollContainer/Margin/EditorVBox/InfoRow/QuizInfoCard/QuizInfoVBox"]
+layout_mode = 2
+text = "Informações do Quiz"
+theme_override_fonts/font = SubResource("FontFile_lucky")
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.97, 0.78, 0.12, 1)
+
+[node name="Separator1" type="HSeparator" parent="MainLayout/ScrollContainer/Margin/EditorVBox/InfoRow/QuizInfoCard/QuizInfoVBox"]
+layout_mode = 2
+
+[node name="TituloFieldLabel" type="Label" parent="MainLayout/ScrollContainer/Margin/EditorVBox/InfoRow/QuizInfoCard/QuizInfoVBox"]
+layout_mode = 2
+text = "Título do Quiz"
+
+[node name="TituloEdit" type="LineEdit" parent="MainLayout/ScrollContainer/Margin/EditorVBox/InfoRow/QuizInfoCard/QuizInfoVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 42)
+placeholder_text = "Nome do quiz..."
+
+[node name="TagsFieldLabel" type="Label" parent="MainLayout/ScrollContainer/Margin/EditorVBox/InfoRow/QuizInfoCard/QuizInfoVBox"]
+layout_mode = 2
+text = "Tags (separadas por vírgula)"
+
+[node name="TagsEdit" type="LineEdit" parent="MainLayout/ScrollContainer/Margin/EditorVBox/InfoRow/QuizInfoCard/QuizInfoVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 42)
+placeholder_text = "animais, natureza, ciências..."
+
+[node name="AudioLabel" type="Label" parent="MainLayout/ScrollContainer/Margin/EditorVBox/InfoRow/QuizInfoCard/QuizInfoVBox"]
+layout_mode = 2
+text = "Áudios"
+
+[node name="MediaRow" type="HBoxContainer" parent="MainLayout/ScrollContainer/Margin/EditorVBox/InfoRow/QuizInfoCard/QuizInfoVBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="TituloAudioSlot" type="PanelContainer" parent="MainLayout/ScrollContainer/Margin/EditorVBox/InfoRow/QuizInfoCard/QuizInfoVBox/MediaRow"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="SlotHBox" type="HBoxContainer" parent="MainLayout/ScrollContainer/Margin/EditorVBox/InfoRow/QuizInfoCard/QuizInfoVBox/MediaRow/TituloAudioSlot"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="BotaoReproduzirTituloAudio" type="Button" parent="MainLayout/ScrollContainer/Margin/EditorVBox/InfoRow/QuizInfoCard/QuizInfoVBox/MediaRow/TituloAudioSlot/SlotHBox"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(36, 0)
+text = "▶"
+visible = false
+
+[node name="BotaoTituloAudio" type="Button" parent="MainLayout/ScrollContainer/Margin/EditorVBox/InfoRow/QuizInfoCard/QuizInfoVBox/MediaRow/TituloAudioSlot/SlotHBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Áudio Título"
+
+[node name="BotaoLimparTituloAudio" type="Button" parent="MainLayout/ScrollContainer/Margin/EditorVBox/InfoRow/QuizInfoCard/QuizInfoVBox/MediaRow/TituloAudioSlot/SlotHBox"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(36, 0)
+text = "✕"
+visible = false
+
+[node name="SomCorretoSlot" type="PanelContainer" parent="MainLayout/ScrollContainer/Margin/EditorVBox/InfoRow/QuizInfoCard/QuizInfoVBox/MediaRow"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="SlotHBox" type="HBoxContainer" parent="MainLayout/ScrollContainer/Margin/EditorVBox/InfoRow/QuizInfoCard/QuizInfoVBox/MediaRow/SomCorretoSlot"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="BotaoReproduzirSomCorreto" type="Button" parent="MainLayout/ScrollContainer/Margin/EditorVBox/InfoRow/QuizInfoCard/QuizInfoVBox/MediaRow/SomCorretoSlot/SlotHBox"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(36, 0)
+text = "▶"
+visible = false
+
+[node name="BotaoSomCorreto" type="Button" parent="MainLayout/ScrollContainer/Margin/EditorVBox/InfoRow/QuizInfoCard/QuizInfoVBox/MediaRow/SomCorretoSlot/SlotHBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Som Correto"
+
+[node name="BotaoLimparSomCorreto" type="Button" parent="MainLayout/ScrollContainer/Margin/EditorVBox/InfoRow/QuizInfoCard/QuizInfoVBox/MediaRow/SomCorretoSlot/SlotHBox"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(36, 0)
+text = "✕"
+visible = false
+
+[node name="SomErradoSlot" type="PanelContainer" parent="MainLayout/ScrollContainer/Margin/EditorVBox/InfoRow/QuizInfoCard/QuizInfoVBox/MediaRow"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="SlotHBox" type="HBoxContainer" parent="MainLayout/ScrollContainer/Margin/EditorVBox/InfoRow/QuizInfoCard/QuizInfoVBox/MediaRow/SomErradoSlot"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="BotaoReproduzirSomErrado" type="Button" parent="MainLayout/ScrollContainer/Margin/EditorVBox/InfoRow/QuizInfoCard/QuizInfoVBox/MediaRow/SomErradoSlot/SlotHBox"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(36, 0)
+text = "▶"
+visible = false
+
+[node name="BotaoSomErrado" type="Button" parent="MainLayout/ScrollContainer/Margin/EditorVBox/InfoRow/QuizInfoCard/QuizInfoVBox/MediaRow/SomErradoSlot/SlotHBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Som Errado"
+
+[node name="BotaoLimparSomErrado" type="Button" parent="MainLayout/ScrollContainer/Margin/EditorVBox/InfoRow/QuizInfoCard/QuizInfoVBox/MediaRow/SomErradoSlot/SlotHBox"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(36, 0)
+text = "✕"
+visible = false
+
+[node name="ImagePreviewPanel" type="PanelContainer" parent="MainLayout/ScrollContainer/Margin/EditorVBox/InfoRow"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(300, 0)
+size_flags_vertical = 3
+
+[node name="PreviewVBox" type="VBoxContainer" parent="MainLayout/ScrollContainer/Margin/EditorVBox/InfoRow/ImagePreviewPanel"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="PreviewLabel" type="Label" parent="MainLayout/ScrollContainer/Margin/EditorVBox/InfoRow/ImagePreviewPanel/PreviewVBox"]
+layout_mode = 2
+text = "Capa do Quiz"
+horizontal_alignment = 1
+theme_override_fonts/font = SubResource("FontFile_lucky")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.97, 0.78, 0.12, 1)
+
+[node name="PreviewImage" type="TextureRect" parent="MainLayout/ScrollContainer/Margin/EditorVBox/InfoRow/ImagePreviewPanel/PreviewVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 180)
+size_flags_horizontal = 3
+size_flags_vertical = 3
+expand_mode = 1
+stretch_mode = 6
+visible = false
+
+[node name="PreviewPlaceholder" type="Label" parent="MainLayout/ScrollContainer/Margin/EditorVBox/InfoRow/ImagePreviewPanel/PreviewVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 180)
+size_flags_vertical = 3
+text = "Sem capa\nselecionada"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0.55, 0.45, 0.75, 0.85)
+
+[node name="BotaoCapaImagem" type="Button" parent="MainLayout/ScrollContainer/Margin/EditorVBox/InfoRow/ImagePreviewPanel/PreviewVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 44)
+text = "Escolher Capa"
+
+[node name="PerguntasSectionLabel" type="Label" parent="MainLayout/ScrollContainer/Margin/EditorVBox"]
+layout_mode = 2
+text = "Perguntas"
+theme_override_fonts/font = SubResource("FontFile_lucky")
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+
+[node name="PerguntasContainer" type="VBoxContainer" parent="MainLayout/ScrollContainer/Margin/EditorVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="BotaoAdicionarPergunta" type="Button" parent="MainLayout/ScrollContainer/Margin/EditorVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 52)
+text = "+ ADICIONAR PERGUNTA"
+theme_override_fonts/font = SubResource("FontFile_lucky")
+theme_override_font_sizes/font_size = 18
+
+[node name="AudioPlayer" type="AudioStreamPlayer" parent="."]
+
+[node name="FileDialog" type="FileDialog" parent="."]
+unique_name_in_owner = true
+file_mode = 0
+access = 2
+
+[connection signal="pressed" from="MainLayout/TopBar/TopBarHBox/BotaoVoltar" to="." method="_on_botao_voltar_pressed"]
+[connection signal="pressed" from="MainLayout/TopBar/TopBarHBox/BotaoSalvar" to="." method="_on_botao_salvar_pressed"]
+[connection signal="pressed" from="MainLayout/ScrollContainer/Margin/EditorVBox/InfoRow/QuizInfoCard/QuizInfoVBox/MediaRow/TituloAudioSlot/SlotHBox/BotaoReproduzirTituloAudio" to="." method="_on_botao_reproduzir_titulo_audio_pressed"]
+[connection signal="pressed" from="MainLayout/ScrollContainer/Margin/EditorVBox/InfoRow/QuizInfoCard/QuizInfoVBox/MediaRow/TituloAudioSlot/SlotHBox/BotaoTituloAudio" to="." method="_on_botao_titulo_audio_pressed"]
+[connection signal="pressed" from="MainLayout/ScrollContainer/Margin/EditorVBox/InfoRow/QuizInfoCard/QuizInfoVBox/MediaRow/TituloAudioSlot/SlotHBox/BotaoLimparTituloAudio" to="." method="_on_botao_limpar_titulo_audio_pressed"]
+[connection signal="pressed" from="MainLayout/ScrollContainer/Margin/EditorVBox/InfoRow/QuizInfoCard/QuizInfoVBox/MediaRow/SomCorretoSlot/SlotHBox/BotaoReproduzirSomCorreto" to="." method="_on_botao_reproduzir_som_correto_pressed"]
+[connection signal="pressed" from="MainLayout/ScrollContainer/Margin/EditorVBox/InfoRow/QuizInfoCard/QuizInfoVBox/MediaRow/SomCorretoSlot/SlotHBox/BotaoSomCorreto" to="." method="_on_botao_som_correto_pressed"]
+[connection signal="pressed" from="MainLayout/ScrollContainer/Margin/EditorVBox/InfoRow/QuizInfoCard/QuizInfoVBox/MediaRow/SomCorretoSlot/SlotHBox/BotaoLimparSomCorreto" to="." method="_on_botao_limpar_som_correto_pressed"]
+[connection signal="pressed" from="MainLayout/ScrollContainer/Margin/EditorVBox/InfoRow/QuizInfoCard/QuizInfoVBox/MediaRow/SomErradoSlot/SlotHBox/BotaoReproduzirSomErrado" to="." method="_on_botao_reproduzir_som_errado_pressed"]
+[connection signal="pressed" from="MainLayout/ScrollContainer/Margin/EditorVBox/InfoRow/QuizInfoCard/QuizInfoVBox/MediaRow/SomErradoSlot/SlotHBox/BotaoSomErrado" to="." method="_on_botao_som_errado_pressed"]
+[connection signal="pressed" from="MainLayout/ScrollContainer/Margin/EditorVBox/InfoRow/QuizInfoCard/QuizInfoVBox/MediaRow/SomErradoSlot/SlotHBox/BotaoLimparSomErrado" to="." method="_on_botao_limpar_som_errado_pressed"]
+[connection signal="pressed" from="MainLayout/ScrollContainer/Margin/EditorVBox/InfoRow/ImagePreviewPanel/PreviewVBox/BotaoCapaImagem" to="." method="_on_botao_capa_imagem_pressed"]
+[connection signal="pressed" from="MainLayout/ScrollContainer/Margin/EditorVBox/BotaoAdicionarPergunta" to="." method="_on_botao_adicionar_pergunta_pressed"]
+[connection signal="file_selected" from="FileDialog" to="." method="_on_file_dialog_file_selected"]

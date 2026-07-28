@@ -23,8 +23,12 @@ func _on_botao_pressed():
 		"editar_quiz":
 			var resource = ResourceLoader.load(path)
 			if resource is Quiz:
-				get_tree().get_root().get_child(0).get_node("ControladorCriacaoQuiz").QuizNovo = resource
-			cm.add_child(load("res://Scenes/NovoQuiz.tscn").instantiate())
+				var cc = get_tree().get_root().get_child(0).get_node("ControladorCriacaoQuiz")
+				cc.QuizNovo = resource
+				cc.QuizNovoPath = path
+				var editor = load("res://Scenes/QuizEditor.tscn").instantiate()
+				editor.setup(resource, path)
+				cm.add_child(editor)
 		"editar_atividade":
 			var resource = ResourceLoader.load(path)
 			if resource is Atividade:

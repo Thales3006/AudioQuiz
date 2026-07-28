@@ -8,6 +8,7 @@ extends Node
 @export var PerguntaNova : Pergunta
 @export var NovaAlternativaAudio: Resource
 @export var AtividadeNova: Atividade
+var QuizNovoPath: String = ""
 
 
 # Called when the node enters the scene tree for the first time.
@@ -76,6 +77,10 @@ func saveQuestion():
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path("user://Resources/Perguntas"))
 	ResourceSaver.save(PerguntaNova, path)
 	QuizNovo.perguntasArray.append(ResourceLoader.load(path))
+
+func saveQuiz(quiz: Quiz, path: String) -> void:
+	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path("user://Resources/Quizes"))
+	ResourceSaver.save(quiz, path)
 
 func saveNewQuiz():
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path("user://Resources/Quizes"))
