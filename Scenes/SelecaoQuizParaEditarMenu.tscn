@@ -15,7 +15,6 @@ func _ready():
 
 func _on_Voltar_pressed():
 	self.modulate = Color(0.615686, 0.615686, 0.486275)
-	get_tree().get_root().get_child(0).get_node(\"ControladorAudio\").say(\"voltar\")
 	get_tree().get_root().get_child(0).get_node(\"ControladorMenus\").add_child(load(\"res://Scenes/MainMenuEditor.tscn\").instantiate())
 	get_tree().get_root().get_child(0).get_node(\"ControladorMenus\").get_node(\"SelecaoQuizParaEditarMenu\").queue_free()
 
@@ -26,8 +25,7 @@ func _on_Voltar_button_up():
 	self.modulate = Color(1, 1, 1)
 
 func _on_Voltar_focus_entered():
-	self.modulate = Color(0.160784, 0.878431, 0.235294)
-	get_tree().get_root().get_child(0).get_node(\"ControladorAudio\").say(\"voltar\")
+	pass
 
 func _on_Voltar_focus_exited():
 	self.modulate = Color(1, 1, 1)

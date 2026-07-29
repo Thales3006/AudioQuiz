@@ -13,12 +13,6 @@
 
 [sub_resource type="GDScript" id="GDScript_editor_ctx"]
 script/source = "extends Control
-
-func _ready():
-	call_deferred(\"_announce\")
-
-func _announce():
-	get_tree().get_root().get_child(0).get_node(\"ControladorAudio\").say(\"Seleção atual: Criar quiz\")
 "
 
 [sub_resource type="GDScript" id="2"]
@@ -42,7 +36,6 @@ func _ready():
 
 func _on_Iniciar_pressed():
 	print_debug(\"pressed\")
-	get_tree().get_root().get_child(0).get_node(\"ControladorAudio\").say(\"Selecionado: Criar quiz\")
 	self.modulate = Color(0.615686, 0.615686, 0.486275)
 	var cc = get_tree().get_root().get_child(0).get_node(\"ControladorCriacaoQuiz\")
 	cc.QuizNovo = Quiz.new()
@@ -62,8 +55,7 @@ func _on_Iniciar_button_up():
 
 
 func _on_Iniciar_focus_entered():
-	self.modulate = Color(0.160784, 0.878431, 0.235294)
-	get_tree().get_root().get_child(0).get_node(\"ControladorAudio\").say(\"Criar quiz\")
+	pass
 
 
 func _on_Iniciar_focus_exited():
@@ -96,7 +88,6 @@ func _ready():
 func _on_Editor_pressed():
 	print_debug(\"pressed\")
 	self.modulate = Color(0.615686, 0.615686, 0.486275)
-	get_tree().get_root().get_child(0).get_node(\"ControladorAudio\").say(\"Selecionado: Editar quiz\")
 	get_tree().get_root().get_child(0).get_node(\"ControladorMenus\").add_child(load(\"res://Scenes/SelecaoQuizParaEditarMenu.tscn\").instantiate())
 	get_tree().get_root().get_child(0).get_node(\"ControladorMenus\").get_node(\"MainMenuEditor\").queue_free()
 
@@ -110,8 +101,7 @@ func _on_Editor_button_up():
 
 
 func _on_Editor_focus_entered():
-	self.modulate = Color(0.160784, 0.878431, 0.235294)
-	get_tree().get_root().get_child(0).get_node(\"ControladorAudio\").say(\"Editar quiz\")
+	pass
 
 
 func _on_Editor_focus_exited():
@@ -140,7 +130,6 @@ func _ready():
 func _on_Opcoes_pressed():
 	print_debug(\"pressed\")
 	self.modulate = Color(0.615686, 0.615686, 0.486275)
-	get_tree().get_root().get_child(0).get_node(\"ControladorAudio\").say(\"Selecionado: Criar atividade\")
 	get_tree().get_root().get_child(0).get_node(\"ControladorCriacaoQuiz\").newAtividade()
 	get_tree().get_root().get_child(0).get_node(\"ControladorMenus\").add_child(load(\"res://Scenes/NovaAtividade.tscn\").instantiate())
 	get_tree().get_root().get_child(0).get_node(\"ControladorMenus\").get_node(\"MainMenuEditor\").queue_free()
@@ -154,8 +143,7 @@ func _on_Opcoes_button_up():
 
 
 func _on_Opcoes_focus_entered():
-	self.modulate = Color(0.160784, 0.878431, 0.235294)
-	get_tree().get_root().get_child(0).get_node(\"ControladorAudio\").say(\"Criar atividade\")
+	pass
 
 
 func _on_Opcoes_focus_exited():
@@ -184,7 +172,6 @@ func _ready():
 func _on_Sobre_pressed():
 	print_debug(\"pressed\")
 	self.modulate = Color(0.615686, 0.615686, 0.486275)
-	get_tree().get_root().get_child(0).get_node(\"ControladorAudio\").say(\"Selecionado: Editar atividade\")
 	get_tree().get_root().get_child(0).get_node(\"ControladorMenus\").add_child(load(\"res://Scenes/SelecaoAtividadeParaEditarMenu.tscn\").instantiate())
 	get_tree().get_root().get_child(0).get_node(\"ControladorMenus\").get_node(\"MainMenuEditor\").queue_free()
 
@@ -198,8 +185,7 @@ func _on_Sobre_button_up():
 
 
 func _on_Sobre_focus_entered():
-	self.modulate = Color(0.160784, 0.878431, 0.235294)
-	get_tree().get_root().get_child(0).get_node(\"ControladorAudio\").say(\"Editar atividade\")
+	pass
 
 
 func _on_Sobre_focus_exited():
@@ -228,7 +214,6 @@ func _ready():
 func _on_Sair_pressed():
 	print_debug(\"pressed\")
 	self.modulate = Color(0.615686, 0.615686, 0.486275)
-	get_tree().get_root().get_child(0).get_node(\"ControladorAudio\").say(\"Selecionado: Voltar\")
 	get_tree().get_root().get_child(0).get_node(\"ControladorMenus\").add_child(load(\"res://Scenes/MainMenu.tscn\").instantiate())
 	get_tree().get_root().get_child(0).get_node(\"ControladorMenus\").get_node(\"MainMenuEditor\").queue_free()
 
@@ -242,8 +227,7 @@ func _on_Sair_button_up():
 
 
 func _on_Sair_focus_entered():
-	self.modulate = Color(0.160784, 0.878431, 0.235294)
-	get_tree().get_root().get_child(0).get_node(\"ControladorAudio\").say(\"Voltar\")
+	pass
 
 
 func _on_Sair_focus_exited():

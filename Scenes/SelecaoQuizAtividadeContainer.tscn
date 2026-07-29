@@ -841,6 +841,8 @@ func _on_TextureButton_button_up():
 	self.modulate = Color(1, 1, 1)
 
 func _on_TextureButton_focus_entered():
+	if get_parent().modo != \"play\":
+		return
 	self.modulate = Color(0.160784, 0.878431, 0.235294)
 	var audio = get_tree().get_root().get_child(0).get_node(\"ControladorAudio\")
 	if $\"../Titulo\".stream != null:
