@@ -26,6 +26,7 @@ func loadResources(pasta):
 			newcontainer.get_node("NomeQuiz").bbcode_text = resource.tituloTexto
 			newcontainer.get_node("Imagem").texture = resource.capaImagem
 			newcontainer.path = pasta + file_name
+			newcontainer._cached_resource = resource
 			if resource.tituloAudio is AudioStream:
 				newcontainer.get_node("Titulo").stream = resource.tituloAudio
 			if not resource.tagsTexto.is_empty():
