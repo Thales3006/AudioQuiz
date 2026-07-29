@@ -1,21 +1,22 @@
-[gd_resource type="Resource" script_class="Quiz" load_steps=10 format=3 uid="uid://21pk63sllub8"]
+[gd_resource type="Resource" script_class="Quiz" format=3]
 
 [ext_resource type="Script" path="res://Scripts/ResourcesScripts/Quiz.gd" id="1"]
-[ext_resource type="Texture2D" uid="uid://be6ai0sqqo1gr" path="res://Assets/User/Imagens/quiz-2432440_1280.png" id="2"]
+[ext_resource type="Texture2D" path="res://Assets/User/Imagens/quiz-2432440_1280.png" id="2"]
+[ext_resource type="Script" path="res://Scripts/ResourcesScripts/Pergunta.gd" id="2_43rsn"]
 [ext_resource type="Resource" path="res://Resources/Perguntas/qual_desses_animais_é_um_mamifero.tres" id="2_ik54q"]
 [ext_resource type="Resource" path="res://Resources/Perguntas/qual_é_a_primeira_letra_do_alfabeto.tres" id="3_6x7sc"]
 [ext_resource type="Resource" path="res://Resources/Perguntas/esfinge.tres" id="4_b58iy"]
 [ext_resource type="Resource" path="res://Resources/Perguntas/escolha_uma_das_opções_que_não_iniclua_uma_planta.tres" id="5_4rggd"]
-[ext_resource type="AudioStream" uid="uid://ccmhhfqrgwh4h" path="res://Assets/User/Sons/EfeitosSonoros/OK message-incoming-132126 V3 -10dB.mp3" id="7_jl2cc"]
-[ext_resource type="AudioStream" uid="uid://djtfja7htvmp0" path="res://Assets/User/Sons/EfeitosSonoros/OK error-2-126514 V2 -12dB.mp3" id="8_oikf5"]
-[ext_resource type="AudioStream" uid="uid://b34xvjr20lc2n" path="res://Assets/User/Sons/Leitura/Quiz_teste.mp3" id="9_w1rul"]
+[ext_resource type="AudioStream" path="res://Assets/User/Sons/EfeitosSonoros/OK message-incoming-132126 V3 -10dB.mp3" id="7_jl2cc"]
+[ext_resource type="AudioStream" path="res://Assets/User/Sons/EfeitosSonoros/OK error-2-126514 V2 -12dB.mp3" id="8_oikf5"]
+[ext_resource type="AudioStream" path="res://Assets/User/Sons/Leitura/Quiz_teste.mp3" id="9_w1rul"]
 
 [resource]
 script = ExtResource("1")
 tituloTexto = "Quiz Teste"
 tituloAudio = ExtResource("9_w1rul")
-tagsTexto = PackedStringArray()
+tagsTexto = PackedStringArray("animais", "natureza", "ciências")
 capaImagem = ExtResource("2")
 somCorreto = ExtResource("7_jl2cc")
 somErrado = ExtResource("8_oikf5")
-perguntasArray = Array[Resource("res://Scripts/ResourcesScripts/Pergunta.gd")]([ExtResource("2_ik54q"), ExtResource("3_6x7sc"), ExtResource("4_b58iy"), ExtResource("5_4rggd")])
+perguntasArray = Array[ExtResource("2_43rsn")]([ExtResource("2_ik54q"), ExtResource("3_6x7sc"), ExtResource("4_b58iy"), ExtResource("5_4rggd")])
