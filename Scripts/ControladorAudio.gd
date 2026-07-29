@@ -30,6 +30,12 @@ func say(text):
 		print("tts: " + text)
 		tts_speak(text)
 
+func stop() -> void:
+	if _espeak_pid > 0:
+		OS.kill(_espeak_pid)
+		_espeak_pid = -1
+	$AudioStreamPlayer.stop()
+
 func play(stream):
 	if stream == null or soundOn == false:
 		return
