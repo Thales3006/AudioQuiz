@@ -8,6 +8,11 @@ var _pending_callback: Callable
 
 enum DialogTarget { TITULO_AUDIO, CAPA_IMAGEM, SOM_CORRETO, SOM_ERRADO, CALLBACK }
 var _dialog_target: DialogTarget = DialogTarget.TITULO_AUDIO
+var _field_normal_style: StyleBoxFlat = null
+var _field_error_style: StyleBoxFlat = null
+var _notification: Control = null
+var _titulo_error: Label = null
+var _tags_error: Label = null
 
 func setup(quiz: Quiz, path: String) -> void:
 	_quiz = quiz
@@ -18,7 +23,25 @@ func _ready() -> void:
 		_quiz = Quiz.new()
 	_apply_styles()
 	_populate_quiz_info()
-	_populate_perguntas()
+	call_deferred("_populate_perguntas")
+	_titulo_error = Label.new()
+	_titulo_error.text = "título não pode estar vazio"
+	_titulo_error.add_theme_color_override("font_color", Color(1.0, 0.45, 0.45, 1))
+	_titulo_error.add_theme_font_size_override("font_size", 11)
+	_titulo_error.visible = false
+	var titulo_parent := %TituloEdit.get_parent()
+	titulo_parent.add_child(_titulo_error)
+	titulo_parent.move_child(_titulo_error, %TituloEdit.get_index() + 1)
+	%TituloEdit.focus_exited.connect(_on_titulo_focus_exited)
+	_tags_error = Label.new()
+	_tags_error.text = "adicione pelo menos uma tag"
+	_tags_error.add_theme_color_override("font_color", Color(1.0, 0.45, 0.45, 1))
+	_tags_error.add_theme_font_size_override("font_size", 11)
+	_tags_error.visible = false
+	var tags_parent := %TagsEdit.get_parent()
+	tags_parent.add_child(_tags_error)
+	tags_parent.move_child(_tags_error, %TagsEdit.get_index() + 1)
+	%TagsEdit.focus_exited.connect(_on_tags_focus_exited)
 
 func _apply_styles() -> void:
 	# TopBar: transparent so the purple background shows through
@@ -39,8 +62,14 @@ func _apply_styles() -> void:
 			child.add_theme_color_override("font_color", Color.WHITE)
 
 	# Input fields: lighter purple background, white text
-	for edit in [%TituloEdit, %TagsEdit]:
-		_apply_field_style(edit)
+	_field_normal_style = _apply_field_style(%TituloEdit)
+	_apply_field_style(%TagsEdit)
+	_field_error_style = _field_normal_style.duplicate() as StyleBoxFlat
+	_field_error_style.border_width_left = 2
+	_field_error_style.border_width_top = 2
+	_field_error_style.border_width_right = 2
+	_field_error_style.border_width_bottom = 2
+	_field_error_style.border_color = Color(0.85, 0.15, 0.15, 1)
 
 	# Audio slots: PanelContainers hold the group background color
 	for slot in [%TituloAudioSlot, %SomCorretoSlot, %SomErradoSlot]:
@@ -82,7 +111,7 @@ func _make_card_stylebox() -> StyleBoxFlat:
 	s.content_margin_bottom = 20.0
 	return s
 
-func _apply_field_style(edit: LineEdit) -> void:
+func _apply_field_style(edit: LineEdit) -> StyleBoxFlat:
 	var s := StyleBoxFlat.new()
 	s.bg_color = Color(0.28, 0.12, 0.46, 0.9)
 	s.corner_radius_top_left = 6
@@ -97,6 +126,7 @@ func _apply_field_style(edit: LineEdit) -> void:
 	edit.add_theme_stylebox_override("focus", s)
 	edit.add_theme_color_override("font_color", Color.WHITE)
 	edit.add_theme_color_override("font_placeholder_color", Color(0.75, 0.75, 0.75, 0.7))
+	return s
 
 func _apply_yellow_btn(btn: Button) -> void:
 	btn.add_theme_stylebox_override("normal", _make_yellow_stylebox())
@@ -184,9 +214,10 @@ func _populate_quiz_info() -> void:
 
 func _populate_perguntas() -> void:
 	for p in _quiz.perguntasArray:
-		_add_pergunta_card(p)
+		_add_pergunta_card(p, false)
+	_update_pergunta_numbers()
 
-func _add_pergunta_card(pergunta: Pergunta = null) -> void:
+func _add_pergunta_card(pergunta: Pergunta = null, update_numbers: bool = true) -> void:
 	if pergunta == null:
 		pergunta = Pergunta.new()
 	var card := PerguntaCardScene.instantiate()
@@ -194,7 +225,8 @@ func _add_pergunta_card(pergunta: Pergunta = null) -> void:
 	card.delete_requested.connect(_on_pergunta_delete_requested.bind(card))
 	card.media_requested.connect(_on_pergunta_media_requested)
 	%PerguntasContainer.add_child(card)
-	_update_pergunta_numbers()
+	if update_numbers:
+		_update_pergunta_numbers()
 
 func _update_pergunta_numbers() -> void:
 	for i in %PerguntasContainer.get_child_count():
@@ -422,8 +454,120 @@ func _collect_quiz_data() -> void:
 	for card in %PerguntasContainer.get_children():
 		_quiz.perguntasArray.append(card.collect_data())
 
+func _has_valid_tags(raw: String) -> bool:
+	for t in raw.split(","):
+		if not t.strip_edges().is_empty():
+			return true
+	return false
+
+func _on_titulo_focus_exited() -> void:
+	if %TituloEdit.text.strip_edges().is_empty():
+		%TituloEdit.add_theme_stylebox_override("normal", _field_error_style)
+		%TituloEdit.add_theme_stylebox_override("focus", _field_error_style)
+		_titulo_error.visible = true
+	else:
+		%TituloEdit.add_theme_stylebox_override("normal", _field_normal_style)
+		%TituloEdit.add_theme_stylebox_override("focus", _field_normal_style)
+		_titulo_error.visible = false
+
+func _on_tags_focus_exited() -> void:
+	if not _has_valid_tags(%TagsEdit.text):
+		%TagsEdit.add_theme_stylebox_override("normal", _field_error_style)
+		%TagsEdit.add_theme_stylebox_override("focus", _field_error_style)
+		_tags_error.visible = true
+	else:
+		%TagsEdit.add_theme_stylebox_override("normal", _field_normal_style)
+		%TagsEdit.add_theme_stylebox_override("focus", _field_normal_style)
+		_tags_error.visible = false
+
+func _validate_all() -> Array[String]:
+	var errors: Array[String] = []
+	if %TituloEdit.text.strip_edges().is_empty():
+		errors.append("Título do quiz está vazio")
+		%TituloEdit.add_theme_stylebox_override("normal", _field_error_style)
+		%TituloEdit.add_theme_stylebox_override("focus", _field_error_style)
+		_titulo_error.visible = true
+	else:
+		%TituloEdit.add_theme_stylebox_override("normal", _field_normal_style)
+		%TituloEdit.add_theme_stylebox_override("focus", _field_normal_style)
+		_titulo_error.visible = false
+	if not _has_valid_tags(%TagsEdit.text):
+		errors.append("Adicione pelo menos uma tag")
+		%TagsEdit.add_theme_stylebox_override("normal", _field_error_style)
+		%TagsEdit.add_theme_stylebox_override("focus", _field_error_style)
+		_tags_error.visible = true
+	else:
+		%TagsEdit.add_theme_stylebox_override("normal", _field_normal_style)
+		%TagsEdit.add_theme_stylebox_override("focus", _field_normal_style)
+		_tags_error.visible = false
+	var cards := %PerguntasContainer.get_children()
+	if cards.is_empty():
+		errors.append("O quiz deve ter pelo menos uma pergunta")
+	else:
+		for i in cards.size():
+			errors.append_array(cards[i].validate(i + 1))
+	return errors
+
+func _show_toast(errors: Array[String]) -> void:
+	if is_instance_valid(_notification):
+		_notification.queue_free()
+	var panel := PanelContainer.new()
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color(0.18, 0.07, 0.32, 0.97)
+	style.border_width_left = 2
+	style.border_width_top = 2
+	style.border_width_right = 2
+	style.border_width_bottom = 2
+	style.border_color = Color(0.97, 0.75, 0.1, 1)
+	style.corner_radius_top_left = 10
+	style.corner_radius_top_right = 10
+	style.corner_radius_bottom_right = 10
+	style.corner_radius_bottom_left = 10
+	style.content_margin_left = 16.0
+	style.content_margin_right = 16.0
+	style.content_margin_top = 12.0
+	style.content_margin_bottom = 12.0
+	panel.add_theme_stylebox_override("panel", style)
+	var vbox := VBoxContainer.new()
+	vbox.custom_minimum_size = Vector2(280, 0)
+	var title_lbl := Label.new()
+	title_lbl.text = "Erros de validação"
+	title_lbl.add_theme_color_override("font_color", Color(0.97, 0.78, 0.12, 1))
+	title_lbl.add_theme_font_size_override("font_size", 13)
+	vbox.add_child(title_lbl)
+	var errors_lbl := Label.new()
+	var lines: PackedStringArray = []
+	for e in errors:
+		lines.append("• " + e)
+	errors_lbl.text = "\n".join(lines)
+	errors_lbl.add_theme_color_override("font_color", Color.WHITE)
+	errors_lbl.add_theme_font_size_override("font_size", 12)
+	errors_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	vbox.add_child(errors_lbl)
+	panel.add_child(vbox)
+	panel.anchor_left = 1.0
+	panel.anchor_top = 1.0
+	panel.anchor_right = 1.0
+	panel.anchor_bottom = 1.0
+	panel.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	panel.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	panel.offset_right = -16.0
+	panel.offset_bottom = -16.0
+	panel.modulate.a = 0.0
+	add_child(panel)
+	_notification = panel
+	var tween := create_tween()
+	tween.tween_property(panel, "modulate:a", 1.0, 0.2)
+	tween.tween_interval(4.0)
+	tween.tween_property(panel, "modulate:a", 0.0, 0.3)
+	tween.tween_callback(panel.queue_free)
+
 func _on_botao_salvar_pressed() -> void:
 	_collect_quiz_data()
+	var errors := _validate_all()
+	if not errors.is_empty():
+		_show_toast(errors)
+		return
 	var path := _quiz_path
 	if path.is_empty():
 		var titulo := _quiz.tituloTexto
@@ -438,6 +582,7 @@ func _on_botao_voltar_pressed() -> void:
 	_go_back()
 
 func _go_back() -> void:
+	get_tree().get_root().get_child(0).get_node("ControladorAudio").stop()
 	var cm := get_tree().get_root().get_child(0).get_node("ControladorMenus")
 	cm.add_child(load("res://Scenes/MainMenuEditor.tscn").instantiate())
 	queue_free()
