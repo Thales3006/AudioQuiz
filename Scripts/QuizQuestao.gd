@@ -8,27 +8,49 @@ extends Control
 @export var pontuacao : int
 @export var alternativaEscolhida : int
 
+var _descricao_player: AudioStreamPlayer = null
+
 func setPerguntasArray(perguntasArrayNew:Array[Pergunta]):
 	perguntasArray = perguntasArrayNew
 
 func loadQuestion(pergunta:Pergunta):
+	if _descricao_player:
+		_descricao_player.stop()
 	perguntaAtual = pergunta
 	$PerguntaImagem/Texture.texture = pergunta.enunciadoImagem
 	$PerguntaTextura/PerguntaLabel.text = pergunta.enunciadoTexto
-	get_tree().get_root().get_child(0).get_node("ControladorAudio").play(pergunta.enunciadoAudio)
+	var ca = get_tree().get_root().get_child(0).get_node("ControladorAudio")
+	ca.play(pergunta.enunciadoAudio)
+	if pergunta.enunciadoImagem != null:
+		var has_desc := pergunta.imagemDescricaoAudio != null or not pergunta.imagemDescricaoTexto.is_empty()
+		if has_desc:
+			_play_descricao_async(pergunta, ca)
 	for botao in $AlternativasContainer.get_children():
 		botao.visible = false
 		botao.disabled = true
-		
 	reset()
 	for i in range(pergunta.alternativasTexto.size()):
 		$AlternativasContainer.get_children()[i].visible = true
 		$AlternativasContainer.get_children()[i].disabled = false
 		$AlternativasContainer.get_children()[i].get_child(0).text = pergunta.alternativasTexto[i]
+
+func _play_descricao_async(pergunta: Pergunta, ca: Node) -> void:
+	if pergunta.enunciadoAudio != null:
+		await ca.get_node("AudioStreamPlayer").finished
+	if not is_instance_valid(self) or perguntaAtual != pergunta:
+		return
+	if pergunta.imagemDescricaoAudio != null:
+		_descricao_player.stream = pergunta.imagemDescricaoAudio
+		_descricao_player.play()
+	elif not pergunta.imagemDescricaoTexto.is_empty():
+		ca.say(pergunta.imagemDescricaoTexto)
 		
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
+	_descricao_player = AudioStreamPlayer.new()
+	_descricao_player.name = "DescricaoAudioPlayer"
+	add_child(_descricao_player)
 	var cq = get_tree().get_root().get_child(0).get_node("ControladorQuiz")
 	if cq.QuizSelecionado == null or cq.QuizSelecionado.perguntasArray.is_empty():
 		get_tree().get_root().get_child(0).get_node("ControladorAudio").say("Este quiz não possui perguntas.")
@@ -107,7 +129,13 @@ func reset():
 			$AlternativasContainer.get_child(i).texture_pressed = load("res://Assets/Elementos/alt" + str(i+1) + "G.png")
 
 func _on_pergunta_label_focus_entered():
-	get_tree().get_root().get_child(0).get_node("ControladorAudio").play(perguntaAtual.enunciadoAudio)
+	_descricao_player.stop()
+	var ca = get_tree().get_root().get_child(0).get_node("ControladorAudio")
+	ca.play(perguntaAtual.enunciadoAudio)
+	if perguntaAtual.enunciadoImagem != null:
+		var has_desc := perguntaAtual.imagemDescricaoAudio != null or not perguntaAtual.imagemDescricaoTexto.is_empty()
+		if has_desc:
+			_play_descricao_async(perguntaAtual, ca)
 	
 func playsound(alternativaNmr:int):
 	get_tree().get_root().get_child(0).get_node("ControladorAudio").play(perguntaAtual.alternativasAudios[alternativaNmr])
