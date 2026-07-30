@@ -8,6 +8,12 @@ const AlternativaRowScene = preload("res://Scenes/QuizEditorAlternativaRow.tscn"
 var _pergunta: Pergunta = null
 var _enunciado_error: Label = null
 var _alternativas_error: Label = null
+var _descricao_edit: LineEdit = null
+var _descricao_audio_slot: PanelContainer = null
+var _descricao_play_btn: Button = null
+var _descricao_clear_btn: Button = null
+var _descricao_modo_texto_btn: Button = null
+var _descricao_modo_audio_btn: Button = null
 
 static var _s_card: StyleBoxFlat = null
 static var _s_field: StyleBoxFlat = null
@@ -161,7 +167,6 @@ func _ready() -> void:
 	_apply_card_style()
 	_apply_button_styles()
 	%EnunciadoEdit.text = _pergunta.enunciadoTexto
-	_update_media_labels()
 	_enunciado_error = _make_inline_error("enunciado não pode estar vazio")
 	$CardVBox.add_child(_enunciado_error)
 	$CardVBox.move_child(_enunciado_error, %EnunciadoEdit.get_index() + 1)
@@ -169,6 +174,8 @@ func _ready() -> void:
 	$CardVBox.add_child(_alternativas_error)
 	$CardVBox.move_child(_alternativas_error, %AlternativasContainer.get_index() + 1)
 	%EnunciadoEdit.focus_exited.connect(_on_enunciado_focus_exited)
+	_build_descricao_section()
+	_update_media_labels()
 	for i in _pergunta.alternativasTexto.size():
 		var correta := false
 		if i < _pergunta.alternativasCorretas.size():
@@ -185,10 +192,31 @@ func _apply_card_style() -> void:
 	%EnunciadoEdit.add_theme_stylebox_override("normal", _s_field)
 	%EnunciadoEdit.add_theme_color_override("font_color", Color.WHITE)
 	%EnunciadoEdit.add_theme_color_override("font_placeholder_color", Color(0.75, 0.75, 0.75, 0.7))
+	var inner := StyleBoxFlat.new()
+	inner.bg_color = Color(0.22, 0.10, 0.36, 0.70)
+	inner.border_width_left = 2
+	inner.border_width_top = 2
+	inner.border_width_right = 2
+	inner.border_width_bottom = 2
+	inner.border_color = Color(0.55, 0.45, 0.75, 0.80)
+	inner.corner_radius_top_left = 8
+	inner.corner_radius_top_right = 8
+	inner.corner_radius_bottom_right = 8
+	inner.corner_radius_bottom_left = 8
+	inner.content_margin_left = 12.0
+	inner.content_margin_right = 12.0
+	inner.content_margin_top = 10.0
+	inner.content_margin_bottom = 10.0
+	$CardVBox/ContentHBox/ImageCard.add_theme_stylebox_override("panel", inner)
+	%PreviewPlaceholder.add_theme_color_override("font_color", Color(0.55, 0.45, 0.75, 0.85))
 
 func _apply_button_styles() -> void:
 	for btn in [%BotaoImagem, $CardVBox/BotaoAdicionarAlternativa]:
 		btn.add_theme_stylebox_override("normal", _s_yellow)
+		var h := _s_yellow.duplicate() as StyleBoxFlat
+		h.bg_color = Color(0.95, 0.68, 0.05, 1)
+		btn.add_theme_stylebox_override("hover", h)
+		btn.add_theme_stylebox_override("pressed", h)
 		btn.add_theme_color_override("font_color", Color(0.22, 0.08, 0.35, 1))
 	%AudioSlot.add_theme_stylebox_override("panel", _s_slot_empty)
 	for btn in [%BotaoReproduzirAudio, %BotaoAudio]:
@@ -216,7 +244,19 @@ func _update_media_labels() -> void:
 		%BotaoReproduzirAudio.visible = true
 		%BotaoLimparAudio.visible = true
 	if _pergunta.enunciadoImagem != null:
-		%BotaoImagem.text = "Imagem"
+		%PreviewImage.texture = _pergunta.enunciadoImagem
+		%PreviewImage.visible = true
+		%PreviewPlaceholder.visible = false
+		%BotaoImagem.text = "Alterar imagem"
+	if _descricao_edit != null:
+		if _pergunta.imagemDescricaoAudio != null:
+			_apply_descricao_ui("audio")
+			_apply_filled_slot(_descricao_audio_slot)
+			_descricao_play_btn.visible = true
+			_descricao_clear_btn.visible = true
+		else:
+			_apply_descricao_ui("texto")
+			_descricao_edit.text = _pergunta.imagemDescricaoTexto
 
 func _add_alternativa_row(texto: String = "", correta: bool = false, audio: AudioStream = null) -> void:
 	var row := AlternativaRowScene.instantiate()
@@ -231,6 +271,8 @@ func _add_alternativa_row(texto: String = "", correta: bool = false, audio: Audi
 
 func collect_data() -> Pergunta:
 	_pergunta.enunciadoTexto = %EnunciadoEdit.text.strip_edges()
+	if _descricao_edit != null:
+		_pergunta.imagemDescricaoTexto = _descricao_edit.text.strip_edges()
 	_pergunta.alternativasTexto.clear()
 	_pergunta.alternativasCorretas.clear()
 	_pergunta.alternativasAudios.clear()
@@ -333,5 +375,146 @@ func _on_botao_limpar_audio_pressed() -> void:
 func _on_botao_imagem_pressed() -> void:
 	media_requested.emit(func(resource: Resource):
 		_pergunta.enunciadoImagem = resource as Texture2D
-		%BotaoImagem.text = "Imagem"
+		%PreviewImage.texture = resource as Texture2D
+		%PreviewImage.visible = true
+		%PreviewPlaceholder.visible = false
+		%BotaoImagem.text = "Alterar imagem"
 	)
+
+func _build_descricao_section() -> void:
+	var vbox := VBoxContainer.new()
+	vbox.add_theme_constant_override("separation", 6)
+
+	var lbl := Label.new()
+	lbl.text = "Descrição:"
+	lbl.add_theme_color_override("font_color", Color.WHITE)
+	lbl.add_theme_font_size_override("font_size", 12)
+	vbox.add_child(lbl)
+
+	var toggle_hbox := HBoxContainer.new()
+	toggle_hbox.add_theme_constant_override("separation", 4)
+	_descricao_modo_texto_btn = _make_toggle_btn("Texto")
+	_descricao_modo_audio_btn = _make_toggle_btn("Áudio")
+	_descricao_modo_texto_btn.pressed.connect(func(): _set_descricao_mode("texto"))
+	_descricao_modo_audio_btn.pressed.connect(func(): _set_descricao_mode("audio"))
+	toggle_hbox.add_child(_descricao_modo_texto_btn)
+	toggle_hbox.add_child(_descricao_modo_audio_btn)
+	vbox.add_child(toggle_hbox)
+
+	_descricao_edit = LineEdit.new()
+	_descricao_edit.placeholder_text = "Texto da descrição"
+	_descricao_edit.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_descricao_edit.add_theme_stylebox_override("normal", _s_field)
+	_descricao_edit.add_theme_stylebox_override("focus", _s_field)
+	_descricao_edit.add_theme_color_override("font_color", Color.WHITE)
+	_descricao_edit.add_theme_color_override("font_placeholder_color", Color(0.75, 0.75, 0.75, 0.7))
+	vbox.add_child(_descricao_edit)
+
+	_descricao_audio_slot = PanelContainer.new()
+	_descricao_audio_slot.add_theme_stylebox_override("panel", _s_slot_empty)
+	_descricao_audio_slot.visible = false
+	var slot_hbox := HBoxContainer.new()
+	slot_hbox.add_theme_constant_override("separation", 0)
+	_descricao_play_btn = Button.new()
+	_descricao_play_btn.text = "▶"
+	_descricao_play_btn.custom_minimum_size = Vector2(36, 0)
+	_descricao_play_btn.visible = false
+	_descricao_play_btn.add_theme_stylebox_override("normal", _s_slot_btn_n)
+	_descricao_play_btn.add_theme_stylebox_override("hover", _s_slot_btn_h)
+	_descricao_play_btn.add_theme_stylebox_override("pressed", _s_slot_btn_h)
+	_descricao_play_btn.add_theme_color_override("font_color", Color.WHITE)
+	_descricao_play_btn.pressed.connect(_on_descricao_play_pressed)
+	slot_hbox.add_child(_descricao_play_btn)
+	var audio_btn := Button.new()
+	audio_btn.text = "Áudio"
+	audio_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	audio_btn.add_theme_stylebox_override("normal", _s_slot_btn_n)
+	audio_btn.add_theme_stylebox_override("hover", _s_slot_btn_h)
+	audio_btn.add_theme_stylebox_override("pressed", _s_slot_btn_h)
+	audio_btn.add_theme_color_override("font_color", Color.WHITE)
+	audio_btn.pressed.connect(_on_descricao_audio_pressed)
+	slot_hbox.add_child(audio_btn)
+	_descricao_clear_btn = Button.new()
+	_descricao_clear_btn.text = "✕"
+	_descricao_clear_btn.custom_minimum_size = Vector2(36, 0)
+	_descricao_clear_btn.visible = false
+	_descricao_clear_btn.add_theme_stylebox_override("normal", _s_limpar_n)
+	_descricao_clear_btn.add_theme_stylebox_override("hover", _s_limpar_h)
+	_descricao_clear_btn.add_theme_stylebox_override("pressed", _s_limpar_h)
+	_descricao_clear_btn.add_theme_color_override("font_color", Color.WHITE)
+	_descricao_clear_btn.pressed.connect(_on_descricao_clear_pressed)
+	slot_hbox.add_child(_descricao_clear_btn)
+	_descricao_audio_slot.add_child(slot_hbox)
+	vbox.add_child(_descricao_audio_slot)
+
+	$CardVBox/ContentHBox/ImageCard/ImageCardVBox.add_child(vbox)
+	_apply_descricao_ui("texto")
+
+func _make_toggle_btn(label: String) -> Button:
+	var btn := Button.new()
+	btn.text = label
+	return btn
+
+func _apply_descricao_ui(mode: String) -> void:
+	var texto_active := mode == "texto"
+	_descricao_edit.visible = texto_active
+	_descricao_audio_slot.visible = not texto_active
+	var active_btn := _descricao_modo_texto_btn if texto_active else _descricao_modo_audio_btn
+	var inactive_btn := _descricao_modo_audio_btn if texto_active else _descricao_modo_texto_btn
+	_apply_toggle_active(active_btn)
+	_apply_toggle_inactive(inactive_btn)
+
+func _make_toggle_stylebox(color: Color) -> StyleBoxFlat:
+	var s := StyleBoxFlat.new()
+	s.bg_color = color
+	s.corner_radius_top_left = 5
+	s.corner_radius_top_right = 5
+	s.corner_radius_bottom_right = 5
+	s.corner_radius_bottom_left = 5
+	s.content_margin_left = 10.0
+	s.content_margin_right = 10.0
+	s.content_margin_top = 4.0
+	s.content_margin_bottom = 4.0
+	return s
+
+func _apply_toggle_active(btn: Button) -> void:
+	btn.add_theme_stylebox_override("normal", _make_toggle_stylebox(Color(0.97, 0.78, 0.12, 1)))
+	btn.add_theme_stylebox_override("hover", _make_toggle_stylebox(Color(0.82, 0.62, 0.04, 1)))
+	btn.add_theme_stylebox_override("pressed", _make_toggle_stylebox(Color(0.70, 0.52, 0.03, 1)))
+	btn.add_theme_color_override("font_color", Color(0.18, 0.06, 0.30, 1))
+
+func _apply_toggle_inactive(btn: Button) -> void:
+	btn.add_theme_stylebox_override("normal", _make_toggle_stylebox(Color(0.30, 0.14, 0.50, 0.9)))
+	btn.add_theme_stylebox_override("hover", _make_toggle_stylebox(Color(0.97, 0.78, 0.12, 0.25)))
+	btn.add_theme_stylebox_override("pressed", _make_toggle_stylebox(Color(0.97, 0.78, 0.12, 0.40)))
+	btn.add_theme_color_override("font_color", Color(0.75, 0.65, 0.95, 1))
+
+func _set_descricao_mode(mode: String) -> void:
+	_apply_descricao_ui(mode)
+	if mode == "texto":
+		_pergunta.imagemDescricaoAudio = null
+		_apply_empty_slot(_descricao_audio_slot)
+		_descricao_play_btn.visible = false
+		_descricao_clear_btn.visible = false
+	else:
+		_pergunta.imagemDescricaoTexto = ""
+		_descricao_edit.text = ""
+
+func _on_descricao_audio_pressed() -> void:
+	media_requested.emit(func(resource: Resource):
+		_pergunta.imagemDescricaoAudio = resource as AudioStream
+		_apply_filled_slot(_descricao_audio_slot)
+		_descricao_play_btn.visible = true
+		_descricao_clear_btn.visible = true
+	)
+
+func _on_descricao_play_pressed() -> void:
+	if _pergunta.imagemDescricaoAudio:
+		$AudioPlayer.stream = _pergunta.imagemDescricaoAudio
+		$AudioPlayer.play()
+
+func _on_descricao_clear_pressed() -> void:
+	_pergunta.imagemDescricaoAudio = null
+	_apply_empty_slot(_descricao_audio_slot)
+	_descricao_play_btn.visible = false
+	_descricao_clear_btn.visible = false

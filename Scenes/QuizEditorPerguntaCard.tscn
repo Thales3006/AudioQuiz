@@ -23,48 +23,82 @@ theme_override_font_sizes/font_size = 16
 layout_mode = 2
 text = "✕ Deletar"
 
-[node name="EnunciadoEdit" type="TextEdit" parent="CardVBox"]
+[node name="ContentHBox" type="HBoxContainer" parent="CardVBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="LeftVBox" type="VBoxContainer" parent="CardVBox/ContentHBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="EnunciadoEdit" type="TextEdit" parent="CardVBox/ContentHBox/LeftVBox"]
 unique_name_in_owner = true
 layout_mode = 2
 custom_minimum_size = Vector2(0, 80)
+size_flags_vertical = 3
 placeholder_text = "Escreva o enunciado da pergunta..."
 wrap_mode = 1
 
-[node name="MediaHBox" type="HBoxContainer" parent="CardVBox"]
+[node name="MediaHBox" type="HBoxContainer" parent="CardVBox/ContentHBox/LeftVBox"]
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="AudioSlot" type="PanelContainer" parent="CardVBox/MediaHBox"]
+[node name="AudioSlot" type="PanelContainer" parent="CardVBox/ContentHBox/LeftVBox/MediaHBox"]
 unique_name_in_owner = true
 layout_mode = 2
 
-[node name="SlotHBox" type="HBoxContainer" parent="CardVBox/MediaHBox/AudioSlot"]
+[node name="SlotHBox" type="HBoxContainer" parent="CardVBox/ContentHBox/LeftVBox/MediaHBox/AudioSlot"]
 layout_mode = 2
 theme_override_constants/separation = 0
 
-[node name="BotaoReproduzirAudio" type="Button" parent="CardVBox/MediaHBox/AudioSlot/SlotHBox"]
+[node name="BotaoReproduzirAudio" type="Button" parent="CardVBox/ContentHBox/LeftVBox/MediaHBox/AudioSlot/SlotHBox"]
 unique_name_in_owner = true
 layout_mode = 2
 custom_minimum_size = Vector2(36, 0)
 text = "▶"
 visible = false
 
-[node name="BotaoAudio" type="Button" parent="CardVBox/MediaHBox/AudioSlot/SlotHBox"]
+[node name="BotaoAudio" type="Button" parent="CardVBox/ContentHBox/LeftVBox/MediaHBox/AudioSlot/SlotHBox"]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Áudio"
 
-[node name="BotaoLimparAudio" type="Button" parent="CardVBox/MediaHBox/AudioSlot/SlotHBox"]
+[node name="BotaoLimparAudio" type="Button" parent="CardVBox/ContentHBox/LeftVBox/MediaHBox/AudioSlot/SlotHBox"]
 unique_name_in_owner = true
 layout_mode = 2
 custom_minimum_size = Vector2(36, 0)
 text = "✕"
 visible = false
 
-[node name="BotaoImagem" type="Button" parent="CardVBox/MediaHBox"]
+[node name="ImageCard" type="PanelContainer" parent="CardVBox/ContentHBox"]
+layout_mode = 2
+custom_minimum_size = Vector2(180, 0)
+
+[node name="ImageCardVBox" type="VBoxContainer" parent="CardVBox/ContentHBox/ImageCard"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="PreviewPlaceholder" type="Label" parent="CardVBox/ContentHBox/ImageCard/ImageCardVBox"]
 unique_name_in_owner = true
 layout_mode = 2
-text = "Imagem"
+size_flags_horizontal = 3
+horizontal_alignment = 1
+text = "Sem imagem"
+
+[node name="PreviewImage" type="TextureRect" parent="CardVBox/ContentHBox/ImageCard/ImageCardVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 120)
+size_flags_horizontal = 3
+visible = false
+expand_mode = 3
+stretch_mode = 5
+
+[node name="BotaoImagem" type="Button" parent="CardVBox/ContentHBox/ImageCard/ImageCardVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Adicionar imagem"
 
 [node name="AlternativasLabel" type="Label" parent="CardVBox"]
 layout_mode = 2
@@ -83,8 +117,8 @@ text = "+ Adicionar Alternativa"
 [node name="AudioPlayer" type="AudioStreamPlayer" parent="."]
 
 [connection signal="pressed" from="CardVBox/CardHeader/BotaoDeletar" to="." method="_on_botao_deletar_pressed"]
-[connection signal="pressed" from="CardVBox/MediaHBox/AudioSlot/SlotHBox/BotaoReproduzirAudio" to="." method="_on_botao_reproduzir_audio_pressed"]
-[connection signal="pressed" from="CardVBox/MediaHBox/AudioSlot/SlotHBox/BotaoAudio" to="." method="_on_botao_audio_pressed"]
-[connection signal="pressed" from="CardVBox/MediaHBox/AudioSlot/SlotHBox/BotaoLimparAudio" to="." method="_on_botao_limpar_audio_pressed"]
-[connection signal="pressed" from="CardVBox/MediaHBox/BotaoImagem" to="." method="_on_botao_imagem_pressed"]
+[connection signal="pressed" from="CardVBox/ContentHBox/LeftVBox/MediaHBox/AudioSlot/SlotHBox/BotaoReproduzirAudio" to="." method="_on_botao_reproduzir_audio_pressed"]
+[connection signal="pressed" from="CardVBox/ContentHBox/LeftVBox/MediaHBox/AudioSlot/SlotHBox/BotaoAudio" to="." method="_on_botao_audio_pressed"]
+[connection signal="pressed" from="CardVBox/ContentHBox/LeftVBox/MediaHBox/AudioSlot/SlotHBox/BotaoLimparAudio" to="." method="_on_botao_limpar_audio_pressed"]
+[connection signal="pressed" from="CardVBox/ContentHBox/ImageCard/ImageCardVBox/BotaoImagem" to="." method="_on_botao_imagem_pressed"]
 [connection signal="pressed" from="CardVBox/BotaoAdicionarAlternativa" to="." method="_on_botao_adicionar_alternativa_pressed"]
