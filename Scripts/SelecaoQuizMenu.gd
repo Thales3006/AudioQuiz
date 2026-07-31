@@ -40,6 +40,7 @@ func loadResources(pasta):
 	
 
 func _ready():
+	get_tree().get_root().get_child(0).get_node("ControladorAudio").begin_scene()
 	loadResources(pasta)
 	loadResources("user://Resources/Quizes/")
 	if $TextureRect/ScrollContainer/GridContainer.get_child_count() == 0:
@@ -48,12 +49,19 @@ func _ready():
 		$TextureRect/ScrollContainer/GridContainer.get_child(0).get_node("Botao").grab_focus()
 	call_deferred("_announce")
 
-func _announce():
+func _announce() -> void:
 	var grid = $TextureRect/ScrollContainer/GridContainer
 	var audio = get_tree().get_root().get_child(0).get_node("ControladorAudio")
+	audio.get_node("AudioStreamPlayer").stop()
 	if grid.get_child_count() > 0:
-		var nome = grid.get_child(0).get_node("NomeQuiz").get_parsed_text()
-		audio.say("Selecione um quiz para iniciar. Seleção atual: " + nome)
+		audio.say("Selecione um quiz para iniciar. Seleção atual:")
+		if audio.tts_available:
+			await audio.tts_finished
+		if not is_instance_valid(self):
+			return
+		var titulo = grid.get_child(0).get_node("Titulo")
+		if titulo.stream != null:
+			audio.play(titulo.stream)
 	else:
 		audio.say("Selecione um quiz para iniciar. Nenhum quiz disponível.")
 
