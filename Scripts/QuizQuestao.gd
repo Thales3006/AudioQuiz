@@ -13,6 +13,7 @@ var _scene_token: int = 0
 var _loading: bool = false
 var _answering: bool = false
 var _alt_playing: bool = false
+var _question_playing: bool = false
 
 func _ca() -> Node:
 	return get_tree().get_root().get_child(0).get_node("ControladorAudio")
@@ -23,6 +24,7 @@ func setPerguntasArray(perguntasArrayNew:Array[Pergunta]):
 func loadQuestion(pergunta:Pergunta):
 	_answering = false
 	_alt_playing = false
+	_question_playing = true
 	if _descricao_player:
 		_descricao_player.stop()
 	perguntaAtual = pergunta
@@ -57,6 +59,7 @@ func _play_after_question_async(pergunta: Pergunta, ca: Node, token: int) -> voi
 	else:
 		await ca.tts_finished
 	if not is_instance_valid(self) or perguntaAtual != pergunta or ca._scene_token != token:
+		_question_playing = false
 		return
 	if pergunta.enunciadoImagem != null:
 		if pergunta.imagemDescricaoAudio != null:
@@ -67,12 +70,15 @@ func _play_after_question_async(pergunta: Pergunta, ca: Node, token: int) -> voi
 			ca.say(pergunta.imagemDescricaoTexto)
 			await ca.tts_finished
 	if not is_instance_valid(self) or perguntaAtual != pergunta or ca._scene_token != token:
+		_question_playing = false
 		return
 	ca.say("Seleção atual:")
 	await ca.tts_finished
 	if not is_instance_valid(self) or perguntaAtual != pergunta or ca._scene_token != token:
+		_question_playing = false
 		return
-	playsound(alternativaEscolhida, true)
+	await playsound(alternativaEscolhida, true)
+	_question_playing = false
 
 
 # Called when the node enters the scene tree for the first time.
@@ -107,7 +113,9 @@ func _ready():
 	overlay.add_child(overlay_label)
 	add_child(overlay)
 
-	ca.say_blocking("Iniciando quiz. Setas para cima e para baixo para trocar de alternativa. Setas para direita e para esquerda para chegar ao botão de confirmar. Botão de confirmar para responder.")
+	$ConfirmarBotao.visible = false
+	$ConfirmarBotao.focus_mode = Control.FOCUS_NONE
+	ca.say_blocking("Iniciando quiz. Setas cima e baixo para trocar de alternativa. Enter para responder.")
 	if ca.tts_available:
 		await ca.tts_finished
 
@@ -210,42 +218,48 @@ func playsound(alternativaNmr: int, blocking: bool = false):
 		if alternativaNmr < audios.size() and audios[alternativaNmr] != null:
 			ca.play(audios[alternativaNmr])
 		else:
+			ca.stop()
 			ca.say(perguntaAtual.alternativasTexto[alternativaNmr])
 
 func atualizarAltSelecao(alternativaNmr:int):
 	alternativaEscolhida = alternativaNmr
 
 func _input(event: InputEvent) -> void:
-	var is_nav = event.is_action_pressed("ui_up") or event.is_action_pressed("ui_down") \
-		or event.is_action_pressed("ui_left") or event.is_action_pressed("ui_right")
-	if _answering or _alt_playing:
-		if is_nav:
+	var is_nav = event.is_action_pressed("ui_up") or event.is_action_pressed("ui_down")
+	var is_lr = event.is_action_pressed("ui_left") or event.is_action_pressed("ui_right")
+	var is_accept = event.is_action_pressed("ui_accept")
+	if is_lr:
+		get_viewport().set_input_as_handled()
+		return
+	if _answering or _alt_playing or _question_playing:
+		if is_nav or is_accept:
 			get_viewport().set_input_as_handled()
+		return
+	if is_accept:
+		get_viewport().set_input_as_handled()
+		corrigirSelecao()
 		return
 	if not is_nav:
 		return
 	var focused = get_viewport().gui_get_focus_owner()
-	if event.is_action_pressed("ui_up") or event.is_action_pressed("ui_down"):
-		var children: Array = []
-		for c in $AlternativasContainer.get_children():
-			if c.visible and not c.disabled and c.focus_mode != FOCUS_NONE:
-				children.append(c)
-		if children.is_empty():
-			return
-		var idx = children.find(focused)
-		if idx == -1:
-			return
-		if event.is_action_pressed("ui_up"):
-			children[(idx - 1 + children.size()) % children.size()].grab_focus()
-		else:
-			children[(idx + 1) % children.size()].grab_focus()
-		get_viewport().set_input_as_handled()
+	var children: Array = []
+	for c in $AlternativasContainer.get_children():
+		if c.visible and not c.disabled and c.focus_mode != FOCUS_NONE:
+			children.append(c)
+	if children.is_empty():
 		return
-	for child in $AlternativasContainer.get_children():
-		if child.visible and not child.disabled and focused == child:
-			$ConfirmarBotao.grab_focus()
-			get_viewport().set_input_as_handled()
-			return
-	if focused == $ConfirmarBotao:
-		$AlternativasContainer.get_children()[alternativaEscolhida].grab_focus()
-		get_viewport().set_input_as_handled()
+	var idx = children.find(focused)
+	if idx == -1:
+		return
+	var new_idx: int
+	if event.is_action_pressed("ui_up"):
+		new_idx = (idx - 1 + children.size()) % children.size()
+	else:
+		new_idx = (idx + 1) % children.size()
+	var new_btn = children[new_idx]
+	var real_idx = $AlternativasContainer.get_children().find(new_btn)
+	new_btn.button_pressed = true
+	new_btn.grab_focus()
+	atualizarAltSelecao(real_idx)
+	playsound(real_idx)
+	get_viewport().set_input_as_handled()
