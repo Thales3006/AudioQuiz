@@ -1,26 +1,26 @@
-[gd_scene load_steps=6 format=3 uid="uid://bnrljao4edtoc"]
+[gd_scene format=3 uid="uid://bnrljao4edtoc"]
 
-[ext_resource type="Script" path="res://Scripts/ControladorAudio.gd" id="1"]
-[ext_resource type="Script" path="res://Scripts/ContoladorMenus.gd" id="2"]
-[ext_resource type="Script" path="res://Scripts/ControladorDialog.gd" id="4"]
-[ext_resource type="Script" path="res://Scripts/ControladorCriacaoQuiz.gd" id="5"]
-[ext_resource type="Script" path="res://Scripts/ControladorQuiz.gd" id="5_61p66"]
+[ext_resource type="Script" uid="uid://bt17umggju1eg" path="res://Scripts/ControladorAudio.gd" id="1"]
+[ext_resource type="Script" uid="uid://cohrtqmyqp740" path="res://Scripts/ContoladorMenus.gd" id="2"]
+[ext_resource type="Script" uid="uid://dli2ewb01sl7j" path="res://Scripts/ControladorDialog.gd" id="4"]
+[ext_resource type="Script" uid="uid://cqpryw1lgibs0" path="res://Scripts/ControladorCriacaoQuiz.gd" id="5"]
+[ext_resource type="Script" uid="uid://hybxla7xxhh2" path="res://Scripts/ControladorQuiz.gd" id="5_61p66"]
 
-[node name="Controladores" type="Node"]
+[node name="Controladores" type="Node" unique_id=417012602]
 
-[node name="ControladorAudio" type="Node" parent="."]
+[node name="ControladorAudio" type="Node" parent="." unique_id=2127923842]
 script = ExtResource("1")
 
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="ControladorAudio"]
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="ControladorAudio" unique_id=1934948151]
 bus = &"Voz"
 
-[node name="ControladorMenus" type="Node" parent="."]
+[node name="ControladorMenus" type="Node" parent="." unique_id=878685841]
 script = ExtResource("2")
 
-[node name="ControladorCriacaoQuiz" type="Node" parent="."]
+[node name="ControladorCriacaoQuiz" type="Node" parent="." unique_id=663289849]
 script = ExtResource("5")
 
-[node name="ControladorDialog" type="Control" parent="."]
+[node name="ControladorDialog" type="Control" parent="." unique_id=400181447]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -31,11 +31,11 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("4")
 
-[node name="FDLoad" type="FileDialog" parent="ControladorDialog"]
+[node name="FDLoad" type="FileDialog" parent="ControladorDialog" unique_id=1454031626]
+mode = 2
 title = "Open a File"
 position = Vector2i(0, 28)
 size = Vector2i(1280, 690)
-mode = 2
 always_on_top = true
 min_size = Vector2i(1280, 690)
 content_scale_mode = 2
@@ -47,11 +47,11 @@ file_mode = 0
 root_subfolder = "Assets/User/"
 filters = PackedStringArray("*.mp3", "*.wav")
 
-[node name="FDLoad2" type="FileDialog" parent="ControladorDialog"]
+[node name="FDLoad2" type="FileDialog" parent="ControladorDialog" unique_id=2001306382]
+mode = 2
 title = "Open a File"
 position = Vector2i(0, 28)
 size = Vector2i(1280, 690)
-mode = 2
 always_on_top = true
 min_size = Vector2i(1280, 690)
 content_scale_mode = 2
@@ -63,11 +63,11 @@ file_mode = 0
 root_subfolder = "Assets/User/"
 filters = PackedStringArray("*.mp3", "*.wav")
 
-[node name="FDLoad3" type="FileDialog" parent="ControladorDialog"]
+[node name="FDLoad3" type="FileDialog" parent="ControladorDialog" unique_id=383083795]
+mode = 2
 title = "Open a File"
 position = Vector2i(0, 28)
 size = Vector2i(1280, 690)
-mode = 2
 always_on_top = true
 min_size = Vector2i(1280, 690)
 content_scale_mode = 2
@@ -79,7 +79,7 @@ file_mode = 0
 root_subfolder = "Assets/User/"
 filters = PackedStringArray("*.mp3", "*.wav")
 
-[node name="ControladorQuiz" type="Node" parent="."]
+[node name="ControladorQuiz" type="Node" parent="." unique_id=218621912]
 script = ExtResource("5_61p66")
 
 [connection signal="file_selected" from="ControladorDialog/FDLoad" to="ControladorDialog" method="_on_FileDialog_file_selected"]
