@@ -8,6 +8,7 @@
 script/source = "extends Control
 
 func _ready():
+	get_tree().get_root().get_child(0).get_node(\"ControladorAudio\").begin_scene()
 	call_deferred(\"_announce\")
 
 func _announce():
