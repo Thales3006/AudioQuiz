@@ -19,6 +19,7 @@ func setup(quiz: Quiz, path: String) -> void:
 	_quiz_path = path
 
 func _ready() -> void:
+	get_tree().get_root().get_child(0).get_node("ControladorAudio").stop()
 	if _quiz == null:
 		_quiz = Quiz.new()
 	_apply_styles()

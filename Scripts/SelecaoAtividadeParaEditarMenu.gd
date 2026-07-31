@@ -28,6 +28,7 @@ func loadResources(dir_path: String) -> void:
 		file_name = dir.get_next()
 
 func _ready() -> void:
+	get_tree().get_root().get_child(0).get_node("ControladorAudio").stop()
 	loadResources(pasta)
 	loadResources("user://Resources/Atividades/")
 	if $TextureRect/ScrollContainer/GridContainer.get_child_count() == 0:
