@@ -1,4 +1,4 @@
-[gd_scene load_steps=6 format=3 uid="uid://wdtyirfu1p84"]
+[gd_scene load_steps=7 format=3 uid="uid://wdtyirfu1p84"]
 
 [ext_resource type="PackedScene" uid="uid://dbii1g5napm1a" path="res://Scenes/MenuBase.tscn" id="1_d358j"]
 [ext_resource type="FontFile" uid="uid://cq7u10ccvx11r" path="res://Assets/Fonte/LuckiestGuy-Regular.ttf" id="2_1131w"]
@@ -7,18 +7,28 @@
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_5fxjg"]
 load_path = "res://.godot/imported/Group 15.png-e66dc38af062747a202b3e2e02af5469.ctex"
 
+[sub_resource type="GDScript" id="GDScript_root"]
+script/source = "extends Control
+
+func _ready():
+	get_tree().get_root().get_child(0).get_node(\"ControladorAudio\").begin_scene()
+	call_deferred(\"_announce\")
+
+func _announce():
+	var ca = get_tree().get_root().get_child(0).get_node(\"ControladorAudio\")
+	ca.say($SobreLabel.get_parsed_text())
+	if ca.tts_available:
+		await ca.tts_finished
+	if not is_instance_valid(self):
+		return
+	ca.say(\"Pressione Enter para voltar.\")
+"
+
 [sub_resource type="GDScript" id="GDScript_iyrwj"]
 script/source = "extends TextureButton
 
-
-# Declare member variables here. Examples:
-# var a = 2
-# var b = \"text\"
-
-
-# Called when the node enters the scene tree for the first time.
 func _ready():
-	pass
+	call_deferred(\"grab_focus\")
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -53,6 +63,7 @@ func _on_Voltar_focus_exited():
 "
 
 [node name="Sobre" instance=ExtResource("1_d358j")]
+script = SubResource("GDScript_root")
 
 [node name="SobreLabel" type="RichTextLabel" parent="." index="1"]
 layout_mode = 1
