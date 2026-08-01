@@ -1,2 +1,13 @@
 .godot/
 .claude/
+
+# Large TTS binaries and models — install via Tools/sherpa-onnx/SETUP.md
+Tools/sherpa-onnx/linux/
+Tools/sherpa-onnx/windows/
+Tools/sherpa-onnx/models/
+Tools/sherpa-onnx/espeak-ng-data/
+
+# Downloaded archives (safe to delete after extracting)
+*.tar.bz2
+*.tar.gz
+*.zip

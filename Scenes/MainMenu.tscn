@@ -167,8 +167,11 @@ func _ready():
 
 func _on_Sair_pressed():
 	print_debug(\"pressed\")
-	get_tree().get_root().get_child(0).get_node(\"ControladorAudio\").say(\"Selecionado: Sair\")
 	self.modulate = Color(0.615686, 0.615686, 0.486275)
+	var audio = get_tree().get_root().get_child(0).get_node(\"ControladorAudio\")
+	audio.say_blocking(\"Saindo\")
+	if audio.tts_available:
+		await audio.tts_finished
 	get_tree().quit()
 
 

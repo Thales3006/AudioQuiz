@@ -61,5 +61,7 @@ func _announce() -> void:
 		var titulo = grid.get_child(0).get_node("Titulo")
 		if titulo.stream != null:
 			audio.play(titulo.stream)
+		else:
+			audio.say(grid.get_child(0).get_node("NomeQuiz").get_parsed_text())
 	else:
 		audio.say("Selecione uma atividade para iniciar. Nenhuma atividade disponível.")

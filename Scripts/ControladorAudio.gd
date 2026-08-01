@@ -5,23 +5,155 @@ extends Node
 var volume_tts = 100
 var volume_stream = 0
 var tts_available: bool = false
-var _espeak_pid: int = -1
 var _scene_token: int = 0
 var _locked: bool = false
+
+var _tts_pid: int = -1
+var _pending_wav_path: String = ""
+var _is_tts_playing: bool = false
+var _binary: String = ""
+var _model_path: String = ""
+var _tokens_path: String = ""
+var _espeak_data_dir: String = ""
+
+# Background pre-warmer — fills cache for static phrases without blocking the game
+var _prewarm_pid: int = -1
+var _prewarm_path: String = ""
+var _prewarm_queue: Array[String] = []
+
+const _CACHE_DIR: String = "user://tts_cache/"
+
+# All static phrases spoken by the app, ordered by how early they appear in a session
+const _STATIC_PHRASES: Array[String] = [
+	"Bem-vindo ao Áudio Quiz! Pressione Enter para começar.",
+	"Bem-vindo ao Áudio Quiz. Aperte Enter para prosseguir, setas para mudar a seleção. Seleção atual: Iniciar.",
+	"Seleção atual: Iniciar",
+	"Abrindo menu principal",
+	"Iniciar",
+	"Selecionado: Iniciar",
+	"Opções",
+	"Selecionado: Opções",
+	"Sobre",
+	"Selecionado: Sobre",
+	"Sair",
+	"Saindo",
+	"Selecione uma atividade para iniciar. Seleção atual:",
+	"Selecione uma atividade para iniciar. Nenhuma atividade disponível.",
+	"Selecione um quiz para iniciar. Seleção atual:",
+	"Selecione um quiz para iniciar. Nenhum quiz disponível.",
+	"Iniciando quiz. Setas cima e baixo para trocar de alternativa. Enter para responder.",
+	"Parabéns! Você acertou!",
+	"Incorreto. A alternativa correta é:",
+	"Seleção atual:",
+	"Este quiz não possui perguntas.",
+	"Áudio ligado.",
+	"Áudio desligado.",
+	"Áudio ligado. Pressione para desligar.",
+	"Áudio desligado. Pressione para ligar.",
+	"Selecionado: Retornar",
+	"Retornar",
+	"Pressione Enter para voltar.",
+	"Seleção atual: Escolher quiz.",
+	"Escolher quiz",
+	"Selecionado: Escolher atividade",
+	"Escolher atividade",
+	"Abrindo seleção de arquivo",
+	"Escolher áudio do título",
+	"Campo: título do quiz",
+	"Volume da voz. Seta esquerda e direita para alterar.",
+	"Volume dos efeitos. Seta esquerda e direita para alterar.",
+	"0", "1", "2", "3", "4", "5",
+]
 
 signal tts_finished
 
 func _ready():
 	soundOn = true
-	tts_available = true
-	print("TTS: ready via espeak-ng")
+	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(_CACHE_DIR))
+	_resolve_paths()
+	$AudioStreamPlayer.finished.connect(_on_audio_finished)
+	print("TTS: ready via sherpa-onnx")
+	if tts_available:
+		call_deferred("_queue_prewarm")
+
+func _resolve_paths() -> void:
+	var os_name = OS.get_name()
+	var ext = ".exe" if os_name == "Windows" else ""
+	var platform = "windows" if os_name == "Windows" else "linux"
+	var base: String
+	if OS.has_feature("editor"):
+		base = ProjectSettings.globalize_path("res://Tools")
+	else:
+		base = OS.get_executable_path().get_base_dir() + "/Tools"
+
+	var so_dir    = base + "/sherpa-onnx"
+	var model_dir = so_dir + "/models/vits-piper-pt_BR-faber-medium"
+	_binary          = so_dir + "/" + platform + "/sherpa-onnx-offline-tts" + ext
+	_model_path      = model_dir + "/pt_BR-faber-medium.onnx"
+	_tokens_path     = model_dir + "/tokens.txt"
+	_espeak_data_dir = model_dir + "/espeak-ng-data"
+
+	tts_available = FileAccess.file_exists(_binary) and FileAccess.file_exists(_model_path)
+	if not tts_available:
+		push_warning("TTS: sherpa-onnx not found at: " + _binary)
+	else:
+		print("TTS: using binary: " + _binary)
+
+func _queue_prewarm() -> void:
+	for phrase in _STATIC_PHRASES:
+		var cache_key = phrase.md5_text()
+		if not FileAccess.file_exists(ProjectSettings.globalize_path(_CACHE_DIR + cache_key + ".wav")):
+			_prewarm_queue.append(phrase)
+	_next_prewarm()
+
+func _next_prewarm() -> void:
+	if _prewarm_pid > 0 or _tts_pid > 0 or _is_tts_playing:
+		return
+	while not _prewarm_queue.is_empty():
+		var text: String = _prewarm_queue.pop_front()
+		var wav_path = ProjectSettings.globalize_path(_CACHE_DIR + text.md5_text() + ".wav")
+		if FileAccess.file_exists(wav_path):
+			continue
+		_prewarm_path = wav_path
+		_prewarm_pid = OS.create_process(_binary, [
+			"--vits-model=" + _model_path,
+			"--vits-tokens=" + _tokens_path,
+			"--vits-data-dir=" + _espeak_data_dir,
+			"--output-filename=" + wav_path,
+			text
+		])
+		if _prewarm_pid > 0:
+			print("TTS prewarm: " + text)
+			return
+		_prewarm_path = ""
+
+func _kill_prewarm() -> void:
+	if _prewarm_pid > 0:
+		OS.kill(_prewarm_pid)
+		_prewarm_pid = -1
+		if _prewarm_path != "":
+			DirAccess.remove_absolute(_prewarm_path)
+		_prewarm_path = ""
 
 func _process(_delta: float) -> void:
-	if _espeak_pid > 0 and not OS.is_process_running(_espeak_pid):
-		_espeak_pid = -1
-		if _locked:
-			_locked = false
-		tts_finished.emit()
+	if _tts_pid > 0 and not OS.is_process_running(_tts_pid):
+		_tts_pid = -1
+		if _pending_wav_path != "":
+			var path = _pending_wav_path
+			_pending_wav_path = ""
+			_play_tts_wav(path)
+	if _prewarm_pid > 0 and not OS.is_process_running(_prewarm_pid):
+		_prewarm_pid = -1
+		_prewarm_path = ""
+		_next_prewarm()
+
+func _kill_tts_process() -> void:
+	if _tts_pid > 0:
+		OS.kill(_tts_pid)
+		_tts_pid = -1
+		if _pending_wav_path != "":
+			DirAccess.remove_absolute(_pending_wav_path)
+		_pending_wav_path = ""
 
 func begin_scene() -> int:
 	stop()
@@ -32,16 +164,92 @@ func begin_scene() -> int:
 func is_locked() -> bool:
 	return _locked
 
-func tts_speak(text):
-	if _espeak_pid > 0:
-		OS.kill(_espeak_pid)
-		_espeak_pid = -1
-	_espeak_pid = OS.create_process("espeak-ng", ["-v", "pt-br", "-s", "160", "-a", str(volume_tts), text])
-	if _espeak_pid < 0:
-		push_warning("TTS: espeak-ng not found in PATH. Run Godot from inside 'nix develop'.")
-		tts_available = false
+func tts_speak(text: String) -> void:
+	_kill_prewarm()
+	_kill_tts_process()
+	if _is_tts_playing:
+		$AudioStreamPlayer.stop()
+		_is_tts_playing = false
 
-func say(text):
+	var cache_key = text.md5_text()
+	var wav_path = ProjectSettings.globalize_path(_CACHE_DIR + cache_key + ".wav")
+
+	if FileAccess.file_exists(wav_path):
+		_play_tts_wav(wav_path)
+		return
+
+	_pending_wav_path = wav_path
+	_tts_pid = OS.create_process(_binary, [
+		"--vits-model=" + _model_path,
+		"--vits-tokens=" + _tokens_path,
+		"--vits-data-dir=" + _espeak_data_dir,
+		"--output-filename=" + wav_path,
+		text
+	])
+	if _tts_pid < 0:
+		push_warning("TTS: failed to launch sherpa-onnx-offline-tts")
+		_pending_wav_path = ""
+		tts_available = false
+		if _locked:
+			_locked = false
+		tts_finished.emit()
+
+func _play_tts_wav(wav_path: String) -> void:
+	var stream = _load_wav_file(wav_path)
+	if stream == null:
+		push_warning("TTS: failed to load WAV: " + wav_path)
+		if _locked:
+			_locked = false
+		tts_finished.emit()
+		return
+	_is_tts_playing = true
+	$AudioStreamPlayer.volume_db = linear_to_db(volume_tts / 100.0) if volume_tts > 0 else -80.0
+	$AudioStreamPlayer.stream = stream
+	$AudioStreamPlayer.play()
+
+func _on_audio_finished() -> void:
+	if _is_tts_playing:
+		_is_tts_playing = false
+		if _locked:
+			_locked = false
+		tts_finished.emit()
+		call_deferred("_next_prewarm")
+
+func _load_wav_file(path: String) -> AudioStreamWAV:
+	var file = FileAccess.open(path, FileAccess.READ)
+	if file == null:
+		return null
+	var bytes = file.get_buffer(file.get_length())
+	file = null
+
+	var channels: int = 1
+	var mix_rate: int = 22050
+	var data: PackedByteArray
+
+	# Walk RIFF chunks starting after the 12-byte RIFF/WAVE header
+	var pos = 12
+	while pos + 8 <= bytes.size():
+		var chunk_id = bytes.slice(pos, pos + 4).get_string_from_ascii()
+		var chunk_size = bytes.decode_u32(pos + 4)
+		if chunk_id == "fmt ":
+			channels = bytes.decode_u16(pos + 10)
+			mix_rate  = bytes.decode_u32(pos + 12)
+		elif chunk_id == "data":
+			data = bytes.slice(pos + 8, pos + 8 + chunk_size)
+			break
+		pos += 8 + chunk_size
+
+	if data.is_empty():
+		return null
+
+	var wav = AudioStreamWAV.new()
+	wav.data = data
+	wav.format = 1  # FORMAT_16_BIT
+	wav.mix_rate = mix_rate
+	wav.stereo = (channels == 2)
+	return wav
+
+func say(text: String) -> void:
 	if not tts_available:
 		return
 	if _locked:
@@ -58,21 +266,20 @@ func say_blocking(text: String) -> void:
 	tts_speak(text)
 
 func stop() -> void:
-	if _espeak_pid > 0:
-		OS.kill(_espeak_pid)
-		_espeak_pid = -1
+	_kill_tts_process()
+	_is_tts_playing = false
 	$AudioStreamPlayer.stop()
 
-func play(stream):
+func play(stream: AudioStream) -> void:
 	if stream == null or soundOn == false:
 		return
 	if _locked:
 		return
 	if stream.instantiate_playback() == null:
 		return
-	if _espeak_pid > 0:
-		OS.kill(_espeak_pid)
-		_espeak_pid = -1
+	_kill_tts_process()
+	_is_tts_playing = false
+	$AudioStreamPlayer.volume_db = 0.0
 	$AudioStreamPlayer.stop()
 	$AudioStreamPlayer.stream = stream
 	$AudioStreamPlayer.play()
@@ -81,9 +288,9 @@ func play_blocking(stream: AudioStream) -> void:
 	if stream == null:
 		return
 	_locked = true
-	if _espeak_pid > 0:
-		OS.kill(_espeak_pid)
-		_espeak_pid = -1
+	_kill_tts_process()
+	_is_tts_playing = false
+	$AudioStreamPlayer.volume_db = 0.0
 	$AudioStreamPlayer.stop()
 	$AudioStreamPlayer.stream = stream
 	$AudioStreamPlayer.play()
