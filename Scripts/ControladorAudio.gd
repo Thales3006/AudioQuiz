@@ -180,7 +180,7 @@ func _normalize_tts(text: String) -> String:
 	# Prepending "a " as one sentence gives the attention warmup context before the real word.
 	# Multi-word phrases already have internal context; they must NOT get the prefix.
 	if " " not in t:
-		t = "a " + t
+		t = "a, " + t + ", tá"
 	if not t[t.length() - 1] in [".", "!", "?", ",", ";", ":"]:
 		t += "."
 	return t
@@ -196,7 +196,7 @@ func tts_speak(text: String) -> void:
 	var cache_key = norm.md5_text()
 	var wav_path = ProjectSettings.globalize_path(_CACHE_DIR + cache_key + ".wav")
 
-	var trim_prefix := norm.begins_with("a ")
+	var trim_prefix := norm.begins_with("a,")
 	if FileAccess.file_exists(wav_path):
 		_play_tts_wav(wav_path, trim_prefix)
 		return
@@ -271,6 +271,7 @@ func _load_wav_file(path: String, trim_prefix: bool = false) -> AudioStreamWAV:
 	var bytes_per_frame := (2 if channels == 2 else 1) * 2
 	if trim_prefix:
 		data = _trim_context_prefix(data, mix_rate, bytes_per_frame)
+		data = _trim_context_suffix(data, mix_rate, bytes_per_frame)
 	var pad_lead := PackedByteArray()
 	pad_lead.resize(int(mix_rate * 0.08) * bytes_per_frame)
 	var pad_tail := PackedByteArray()
@@ -295,45 +296,114 @@ func _wav_win_rms(data: PackedByteArray, offset: int, count: int, bpf: int) -> f
 		n += bpf
 	return sqrt(sum_sq / max(1, num))
 
-# Removes the "a " context prefix added by _normalize_tts() by detecting the energy drop
-# that occurs at the word boundary between "a" and the real phrase's first phoneme.
-# Works reliably for consonant-initial words (S, T, B, etc.); for vowel-initial words
-# the vowels blend with "a" and no energy drop appears — trim is skipped, prefix stays.
+func _wav_win_zc(data: PackedByteArray, offset: int, count: int, bpf: int) -> int:
+	var zc := 0
+	var prev := data.decode_s16(offset)
+	var n := bpf
+	while n < count and offset + n + 2 <= data.size():
+		var s := data.decode_s16(offset + n)
+		if (prev > 0 and s <= 0) or (prev < 0 and s >= 0):
+			zc += 1
+		prev = s
+		n += bpf
+	return zc
+
+# Removes the "a " context prefix added by _normalize_tts() by detecting the word boundary
+# after the "a" vowel. For plosive-initial words uses an energy drop (40% of "a" peak).
+# For fricative-initial words (/s/, /z/) where energy stays high, falls back to ZC
+# detection: fricatives have far more zero-crossings per window than the preceding vowel.
+#
+# Energy scan is limited to 80ms: the "a" prefix ends by ~50ms, so the boundary is at
+# 50-80ms. A wider window picks up word-internal plosives (e.g. /p/ in "Opções") and
+# trims mid-word rather than at the prefix boundary.
 func _trim_context_prefix(data: PackedByteArray, mix_rate: int, bpf: int) -> PackedByteArray:
 	var win_bytes := mix_rate / 100 * bpf  # 10 ms window
 	if data.size() < win_bytes * 4:
 		return data
 
-	# Only scan the first 100ms to find the "a" vowel peak — scanning further picks up
-	# the phrase's own loud vowels, making the threshold too high and cutting into content.
-	var scan_end := mini(data.size(), mix_rate / 10 * bpf)
+	# Scan up to 200ms: "a," vowel can extend to ~100ms due to comma prosody,
+	# comma pause ends by ~200ms; the actual word never starts before that.
+	var energy_end := mini(data.size(), mix_rate * 25 / 100 * bpf)
 	var peak := 0.0
 	var i := 0
-	while i + win_bytes <= scan_end:
+	while i + win_bytes <= energy_end:
 		var r := _wav_win_rms(data, i, win_bytes, bpf)
 		if r > peak:
 			peak = r
 		i += win_bytes
 
 	if peak < 200.0:
-		return data  # no clear "a" vowel found; skip trim
+		return data
 
-	# 40% threshold: loose enough to survive the "a" tail, tight enough to catch
-	# the energy drop at a word boundary before a consonant.
 	var threshold := peak * 0.4
 	var found_peak := false
-	var max_bytes := mini(data.size(), mix_rate / 10 * bpf)  # trim at most 100 ms
 	i = 0
-	while i + win_bytes <= max_bytes:
+	while i + win_bytes <= energy_end:
 		var r := _wav_win_rms(data, i, win_bytes, bpf)
 		if not found_peak:
 			if r >= threshold:
 				found_peak = true
 		elif r < threshold:
-			return data.slice(i)
+			return data.slice(i + win_bytes)
 		i += win_bytes
 
-	return data  # no clear drop; leave untrimmed
+	# ZC fallback for fricative-initial words: scan up to 120ms.
+	# Sibilants (/s/ ~100+ ZC, /z/ ~50-80) onset before any word-internal plosive.
+	if found_peak:
+		var zc_end := mini(data.size(), mix_rate * 12 / 100 * bpf)
+		i = 0
+		while i + win_bytes <= zc_end:
+			var r := _wav_win_rms(data, i, win_bytes, bpf)
+			if r >= threshold and r < peak * 0.95:
+				if _wav_win_zc(data, i, win_bytes, bpf) > 60:
+					return data.slice(i)
+			i += win_bytes
+
+	return data
+
+# Removes the " tá" context suffix added by _normalize_tts(). Scans backwards: skips
+# trailing silence, then skips through the "tá" vowel content, and trims at the first
+# near-silent window found — which is the word boundary gap before "tá".
+# Scans last 500 ms so the "tá" vowel peak (~350 ms before end) is always in range.
+func _trim_context_suffix(data: PackedByteArray, mix_rate: int, bpf: int) -> PackedByteArray:
+	var win_bytes := mix_rate / 100 * bpf  # 10 ms window
+	if data.size() < win_bytes * 4:
+		return data
+
+	var scan_start := maxi(0, data.size() - mix_rate / 2 * bpf)  # last 500 ms
+	var peak := 0.0
+	var i := scan_start
+	while i + win_bytes <= data.size():
+		var r := _wav_win_rms(data, i, win_bytes, bpf)
+		if r > peak:
+			peak = r
+		i += win_bytes
+
+	if peak < 200.0:
+		return data
+
+	var threshold := peak * 0.30
+
+	# Phase 1: scan backwards to skip trailing silence and find the end of "tá" content.
+	i = data.size() - win_bytes
+	var found_content := false
+	while i >= scan_start:
+		if _wav_win_rms(data, i, win_bytes, bpf) >= threshold:
+			found_content = true
+			break
+		i -= win_bytes
+
+	if not found_content:
+		return data
+
+	# Phase 2: scan backwards through "tá" content. The first near-silent window
+	# encountered is the word boundary gap before "tá" — trim there.
+	while i >= scan_start:
+		if _wav_win_rms(data, i, win_bytes, bpf) < threshold:
+			return data.slice(0, i)
+		i -= win_bytes
+
+	return data
 
 func say(text: String) -> void:
 	if not tts_available:

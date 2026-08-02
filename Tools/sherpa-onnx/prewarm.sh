@@ -20,7 +20,7 @@ normalize() {
     t="${t/quiz/qüiz}"
     # Single words only: "a " prefix gives VITS attention warmup before the first phoneme
     if [[ "$t" != *" "* ]]; then
-        t="a ${t}"
+        t="a ${t} tá"
     fi
     # Terminal punctuation
     local last="${t: -1}"
