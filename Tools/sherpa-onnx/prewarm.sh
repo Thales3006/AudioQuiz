@@ -15,6 +15,10 @@ mkdir -p "$CACHE"
 
 normalize() {
     local t="$1"
+    # Force /kw/ for loanword "quiz"
+    t="${t/Quiz/Qüiz}"
+    t="${t/quiz/qüiz}"
+    # Terminal punctuation
     local last="${t: -1}"
     case "$last" in
         .|!|\?|,|\;|:) ;;
@@ -39,6 +43,8 @@ generate() {
         --vits-model="$MODEL" \
         --vits-tokens="$TOKENS" \
         --vits-data-dir="$ESPEAK" \
+        --vits-noise-scale=0 \
+        --vits-noise-scale-w=0 \
         --output-filename="$out" \
         "$text" 2>&1 | grep "Elapsed" | awk '{print $3 " s"}'
 }

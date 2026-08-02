@@ -20,7 +20,6 @@ var _espeak_data_dir: String = ""
 var _prewarm_pid: int = -1
 var _prewarm_path: String = ""
 var _prewarm_queue: Array[String] = []
-
 const _CACHE_DIR: String = "user://tts_cache/"
 
 # All static phrases spoken by the app, ordered by how early they appear in a session
@@ -121,6 +120,8 @@ func _next_prewarm() -> void:
 			"--vits-model=" + _model_path,
 			"--vits-tokens=" + _tokens_path,
 			"--vits-data-dir=" + _espeak_data_dir,
+			"--vits-noise-scale=0",
+			"--vits-noise-scale-w=0",
 			"--output-filename=" + wav_path,
 			norm
 		])
@@ -170,6 +171,8 @@ func _normalize_tts(text: String) -> String:
 	var t := text.strip_edges()
 	if t.is_empty():
 		return t
+	# Force /kw/ for loanword "quiz"; espeak-ng silences 'u' in "qu" before i/e by pt-BR rules
+	t = t.replace("Quiz", "Qüiz").replace("quiz", "qüiz")
 	if not t[t.length() - 1] in [".", "!", "?", ",", ";", ":"]:
 		t += "."
 	return t
@@ -194,6 +197,8 @@ func tts_speak(text: String) -> void:
 		"--vits-model=" + _model_path,
 		"--vits-tokens=" + _tokens_path,
 		"--vits-data-dir=" + _espeak_data_dir,
+		"--vits-noise-scale=0",
+		"--vits-noise-scale-w=0",
 		"--output-filename=" + wav_path,
 		norm
 	])
