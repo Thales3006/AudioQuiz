@@ -174,9 +174,13 @@ func enqueue_loaded_atividade(atividade: Atividade) -> void:
 	_next_prewarm()
 
 func _enqueue_quiz(quiz: Quiz) -> void:
+	if quiz.tituloAudio == null and not quiz.tituloTexto.is_empty():
+		_enqueue_text(quiz.tituloTexto)
 	for pergunta in quiz.perguntasArray:
 		if pergunta.enunciadoAudio == null and not pergunta.enunciadoTexto.is_empty():
 			_enqueue_text(pergunta.enunciadoTexto)
+		if pergunta.imagemDescricaoAudio == null and not pergunta.imagemDescricaoTexto.is_empty():
+			_enqueue_text(pergunta.imagemDescricaoTexto)
 		for i in range(pergunta.alternativasTexto.size()):
 			var has_audio := i < pergunta.alternativasAudios.size() \
 							and pergunta.alternativasAudios[i] != null
@@ -197,9 +201,13 @@ func prewarm_quiz(quiz: Quiz) -> void:
 	if not tts_available:
 		return
 	var front: Array[String] = []
+	if quiz.tituloAudio == null and not quiz.tituloTexto.is_empty():
+		_collect_front(quiz.tituloTexto, front)
 	for pergunta in quiz.perguntasArray:
 		if pergunta.enunciadoAudio == null and not pergunta.enunciadoTexto.is_empty():
 			_collect_front(pergunta.enunciadoTexto, front)
+		if pergunta.imagemDescricaoAudio == null and not pergunta.imagemDescricaoTexto.is_empty():
+			_collect_front(pergunta.imagemDescricaoTexto, front)
 		for i in range(pergunta.alternativasTexto.size()):
 			var has_audio := i < pergunta.alternativasAudios.size() \
 							and pergunta.alternativasAudios[i] != null
