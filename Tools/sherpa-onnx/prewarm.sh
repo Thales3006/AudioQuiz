@@ -13,16 +13,28 @@ ESPEAK="$SCRIPT_DIR/models/vits-piper-pt_BR-faber-medium/espeak-ng-data"
 CACHE="$HOME/.local/share/godot/app_userdata/TCC-Jogo/tts_cache"
 mkdir -p "$CACHE"
 
+normalize() {
+    local t="$1"
+    local last="${t: -1}"
+    case "$last" in
+        .|!|\?|,|\;|:) ;;
+        *) t="${t}." ;;
+    esac
+    printf '%s' "$t"
+}
+
 generate() {
-    local text="$1"
+    local raw="$1"
+    local text
+    text=$(normalize "$raw")
     local hash
     hash=$(printf '%s' "$text" | md5sum | awk '{print $1}')
     local out="$CACHE/$hash.wav"
     if [ -f "$out" ]; then
-        echo "CACHED  $text"
+        echo "CACHED  $raw"
         return
     fi
-    echo -n "GENERATE $text ... "
+    echo -n "GENERATE $raw ... "
     "$BINARY" \
         --vits-model="$MODEL" \
         --vits-tokens="$TOKENS" \

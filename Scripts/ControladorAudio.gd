@@ -101,7 +101,8 @@ func _resolve_paths() -> void:
 
 func _queue_prewarm() -> void:
 	for phrase in _STATIC_PHRASES:
-		var cache_key = phrase.md5_text()
+		var norm := _normalize_tts(phrase)
+		var cache_key = norm.md5_text()
 		if not FileAccess.file_exists(ProjectSettings.globalize_path(_CACHE_DIR + cache_key + ".wav")):
 			_prewarm_queue.append(phrase)
 	_next_prewarm()
@@ -111,7 +112,8 @@ func _next_prewarm() -> void:
 		return
 	while not _prewarm_queue.is_empty():
 		var text: String = _prewarm_queue.pop_front()
-		var wav_path = ProjectSettings.globalize_path(_CACHE_DIR + text.md5_text() + ".wav")
+		var norm := _normalize_tts(text)
+		var wav_path = ProjectSettings.globalize_path(_CACHE_DIR + norm.md5_text() + ".wav")
 		if FileAccess.file_exists(wav_path):
 			continue
 		_prewarm_path = wav_path
@@ -120,7 +122,7 @@ func _next_prewarm() -> void:
 			"--vits-tokens=" + _tokens_path,
 			"--vits-data-dir=" + _espeak_data_dir,
 			"--output-filename=" + wav_path,
-			text
+			norm
 		])
 		if _prewarm_pid > 0:
 			print("TTS prewarm: " + text)
@@ -164,6 +166,14 @@ func begin_scene() -> int:
 func is_locked() -> bool:
 	return _locked
 
+func _normalize_tts(text: String) -> String:
+	var t := text.strip_edges()
+	if t.is_empty():
+		return t
+	if not t[t.length() - 1] in [".", "!", "?", ",", ";", ":"]:
+		t += "."
+	return t
+
 func tts_speak(text: String) -> void:
 	_kill_prewarm()
 	_kill_tts_process()
@@ -171,7 +181,8 @@ func tts_speak(text: String) -> void:
 		$AudioStreamPlayer.stop()
 		_is_tts_playing = false
 
-	var cache_key = text.md5_text()
+	var norm := _normalize_tts(text)
+	var cache_key = norm.md5_text()
 	var wav_path = ProjectSettings.globalize_path(_CACHE_DIR + cache_key + ".wav")
 
 	if FileAccess.file_exists(wav_path):
@@ -184,7 +195,7 @@ func tts_speak(text: String) -> void:
 		"--vits-tokens=" + _tokens_path,
 		"--vits-data-dir=" + _espeak_data_dir,
 		"--output-filename=" + wav_path,
-		text
+		norm
 	])
 	if _tts_pid < 0:
 		push_warning("TTS: failed to launch sherpa-onnx-offline-tts")
@@ -241,6 +252,13 @@ func _load_wav_file(path: String) -> AudioStreamWAV:
 
 	if data.is_empty():
 		return null
+
+	var bytes_per_frame := (2 if channels == 2 else 1) * 2
+	var pad_lead := PackedByteArray()
+	pad_lead.resize(int(mix_rate * 0.08) * bytes_per_frame)
+	var pad_tail := PackedByteArray()
+	pad_tail.resize(int(mix_rate * 0.08) * bytes_per_frame)
+	data = pad_lead + data + pad_tail
 
 	var wav = AudioStreamWAV.new()
 	wav.data = data
