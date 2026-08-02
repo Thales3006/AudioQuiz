@@ -61,20 +61,19 @@ func _play_after_question_async(pergunta: Pergunta, ca: Node, token: int) -> voi
 	if not is_instance_valid(self) or perguntaAtual != pergunta or ca._scene_token != token:
 		_question_playing = false
 		return
-	if pergunta.enunciadoImagem != null:
-		var has_desc_audio := pergunta.imagemDescricaoAudio != null
-		var has_desc_text := not pergunta.imagemDescricaoTexto.is_empty()
-		if has_desc_audio or has_desc_text:
-			ca.say("Descrição da imagem:")
-			await ca.tts_finished
-			if not is_instance_valid(self) or perguntaAtual != pergunta or ca._scene_token != token:
-				_question_playing = false
-				return
+	var has_desc_audio := pergunta.imagemDescricaoAudio != null
+	var has_desc_text := not pergunta.imagemDescricaoTexto.is_empty()
+	if has_desc_audio or has_desc_text:
+		ca.say("Descrição da imagem:")
+		await ca.tts_finished
+		if not is_instance_valid(self) or perguntaAtual != pergunta or ca._scene_token != token:
+			_question_playing = false
+			return
 		if has_desc_audio:
 			_descricao_player.stream = pergunta.imagemDescricaoAudio
 			_descricao_player.play()
 			await _descricao_player.finished
-		elif has_desc_text:
+		else:
 			ca.say(pergunta.imagemDescricaoTexto)
 			await ca.tts_finished
 	if not is_instance_valid(self) or perguntaAtual != pergunta or ca._scene_token != token:
