@@ -1,0 +1,128 @@
+#!/usr/bin/env bash
+# Generates pre-baked WAV files for all static UI phrases.
+# Output: speeches/ directory in project root — commit these to git so they ship with the game.
+# Dynamic content (quiz questions, activity text) continues to use user://tts_cache at runtime.
+#
+# Usage:
+#   bash Tools/sherpa-onnx/generate_speeches.sh          # skip existing files
+#   bash Tools/sherpa-onnx/generate_speeches.sh --force  # regenerate all
+set -euo pipefail
+
+FORCE=0
+for arg in "$@"; do
+    [[ "$arg" == "--force" ]] && FORCE=1
+done
+
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+PROJECT_ROOT="$(cd "$SCRIPT_DIR/../.." && pwd)"
+BINARY="$SCRIPT_DIR/linux/sherpa-onnx-offline-tts"
+MODEL="$SCRIPT_DIR/models/vits-piper-pt_BR-faber-medium/pt_BR-faber-medium.onnx"
+TOKENS="$SCRIPT_DIR/models/vits-piper-pt_BR-faber-medium/tokens.txt"
+ESPEAK="$SCRIPT_DIR/models/vits-piper-pt_BR-faber-medium/espeak-ng-data"
+OUT="$PROJECT_ROOT/speeches"
+mkdir -p "$OUT"
+
+if [ ! -f "$BINARY" ]; then
+    echo "ERROR: binary not found: $BINARY" >&2
+    exit 1
+fi
+
+normalize() {
+    local t="$1"
+    t="${t/Quiz/Qüiz}"
+    t="${t/quiz/qüiz}"
+    # Single isolated words need "a, " prefix + ", tá" suffix for VITS attention warmup.
+    # Must match _normalize_tts() in ControladorAudio.gd exactly (commas matter for prosody).
+    if [[ "$t" != *" "* ]]; then
+        t="a, $t, tá"
+    fi
+    local last="${t: -1}"
+    case "$last" in
+        .|!|\?|,|\;|:) ;;
+        *) t="${t}." ;;
+    esac
+    printf '%s' "$t"
+}
+
+gen() {
+    local raw="$1" slug="$2"
+    local out="$OUT/$slug.wav"
+    if [ -f "$out" ] && [ "$FORCE" -eq 0 ]; then
+        echo "SKIP    $slug"
+        return
+    fi
+    local text
+    text=$(normalize "$raw")
+    printf 'GEN     %-45s ' "$slug"
+    "$BINARY" \
+        --vits-model="$MODEL" \
+        --vits-tokens="$TOKENS" \
+        --vits-data-dir="$ESPEAK" \
+        --vits-noise-scale=0 \
+        --vits-noise-scale-w=0 \
+        --output-filename="$out" \
+        "$text" 2>&1 | grep -oE '[0-9]+\.[0-9]+ s' | tail -1 || echo "done"
+}
+
+# ── Title / Welcome ────────────────────────────────────────────────────────────
+gen "Bem-vindo ao Áudio Quiz! Pressione Enter para começar." "bem_vindo_titulo"
+gen "Bem-vindo ao Áudio Quiz. Aperte Enter para prosseguir, setas para mudar a seleção. Seleção atual: Iniciar." "bem_vindo_menu"
+gen "Seleção atual: Iniciar" "selecao_atual_iniciar"
+gen "Abrindo menu principal" "abrindo_menu_principal"
+
+# ── Main Menu buttons ──────────────────────────────────────────────────────────
+gen "Iniciar" "iniciar"
+gen "Selecionado: Iniciar" "selecionado_iniciar"
+gen "Opções" "opcoes"
+gen "Selecionado: Opções" "selecionado_opcoes"
+gen "Sobre" "sobre"
+gen "Selecionado: Sobre" "selecionado_sobre"
+gen "Sair" "sair"
+gen "Saindo" "saindo"
+
+# ── Selection screens ──────────────────────────────────────────────────────────
+gen "Selecione uma atividade para iniciar. Seleção atual:" "selecione_atividade_selecao_atual"
+gen "Selecione uma atividade para iniciar. Nenhuma atividade disponível." "selecione_atividade_nenhuma"
+gen "Selecione um quiz para iniciar. Seleção atual:" "selecione_quiz_selecao_atual"
+gen "Selecione um quiz para iniciar. Nenhum quiz disponível." "selecione_quiz_nenhum"
+gen "Seleção atual: Escolher quiz." "selecao_atual_escolher_quiz"
+gen "Escolher quiz" "escolher_quiz"
+gen "Selecionado: Escolher atividade" "selecionado_escolher_atividade"
+gen "Escolher atividade" "escolher_atividade"
+
+# ── Navigation ─────────────────────────────────────────────────────────────────
+gen "Voltar" "voltar"
+gen "Selecionado: Voltar" "selecionado_voltar"
+gen "Pressione Enter para voltar." "pressione_enter_voltar"
+gen "Seleção atual:" "selecao_atual"
+
+# ── Quiz gameplay ──────────────────────────────────────────────────────────────
+gen "Iniciando quiz. Setas cima e baixo para trocar de alternativa. Enter para responder." "iniciando_quiz"
+gen "Parabéns! Você acertou!" "parabens_acertou"
+gen "Incorreto. A alternativa correta é:" "incorreto_alternativa_correta"
+gen "Este quiz não possui perguntas." "quiz_sem_perguntas"
+
+# ── Audio controls ─────────────────────────────────────────────────────────────
+gen "Áudio ligado." "audio_ligado"
+gen "Áudio desligado." "audio_desligado"
+gen "Áudio ligado. Pressione para desligar." "audio_ligado_desligar"
+gen "Áudio desligado. Pressione para ligar." "audio_desligado_ligar"
+
+# ── Volume controls ────────────────────────────────────────────────────────────
+gen "Volume da voz. Seta esquerda e direita para alterar." "volume_voz"
+gen "Volume dos efeitos. Seta esquerda e direita para alterar." "volume_efeitos"
+gen "0" "num_0"
+gen "1" "num_1"
+gen "2" "num_2"
+gen "3" "num_3"
+gen "4" "num_4"
+gen "5" "num_5"
+
+# ── Quiz editor ────────────────────────────────────────────────────────────────
+gen "Abrindo seleção de arquivo" "abrindo_selecao_arquivo"
+gen "Escolher áudio do título" "escolher_audio_titulo"
+gen "Campo: título do quiz" "campo_titulo_quiz"
+
+echo ""
+WAV_COUNT=$(find "$OUT" -maxdepth 1 -name '*.wav' | wc -l)
+echo "Done. $WAV_COUNT speech files in $OUT"

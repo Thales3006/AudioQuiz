@@ -22,6 +22,7 @@ func loadResources(pasta):
 				push_warning("SelecaoAtividadeMenu: skipping non-Atividade resource: " + file_name)
 				file_name = dir.get_next()
 				continue
+			get_tree().get_root().get_child(0).get_node("ControladorAudio").enqueue_loaded_atividade(resource)
 			var newcontainer = load("res://Scenes/SelecaoQuizAtividadeContainer.tscn").instantiate()
 			newcontainer.get_node("NomeQuiz").bbcode_text = resource.tituloTexto
 			newcontainer.get_node("Imagem").texture = resource.capaImagem

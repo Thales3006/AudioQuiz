@@ -45,13 +45,16 @@ func _do_navigate():
 	var cm = get_tree().get_root().get_child(0).get_node("ControladorMenus")
 	var resource = _cached_resource if _cached_resource != null else ResourceLoader.load(path)
 
+	var ca = get_tree().get_root().get_child(0).get_node("ControladorAudio")
 	match modo:
 		"play":
 			if resource is Quiz:
 				get_tree().get_root().get_child(0).get_node("ControladorQuiz").QuizSelecionado = resource
+				ca.prewarm_quiz(resource)
 			elif resource is Atividade and not resource.quizArray.is_empty() \
 				and not resource.quizArray[0].perguntasArray.is_empty():
 				get_tree().get_root().get_child(0).get_node("ControladorQuiz").QuizSelecionado = resource.quizArray[0]
+				ca.prewarm_quiz(resource.quizArray[0])
 			cm.add_child(load("res://Scenes/QuizQuestao.tscn").instantiate())
 		"editar_quiz":
 			if resource is Quiz:
