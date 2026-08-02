@@ -10,6 +10,7 @@ var _locked: bool = false
 
 var _tts_pid: int = -1
 var _pending_wav_path: String = ""
+var _pending_trim_prefix: bool = false
 var _is_tts_playing: bool = false
 var _binary: String = ""
 var _model_path: String = ""
@@ -143,8 +144,10 @@ func _process(_delta: float) -> void:
 		_tts_pid = -1
 		if _pending_wav_path != "":
 			var path = _pending_wav_path
+			var do_trim := _pending_trim_prefix
 			_pending_wav_path = ""
-			_play_tts_wav(path)
+			_pending_trim_prefix = false
+			_play_tts_wav(path, do_trim)
 	if _prewarm_pid > 0 and not OS.is_process_running(_prewarm_pid):
 		_prewarm_pid = -1
 		_prewarm_path = ""
@@ -173,10 +176,11 @@ func _normalize_tts(text: String) -> String:
 		return t
 	# Force /kw/ for loanword "quiz"; espeak-ng silences 'u' in "qu" before i/e by pt-BR rules
 	t = t.replace("Quiz", "Qüiz").replace("quiz", "qüiz")
-	# "a " prefix forms a single VITS sentence, giving the attention mechanism warmup context
-	# so it correctly generates the first phoneme of the real word (e.g., /s/ in "Sair").
-	# The prefix audio is stripped at playback time by _trim_context_prefix().
-	t = "a " + t
+	# Single isolated words suffer VITS attention dropout (first phoneme dropped/wrong).
+	# Prepending "a " as one sentence gives the attention warmup context before the real word.
+	# Multi-word phrases already have internal context; they must NOT get the prefix.
+	if " " not in t:
+		t = "a " + t
 	if not t[t.length() - 1] in [".", "!", "?", ",", ";", ":"]:
 		t += "."
 	return t
@@ -192,11 +196,13 @@ func tts_speak(text: String) -> void:
 	var cache_key = norm.md5_text()
 	var wav_path = ProjectSettings.globalize_path(_CACHE_DIR + cache_key + ".wav")
 
+	var trim_prefix := norm.begins_with("a ")
 	if FileAccess.file_exists(wav_path):
-		_play_tts_wav(wav_path)
+		_play_tts_wav(wav_path, trim_prefix)
 		return
 
 	_pending_wav_path = wav_path
+	_pending_trim_prefix = trim_prefix
 	_tts_pid = OS.create_process(_binary, [
 		"--vits-model=" + _model_path,
 		"--vits-tokens=" + _tokens_path,
@@ -214,8 +220,8 @@ func tts_speak(text: String) -> void:
 			_locked = false
 		tts_finished.emit()
 
-func _play_tts_wav(wav_path: String) -> void:
-	var stream = _load_wav_file(wav_path)
+func _play_tts_wav(wav_path: String, trim_prefix: bool = false) -> void:
+	var stream = _load_wav_file(wav_path, trim_prefix)
 	if stream == null:
 		push_warning("TTS: failed to load WAV: " + wav_path)
 		if _locked:
@@ -235,7 +241,7 @@ func _on_audio_finished() -> void:
 		tts_finished.emit()
 		call_deferred("_next_prewarm")
 
-func _load_wav_file(path: String) -> AudioStreamWAV:
+func _load_wav_file(path: String, trim_prefix: bool = false) -> AudioStreamWAV:
 	var file = FileAccess.open(path, FileAccess.READ)
 	if file == null:
 		return null
@@ -263,7 +269,8 @@ func _load_wav_file(path: String) -> AudioStreamWAV:
 		return null
 
 	var bytes_per_frame := (2 if channels == 2 else 1) * 2
-	data = _trim_context_prefix(data, mix_rate, bytes_per_frame)
+	if trim_prefix:
+		data = _trim_context_prefix(data, mix_rate, bytes_per_frame)
 	var pad_lead := PackedByteArray()
 	pad_lead.resize(int(mix_rate * 0.08) * bytes_per_frame)
 	var pad_tail := PackedByteArray()
@@ -297,7 +304,9 @@ func _trim_context_prefix(data: PackedByteArray, mix_rate: int, bpf: int) -> Pac
 	if data.size() < win_bytes * 4:
 		return data
 
-	var scan_end := mini(data.size(), mix_rate * 3 / 10 * bpf)  # scan first 300 ms for "a" peak
+	# Only scan the first 100ms to find the "a" vowel peak — scanning further picks up
+	# the phrase's own loud vowels, making the threshold too high and cutting into content.
+	var scan_end := mini(data.size(), mix_rate / 10 * bpf)
 	var peak := 0.0
 	var i := 0
 	while i + win_bytes <= scan_end:
@@ -307,11 +316,13 @@ func _trim_context_prefix(data: PackedByteArray, mix_rate: int, bpf: int) -> Pac
 		i += win_bytes
 
 	if peak < 200.0:
-		return data  # no clear vowel found; skip trim
+		return data  # no clear "a" vowel found; skip trim
 
-	var threshold := peak * 0.5
+	# 40% threshold: loose enough to survive the "a" tail, tight enough to catch
+	# the energy drop at a word boundary before a consonant.
+	var threshold := peak * 0.4
 	var found_peak := false
-	var max_bytes := mini(data.size(), mix_rate / 2 * bpf)  # trim at most 500 ms
+	var max_bytes := mini(data.size(), mix_rate / 10 * bpf)  # trim at most 100 ms
 	i = 0
 	while i + win_bytes <= max_bytes:
 		var r := _wav_win_rms(data, i, win_bytes, bpf)
