@@ -173,6 +173,10 @@ func _normalize_tts(text: String) -> String:
 		return t
 	# Force /kw/ for loanword "quiz"; espeak-ng silences 'u' in "qu" before i/e by pt-BR rules
 	t = t.replace("Quiz", "Qüiz").replace("quiz", "qüiz")
+	# "a " prefix forms a single VITS sentence, giving the attention mechanism warmup context
+	# so it correctly generates the first phoneme of the real word (e.g., /s/ in "Sair").
+	# The prefix audio is stripped at playback time by _trim_context_prefix().
+	t = "a " + t
 	if not t[t.length() - 1] in [".", "!", "?", ",", ";", ":"]:
 		t += "."
 	return t
@@ -259,6 +263,7 @@ func _load_wav_file(path: String) -> AudioStreamWAV:
 		return null
 
 	var bytes_per_frame := (2 if channels == 2 else 1) * 2
+	data = _trim_context_prefix(data, mix_rate, bytes_per_frame)
 	var pad_lead := PackedByteArray()
 	pad_lead.resize(int(mix_rate * 0.08) * bytes_per_frame)
 	var pad_tail := PackedByteArray()
@@ -271,6 +276,53 @@ func _load_wav_file(path: String) -> AudioStreamWAV:
 	wav.mix_rate = mix_rate
 	wav.stereo = (channels == 2)
 	return wav
+
+func _wav_win_rms(data: PackedByteArray, offset: int, count: int, bpf: int) -> float:
+	var sum_sq := 0.0
+	var num := 0
+	var n := 0
+	while n < count and offset + n + 2 <= data.size():
+		var s := data.decode_s16(offset + n)
+		sum_sq += float(s) * float(s)
+		num += 1
+		n += bpf
+	return sqrt(sum_sq / max(1, num))
+
+# Removes the "a " context prefix added by _normalize_tts() by detecting the energy drop
+# that occurs at the word boundary between "a" and the real phrase's first phoneme.
+# Works reliably for consonant-initial words (S, T, B, etc.); for vowel-initial words
+# the vowels blend with "a" and no energy drop appears — trim is skipped, prefix stays.
+func _trim_context_prefix(data: PackedByteArray, mix_rate: int, bpf: int) -> PackedByteArray:
+	var win_bytes := mix_rate / 100 * bpf  # 10 ms window
+	if data.size() < win_bytes * 4:
+		return data
+
+	var scan_end := mini(data.size(), mix_rate * 3 / 10 * bpf)  # scan first 300 ms for "a" peak
+	var peak := 0.0
+	var i := 0
+	while i + win_bytes <= scan_end:
+		var r := _wav_win_rms(data, i, win_bytes, bpf)
+		if r > peak:
+			peak = r
+		i += win_bytes
+
+	if peak < 200.0:
+		return data  # no clear vowel found; skip trim
+
+	var threshold := peak * 0.5
+	var found_peak := false
+	var max_bytes := mini(data.size(), mix_rate / 2 * bpf)  # trim at most 500 ms
+	i = 0
+	while i + win_bytes <= max_bytes:
+		var r := _wav_win_rms(data, i, win_bytes, bpf)
+		if not found_peak:
+			if r >= threshold:
+				found_peak = true
+		elif r < threshold:
+			return data.slice(i)
+		i += win_bytes
+
+	return data  # no clear drop; leave untrimmed
 
 func say(text: String) -> void:
 	if not tts_available:

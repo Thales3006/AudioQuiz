@@ -18,6 +18,7 @@ normalize() {
     # Force /kw/ for loanword "quiz"
     t="${t/Quiz/Qüiz}"
     t="${t/quiz/qüiz}"
+    t="a ${t}"              # "a " prefix forms one VITS sentence for attention warmup; trimmed at playback
     # Terminal punctuation
     local last="${t: -1}"
     case "$last" in
