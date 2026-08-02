@@ -201,7 +201,7 @@ func _on_pergunta_label_focus_entered():
 	_play_after_question_async(perguntaAtual, ca, _scene_token)
 
 func playsound(alternativaNmr: int, blocking: bool = false):
-	if _loading:
+	if _loading or perguntaAtual == null:
 		return
 	var ca = _ca()
 	var audios = perguntaAtual.alternativasAudios
