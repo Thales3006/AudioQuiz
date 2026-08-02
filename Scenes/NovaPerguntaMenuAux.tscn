@@ -82,7 +82,7 @@ func _on_BotaoSalvar_pressed():
 	print_debug(\"pressed\")
 	self.modulate = Color(0.615686, 0.615686, 0.486275)
 	print(\"entrar menu principal editor\")
-	get_tree().get_root().get_child(0).get_node(\"ControladorAudio\").say(\"salvar quiz e retornar ao menu principal.\")
+	get_tree().get_root().get_child(0).get_node(\"ControladorAudio\").say(\"salvar quiz e voltar ao menu principal.\")
 	get_tree().get_root().get_child(0).get_node(\"ControladorCriacaoQuiz\").saveNewQuiz()
 	get_tree().get_root().get_child(0).get_node(\"ControladorMenus\").add_child(load(\"res://Scenes/MainMenuEditor.tscn\").instantiate())
 	get_tree().get_root().get_child(0).get_node(\"ControladorMenus\").get_node(\"NovaPerguntaMenuAux\").queue_free()
@@ -98,7 +98,7 @@ func _on_BotaoSalvar_button_up():
 
 func _on_BotaoSalvar_focus_entered():
 	self.modulate = Color(0.160784, 0.878431, 0.235294)
-	get_tree().get_root().get_child(0).get_node(\"ControladorAudio\").say(\"salvar quiz e retornar ao menu principal.\")
+	get_tree().get_root().get_child(0).get_node(\"ControladorAudio\").say(\"salvar quiz e voltar ao menu principal.\")
 
 
 func _on_BotaoSalvar_focus_exited():
