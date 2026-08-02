@@ -202,6 +202,7 @@ func reset():
 func _on_pergunta_label_focus_entered():
 	_descricao_player.stop()
 	var ca = _ca()
+	_question_playing = true
 	if perguntaAtual.enunciadoAudio != null:
 		ca.play(perguntaAtual.enunciadoAudio)
 	else:
