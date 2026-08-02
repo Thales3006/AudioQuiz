@@ -100,6 +100,7 @@ gen "Seleção atual:" "selecao_atual"
 gen "Iniciando quiz. Setas cima e baixo para trocar de alternativa. Enter para responder." "iniciando_quiz"
 gen "Parabéns! Você acertou!" "parabens_acertou"
 gen "Incorreto. A alternativa correta é:" "incorreto_alternativa_correta"
+gen "Descrição da imagem:" "descricao_da_imagem"
 gen "Este quiz não possui perguntas." "quiz_sem_perguntas"
 
 # ── Audio controls ─────────────────────────────────────────────────────────────

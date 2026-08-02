@@ -55,6 +55,7 @@ const _SPEECH_FILES: Dictionary = {
 	"Iniciando quiz. Setas cima e baixo para trocar de alternativa. Enter para responder.": "iniciando_quiz",
 	"Parabéns! Você acertou!": "parabens_acertou",
 	"Incorreto. A alternativa correta é:": "incorreto_alternativa_correta",
+	"Descrição da imagem:": "descricao_da_imagem",
 	"Este quiz não possui perguntas.": "quiz_sem_perguntas",
 	"Áudio ligado.": "audio_ligado",
 	"Áudio desligado.": "audio_desligado",
