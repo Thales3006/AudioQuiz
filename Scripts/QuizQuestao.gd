@@ -14,6 +14,7 @@ var _loading: bool = false
 var _answering: bool = false
 var _alt_playing: bool = false
 var _question_playing: bool = false
+var _playback_id: int = 0
 
 func _ca() -> Node:
 	return get_tree().get_root().get_child(0).get_node("ControladorAudio")
@@ -51,37 +52,21 @@ func loadQuestion(pergunta:Pergunta):
 	$AlternativasContainer.get_children()[0].button_pressed = true
 	$AlternativasContainer.get_children()[0].grab_focus()
 	_loading = false
+	_playback_id += 1
 	_play_after_question_async(pergunta, ca, _scene_token)
 
 func _play_after_question_async(pergunta: Pergunta, ca: Node, token: int) -> void:
+	var pid := _playback_id
 	if pergunta.enunciadoAudio != null:
 		await ca.get_node("AudioStreamPlayer").finished
 	else:
 		await ca.tts_finished
-	if not is_instance_valid(self) or perguntaAtual != pergunta or ca._scene_token != token:
-		_question_playing = false
-		return
-	var has_desc_audio := pergunta.imagemDescricaoAudio != null
-	var has_desc_text := not pergunta.imagemDescricaoTexto.is_empty()
-	if has_desc_audio or has_desc_text:
-		ca.say("Descrição da imagem:")
-		await ca.tts_finished
-		if not is_instance_valid(self) or perguntaAtual != pergunta or ca._scene_token != token:
-			_question_playing = false
-			return
-		if has_desc_audio:
-			_descricao_player.stream = pergunta.imagemDescricaoAudio
-			_descricao_player.play()
-			await _descricao_player.finished
-		else:
-			ca.say(pergunta.imagemDescricaoTexto)
-			await ca.tts_finished
-	if not is_instance_valid(self) or perguntaAtual != pergunta or ca._scene_token != token:
+	if not is_instance_valid(self) or perguntaAtual != pergunta or ca._scene_token != token or _playback_id != pid:
 		_question_playing = false
 		return
 	ca.say("Seleção atual:")
 	await ca.tts_finished
-	if not is_instance_valid(self) or perguntaAtual != pergunta or ca._scene_token != token:
+	if not is_instance_valid(self) or perguntaAtual != pergunta or ca._scene_token != token or _playback_id != pid:
 		_question_playing = false
 		return
 	await playsound(alternativaEscolhida, true)
@@ -112,7 +97,7 @@ func _ready():
 	overlay.set_anchors_preset(Control.PRESET_FULL_RECT)
 	overlay.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var overlay_label := Label.new()
-	overlay_label.text = "Aguarde as instruções..."
+	overlay_label.text = "Aguarde as instruções...\n\nSetas cima e baixo para trocar de alternativa.\nEnter para responder.\nF para repetir a pergunta.\nCaso a pergunta tenha uma imagem, J para ouvir a sua descrição."
 	overlay_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	overlay_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	overlay_label.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -122,7 +107,7 @@ func _ready():
 
 	$ConfirmarBotao.visible = false
 	$ConfirmarBotao.focus_mode = Control.FOCUS_NONE
-	ca.say_blocking("Iniciando quiz. Setas cima e baixo para trocar de alternativa. Enter para responder.")
+	ca.say_blocking("Iniciando quiz. Setas cima e baixo para trocar de alternativa. Enter para responder. F para repetir a pergunta. Caso a pergunta tenha uma imagem, J para ouvir a sua descrição.")
 	if ca.tts_available:
 		await ca.tts_finished
 
@@ -202,6 +187,7 @@ func _on_pergunta_label_focus_entered():
 	_descricao_player.stop()
 	var ca = _ca()
 	_question_playing = true
+	_playback_id += 1
 	if perguntaAtual.enunciadoAudio != null:
 		ca.play(perguntaAtual.enunciadoAudio)
 	else:
@@ -232,7 +218,42 @@ func playsound(alternativaNmr: int, blocking: bool = false):
 func atualizarAltSelecao(alternativaNmr:int):
 	alternativaEscolhida = alternativaNmr
 
+func _play_image_description() -> void:
+	var ca = _ca()
+	var pergunta = perguntaAtual
+	if pergunta == null:
+		return
+	var has_desc_audio: bool = pergunta.imagemDescricaoAudio != null
+	var has_desc_text: bool = not pergunta.imagemDescricaoTexto.is_empty()
+	if not has_desc_audio and not has_desc_text:
+		ca.say("Esta pergunta não possui imagem.")
+		return
+	_playback_id += 1
+	var pid := _playback_id
+	_descricao_player.stop()
+	ca.say("Descrição da imagem:")
+	await ca.tts_finished
+	if not is_instance_valid(self) or perguntaAtual != pergunta or _playback_id != pid:
+		return
+	if has_desc_audio:
+		_descricao_player.stream = pergunta.imagemDescricaoAudio
+		_descricao_player.play()
+	else:
+		ca.say(pergunta.imagemDescricaoTexto)
+
+
 func _input(event: InputEvent) -> void:
+	if event is InputEventKey and not event.echo and event.pressed:
+		if event.keycode == KEY_F:
+			get_viewport().set_input_as_handled()
+			if not _answering:
+				_on_pergunta_label_focus_entered()
+			return
+		if event.keycode == KEY_J:
+			get_viewport().set_input_as_handled()
+			if not _answering:
+				_play_image_description()
+			return
 	var is_nav = event.is_action_pressed("ui_up") or event.is_action_pressed("ui_down")
 	var is_lr = event.is_action_pressed("ui_left") or event.is_action_pressed("ui_right")
 	var is_accept = event.is_action_pressed("ui_accept")
