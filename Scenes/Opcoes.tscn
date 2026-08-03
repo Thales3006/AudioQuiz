@@ -1,4 +1,4 @@
-[gd_scene load_steps=13 format=3 uid="uid://dvo5klixd415s"]
+[gd_scene load_steps=12 format=3 uid="uid://dvo5klixd415s"]
 
 [ext_resource type="PackedScene" uid="uid://dbii1g5napm1a" path="res://Scenes/MenuBase.tscn" id="1"]
 [ext_resource type="Texture2D" uid="uid://7s18l1feu7ek" path="res://Assets/Elementos/6_0002_Group-6-copy-3.png" id="2"]
@@ -7,7 +7,6 @@
 [ext_resource type="Texture2D" uid="uid://jk1q3fqkmru0" path="res://Assets/Elementos/3_0002_Layer-13.png" id="5"]
 [ext_resource type="Script" path="res://Scripts/VolumeOpcoesContole.gd" id="5_iibdo"]
 [ext_resource type="Texture2D" uid="uid://bbx5iwuoy46uw" path="res://Assets/Elementos/3_0003_Group-15-copy.png" id="6"]
-[ext_resource type="Texture2D" uid="uid://dm37cpppdap73" path="res://Assets/Elementos/6_0003_volume-dos-efeitos.png" id="7"]
 [ext_resource type="Texture2D" uid="uid://mfk14pdgq073" path="res://Assets/Elementos/6_0000_Group-6-copy.png" id="8"]
 [ext_resource type="Texture2D" uid="uid://t0mdogqqknml" path="res://Assets/Elementos/6_0005_Group-6-copy-7.png" id="9"]
 [ext_resource type="Script" path="res://Scripts/BotaoMainMenu.gd" id="10"]
@@ -58,7 +57,7 @@ layout_mode = 2
 texture = ExtResource("4")
 expand_mode = 1
 focus_neighbor_top = NodePath("../../../Voltar")
-focus_neighbor_bottom = NodePath("../../../HBoxContainer2/AspectRatioContainer2/VolumeVozBarra")
+focus_neighbor_bottom = NodePath("../../../Voltar")
 script = ExtResource("5_iibdo")
 volumeType = "voz"
 grabFocusOnReady = true
@@ -145,121 +144,10 @@ ignore_texture_size = true
 stretch_mode = 0
 focus_mode = 0
 
-[node name="AspectRatioContainer3" type="AspectRatioContainer" parent="." index="5"]
-layout_mode = 0
-offset_left = 374.528
-offset_top = 486.0
-offset_right = 444.528
-offset_bottom = 545.0
-
-[node name="TextureRect2" type="TextureButton" parent="AspectRatioContainer3" index="0"]
-layout_mode = 2
-texture_normal = ExtResource("5")
-ignore_texture_size = true
-stretch_mode = 0
-focus_mode = 0
-
-[node name="AspectRatioContainer4" type="AspectRatioContainer" parent="." index="6"]
-layout_mode = 0
-offset_left = 436.528
-offset_top = 486.0
-offset_right = 506.528
-offset_bottom = 545.0
-
-[node name="TextureRect2" type="TextureButton" parent="AspectRatioContainer4" index="0"]
-layout_mode = 2
-texture_normal = ExtResource("6")
-ignore_texture_size = true
-stretch_mode = 0
-focus_mode = 0
-
-[node name="HBoxContainer2" type="HBoxContainer" parent="." index="7"]
-layout_mode = 0
-offset_left = -44.0
-offset_top = 396.0
-offset_right = 1236.0
-offset_bottom = 480.0
-theme_override_constants/separation = 30
-alignment = 1
-
-[node name="AspectRatioContainer" type="AspectRatioContainer" parent="HBoxContainer2" index="0"]
-layout_mode = 2
-
-[node name="VolumeEfeitosLabel" type="TextureRect" parent="HBoxContainer2/AspectRatioContainer" index="0"]
-layout_mode = 2
-texture = ExtResource("7")
-
-[node name="AspectRatioContainer2" type="AspectRatioContainer" parent="HBoxContainer2" index="1"]
-layout_mode = 2
-
-[node name="VolumeVozBarra" type="TextureRect" parent="HBoxContainer2/AspectRatioContainer2" index="0"]
-custom_minimum_size = Vector2(700, 0)
-layout_mode = 2
-texture = ExtResource("4")
-expand_mode = 1
-focus_neighbor_top = NodePath("../../../HBoxContainer/AspectRatioContainer2/VolumeVozBarra")
-focus_neighbor_bottom = NodePath("../../../Voltar")
-script = ExtResource("5_iibdo")
-volumeType = "efeitos"
-buttonMenos = NodePath("../../../AspectRatioContainer3/TextureRect2")
-buttonMais = NodePath("../../../AspectRatioContainer4/TextureRect2")
-
-[node name="MarginContainer" type="MarginContainer" parent="HBoxContainer2/AspectRatioContainer2/VolumeVozBarra" index="0"]
-layout_mode = 0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 5.0
-offset_top = 5.0
-offset_right = -5.0
-offset_bottom = -5.0
-
-[node name="HBoxContainer" type="HBoxContainer" parent="HBoxContainer2/AspectRatioContainer2/VolumeVozBarra/MarginContainer" index="0"]
-layout_mode = 2
-
-[node name="TextureRect" type="TextureRect" parent="HBoxContainer2/AspectRatioContainer2/VolumeVozBarra/MarginContainer/HBoxContainer" index="0"]
-custom_minimum_size = Vector2(134, 74)
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 3
-texture = ExtResource("9")
-expand_mode = 1
-
-[node name="TextureRect2" type="TextureRect" parent="HBoxContainer2/AspectRatioContainer2/VolumeVozBarra/MarginContainer/HBoxContainer" index="1"]
-custom_minimum_size = Vector2(134, 74)
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 3
-texture = ExtResource("9")
-expand_mode = 1
-
-[node name="TextureRect3" type="TextureRect" parent="HBoxContainer2/AspectRatioContainer2/VolumeVozBarra/MarginContainer/HBoxContainer" index="2"]
-custom_minimum_size = Vector2(134, 74)
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 3
-texture = ExtResource("9")
-expand_mode = 1
-
-[node name="TextureRect4" type="TextureRect" parent="HBoxContainer2/AspectRatioContainer2/VolumeVozBarra/MarginContainer/HBoxContainer" index="3"]
-custom_minimum_size = Vector2(134, 74)
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 3
-texture = ExtResource("9")
-expand_mode = 1
-
-[node name="TextureRect5" type="TextureRect" parent="HBoxContainer2/AspectRatioContainer2/VolumeVozBarra/MarginContainer/HBoxContainer" index="4"]
-custom_minimum_size = Vector2(134, 74)
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 3
-texture = ExtResource("9")
-expand_mode = 1
-
-[node name="Voltar" type="TextureButton" parent="." index="8"]
+[node name="Voltar" type="TextureButton" parent="." index="5"]
 layout_mode = 0
 anchor_left = 0.5
-focus_neighbor_top = NodePath("../HBoxContainer2/AspectRatioContainer2/VolumeVozBarra")
+focus_neighbor_top = NodePath("../HBoxContainer/AspectRatioContainer2/VolumeVozBarra")
 focus_neighbor_bottom = NodePath("../HBoxContainer/AspectRatioContainer2/VolumeVozBarra")
 anchor_top = 1.0
 anchor_right = 0.5
@@ -275,8 +163,6 @@ script = ExtResource("10")
 
 [connection signal="pressed" from="AspectRatioContainer/VozMenos" to="HBoxContainer/AspectRatioContainer2/VolumeVozBarra" method="_on_menos_pressed"]
 [connection signal="pressed" from="AspectRatioContainer2/VozMais" to="HBoxContainer/AspectRatioContainer2/VolumeVozBarra" method="_on_mais_pressed"]
-[connection signal="pressed" from="AspectRatioContainer3/TextureRect2" to="HBoxContainer2/AspectRatioContainer2/VolumeVozBarra" method="_on_menos_pressed"]
-[connection signal="pressed" from="AspectRatioContainer4/TextureRect2" to="HBoxContainer2/AspectRatioContainer2/VolumeVozBarra" method="_on_mais_pressed"]
 [connection signal="button_down" from="Voltar" to="Voltar" method="_on_button_down"]
 [connection signal="button_up" from="Voltar" to="Voltar" method="_on_button_up"]
 [connection signal="focus_entered" from="Voltar" to="Voltar" method="_on_focus_entered"]

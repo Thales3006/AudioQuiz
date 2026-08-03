@@ -55,9 +55,7 @@ func _announce() -> void:
 	var audio = get_tree().get_root().get_child(0).get_node("ControladorAudio")
 	audio.get_node("AudioStreamPlayer").stop()
 	if grid.get_child_count() > 0:
-		var count := grid.get_child_count()
-		var count_str := "1 quiz disponível" if count == 1 else str(count) + " quizzes disponíveis"
-		audio.say("Selecione um quiz para iniciar. " + count_str + ". Seleção atual:")
+		audio.say("Selecione um quiz para iniciar. Seleção atual:")
 		if audio.tts_available:
 			await audio.tts_finished
 		if not is_instance_valid(self):
