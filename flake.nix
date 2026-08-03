@@ -23,6 +23,7 @@
 
           packages = with pkgs; [
             godot
+            godot-export-templates-bin
             gdtoolkit_4
             espeak-ng
             speechd
@@ -30,6 +31,14 @@
 
           shellHook = ''
                         echo "AudioQuiz dev shell — Godot $(godot --version 2>/dev/null | head -1)"
+
+                        # Link 4.7 export templates so Godot's Export dialog finds them
+                        TMPL_DST="$HOME/.local/share/godot/export_templates/4.7.stable"
+                        if [ ! -e "$TMPL_DST" ]; then
+                          mkdir -p "$(dirname "$TMPL_DST")"
+                          ln -s "${pkgs.godot-export-templates-bin}/share/godot/export_templates/4.7.stable" "$TMPL_DST"
+                          echo "Linked Godot 4.7 export templates"
+                        fi
 
                         # Point speech-dispatcher at espeak-ng so Godot TTS finds Portuguese voices
                         SPD_CONF="$HOME/.config/speech-dispatcher/speechd.conf"

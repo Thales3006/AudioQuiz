@@ -1,5 +1,6 @@
 .godot/
 .claude/
+build/
 
 # Large TTS binaries and models — install via Tools/sherpa-onnx/SETUP.md
 Tools/sherpa-onnx/linux/

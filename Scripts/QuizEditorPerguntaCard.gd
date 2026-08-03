@@ -14,6 +14,7 @@ var _descricao_play_btn: Button = null
 var _descricao_clear_btn: Button = null
 var _descricao_modo_texto_btn: Button = null
 var _descricao_modo_audio_btn: Button = null
+var _descricao_error: Label = null
 
 static var _s_card: StyleBoxFlat = null
 static var _s_field: StyleBoxFlat = null
@@ -257,6 +258,7 @@ func _update_media_labels() -> void:
 		else:
 			_apply_descricao_ui("texto")
 			_descricao_edit.text = _pergunta.imagemDescricaoTexto
+		_check_descricao_state()
 
 func _add_alternativa_row(texto: String = "", correta: bool = false, audio: AudioStream = null) -> void:
 	var row := AlternativaRowScene.instantiate()
@@ -314,6 +316,16 @@ func _check_correct_state() -> void:
 	else:
 		_alternativas_error.visible = false
 
+func _check_descricao_state() -> void:
+	if _descricao_error == null:
+		return
+	if _pergunta.enunciadoImagem == null:
+		_descricao_error.visible = false
+		return
+	var text_filled := _descricao_edit != null and not _descricao_edit.text.strip_edges().is_empty()
+	var audio_filled := _pergunta.imagemDescricaoAudio != null
+	_descricao_error.visible = not (text_filled or audio_filled)
+
 func validate(numero: int) -> Array[String]:
 	var errors: Array[String] = []
 	var prefix := "Pergunta %d" % numero
@@ -342,6 +354,19 @@ func validate(numero: int) -> Array[String]:
 			_alternativas_error.visible = true
 		else:
 			_alternativas_error.visible = false
+	if _pergunta.enunciadoImagem != null:
+		var text_filled := _descricao_edit != null and not _descricao_edit.text.strip_edges().is_empty()
+		var audio_filled := _pergunta.imagemDescricaoAudio != null
+		if not (text_filled or audio_filled):
+			errors.append("%s: imagem sem descrição (adicione texto ou áudio de descrição)" % prefix)
+			if _descricao_error:
+				_descricao_error.visible = true
+		else:
+			if _descricao_error:
+				_descricao_error.visible = false
+	else:
+		if _descricao_error:
+			_descricao_error.visible = false
 	return errors
 
 func _on_botao_deletar_pressed() -> void:
@@ -379,6 +404,7 @@ func _on_botao_imagem_pressed() -> void:
 		%PreviewImage.visible = true
 		%PreviewPlaceholder.visible = false
 		%BotaoImagem.text = "Alterar imagem"
+		_check_descricao_state()
 	)
 
 func _build_descricao_section() -> void:
@@ -408,6 +434,7 @@ func _build_descricao_section() -> void:
 	_descricao_edit.add_theme_stylebox_override("focus", _s_field)
 	_descricao_edit.add_theme_color_override("font_color", Color.WHITE)
 	_descricao_edit.add_theme_color_override("font_placeholder_color", Color(0.75, 0.75, 0.75, 0.7))
+	_descricao_edit.text_changed.connect(func(_t): _check_descricao_state())
 	vbox.add_child(_descricao_edit)
 
 	_descricao_audio_slot = PanelContainer.new()
@@ -447,6 +474,8 @@ func _build_descricao_section() -> void:
 	_descricao_audio_slot.add_child(slot_hbox)
 	vbox.add_child(_descricao_audio_slot)
 
+	_descricao_error = _make_inline_error("imagem requer uma descrição (adicione texto ou áudio)")
+	vbox.add_child(_descricao_error)
 	$CardVBox/ContentHBox/ImageCard/ImageCardVBox.add_child(vbox)
 	_apply_descricao_ui("texto")
 
@@ -499,6 +528,7 @@ func _set_descricao_mode(mode: String) -> void:
 	else:
 		_pergunta.imagemDescricaoTexto = ""
 		_descricao_edit.text = ""
+	_check_descricao_state()
 
 func _on_descricao_audio_pressed() -> void:
 	media_requested.emit(func(resource: Resource):
@@ -506,6 +536,7 @@ func _on_descricao_audio_pressed() -> void:
 		_apply_filled_slot(_descricao_audio_slot)
 		_descricao_play_btn.visible = true
 		_descricao_clear_btn.visible = true
+		_check_descricao_state()
 	)
 
 func _on_descricao_play_pressed() -> void:
@@ -518,3 +549,4 @@ func _on_descricao_clear_pressed() -> void:
 	_apply_empty_slot(_descricao_audio_slot)
 	_descricao_play_btn.visible = false
 	_descricao_clear_btn.visible = false
+	_check_descricao_state()

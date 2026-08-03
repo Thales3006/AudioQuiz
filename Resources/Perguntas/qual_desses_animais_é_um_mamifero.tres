@@ -1,6 +1,6 @@
-[gd_resource type="Resource" script_class="Pergunta" load_steps=8 format=3 uid="uid://0hxkm2nq4cwk"]
+[gd_resource type="Resource" script_class="Pergunta" format=3 uid="uid://0hxkm2nq4cwk"]
 
-[ext_resource type="Script" path="res://Scripts/ResourcesScripts/Pergunta.gd" id="1"]
+[ext_resource type="Script" uid="uid://cv7gt1xajt6g0" path="res://Scripts/ResourcesScripts/Pergunta.gd" id="1"]
 [ext_resource type="AudioStream" uid="uid://bm8vb3b2s8xys" path="res://Assets/User/Sons/Leitura/Cobra MP3 +8dB.mp3" id="1_52x45"]
 [ext_resource type="Texture2D" uid="uid://thwkg5wgb6w6" path="res://Assets/User/Imagens/animals-2915390_1280.jpg" id="2"]
 [ext_resource type="AudioStream" uid="uid://brxkjtrkswmi" path="res://Assets/User/Sons/Leitura/Sapo MP3 +2dB.mp3" id="2_oob1u"]
@@ -13,6 +13,7 @@ script = ExtResource("1")
 enunciadoTexto = "Qual desses animais é um mamífero?"
 enunciadoAudio = ExtResource("5_3dlfy")
 enunciadoImagem = ExtResource("2")
+imagemDescricaoTexto = "Três Suricatos de costas"
 alternativasTexto = Array[String](["Cobra", "Sapo", "Cachorro", "Escorpião"])
 alternativasCorretas = Array[bool]([false, false, true, false])
 alternativasAudios = Array[AudioStream]([ExtResource("1_52x45"), ExtResource("2_oob1u"), ExtResource("3_f8g14"), ExtResource("4_2yqsu")])

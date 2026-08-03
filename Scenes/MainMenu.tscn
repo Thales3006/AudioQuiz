@@ -54,7 +54,6 @@ func _on_Iniciar_focus_entered():
 
 func _on_Iniciar_focus_exited():
 		self.modulate = Color(1, 1, 1)
-
 "
 
 [sub_resource type="GDScript" id="4"]
@@ -267,19 +266,22 @@ cache/0/140/0/kerning_overrides/140/0 = Vector2(0, 0)
 script = ExtResource("10_menu")
 
 [node name="Background" parent="." index="0" unique_id=318366312]
-stretch_mode = 5
+expand_mode = 2
+metadata/_edit_use_anchors_ = true
 
 [node name="MarginContainer" type="MarginContainer" parent="." index="1" unique_id=2088722033]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.562
-anchor_top = 0.104
-anchor_right = 0.9
-anchor_bottom = 0.896
-offset_left = 17.640015
-offset_top = -14.880005
-offset_right = 17.0
-offset_bottom = -15.119995
+anchor_left = 0.91484374
+anchor_top = 0.40763888
+anchor_right = 0.91484374
+anchor_bottom = 0.40763888
+offset_left = -425.0
+offset_top = -222.5
+offset_bottom = 222.5
+grow_horizontal = 0
+grow_vertical = 2
+metadata/_edit_use_anchors_ = true
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" index="0" unique_id=1672386402]
 layout_mode = 2
@@ -341,22 +343,31 @@ expand_mode = 1
 stretch_mode = 5
 
 [node name="AudioOnOff" type="TextureButton" parent="." index="3" unique_id=1649074323]
-layout_mode = 0
-offset_left = 95.7551
-offset_top = 577.755
-offset_right = 158.755
-offset_bottom = 640.755
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 44.0
+offset_top = -147.0
+offset_right = 146.0
+offset_bottom = -40.0
+grow_vertical = 0
 focus_mode = 0
 texture_normal = ExtResource("8")
 script = ExtResource("2")
 
 [node name="Editor" type="TextureButton" parent="." index="4" unique_id=372231927]
 custom_minimum_size = Vector2(225, 50)
-layout_mode = 0
-offset_left = 926.0
-offset_top = 636.0
-offset_right = 1279.0
-offset_bottom = 718.0
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -353.0
+offset_top = -82.0
+grow_horizontal = 0
+grow_vertical = 0
 size_flags_horizontal = 0
 focus_mode = 0
 texture_normal = ExtResource("3_bu46v")
@@ -365,33 +376,34 @@ stretch_mode = 4
 script = SubResource("11")
 
 [node name="Text3" parent="." index="5" unique_id=715665520 instance=ExtResource("7")]
-layout_mode = 0
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -886.942
-offset_top = -134.959
-offset_right = 393.058
-offset_bottom = 142.041
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.19292346
+anchor_top = 0.3118625
+anchor_right = 0.8070766
+anchor_bottom = 0.7118625
+offset_right = 0.0
+offset_bottom = 0.0
+grow_horizontal = 2
+grow_vertical = 2
 theme_override_colors/font_color = Color(0.235294, 0.639216, 0.960784, 1)
 theme_override_fonts/font = SubResource("9")
 theme_override_font_sizes/font_size = 140
 text = "AUDIO
 QUIZ"
 horizontal_alignment = 1
+metadata/_edit_use_anchors_ = true
 
 [node name="Text2" parent="." index="6" unique_id=859238825 instance=ExtResource("7")]
 layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -886.942
-offset_top = -134.959
-offset_right = 393.058
-offset_bottom = 142.041
+anchors_preset = -1
+anchor_left = -0.19292346
+anchor_top = 0.30700138
+anchor_right = 0.8070766
+anchor_bottom = 0.7028347
+offset_top = 4.0
+offset_right = 0.0
+offset_bottom = -4.0
 grow_horizontal = 2
 grow_vertical = 2
 focus_neighbor_bottom = NodePath("../MarginContainer/VBoxContainer/Opcoes")
@@ -401,6 +413,7 @@ theme_override_font_sizes/font_size = 140
 text = "AUDIO
 "
 horizontal_alignment = 1
+metadata/_edit_use_anchors_ = true
 
 [connection signal="button_down" from="MarginContainer/VBoxContainer/Iniciar" to="MarginContainer/VBoxContainer/Iniciar" method="_on_Iniciar_button_down"]
 [connection signal="button_up" from="MarginContainer/VBoxContainer/Iniciar" to="MarginContainer/VBoxContainer/Iniciar" method="_on_Iniciar_button_up"]
