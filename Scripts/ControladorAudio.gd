@@ -29,7 +29,9 @@ const _CACHE_DIR: String = "user://tts_cache/"
 # tts_cache is reserved exclusively for dynamic runtime content (quiz questions, activity text).
 const _SPEECH_FILES: Dictionary = {
 	"Bem-vindo ao Áudio Quiz! Pressione Enter para começar.": "bem_vindo_titulo",
-	"Bem-vindo ao Áudio Quiz. Aperte Enter para prosseguir, setas para mudar a seleção. Seleção atual: Iniciar.": "bem_vindo_menu",
+	"Bem-vindo ao Áudio Quiz.": "bem_vindo_audio_quiz",
+	"Use Enter para prosseguir.": "use_enter_prosseguir",
+	"e setas cima e baixo para mudar a seleção.": "setas_mudar_selecao",
 	"Seleção atual: Iniciar": "selecao_atual_iniciar",
 	"Abrindo menu principal": "abrindo_menu_principal",
 	"Iniciar": "iniciar",
@@ -52,7 +54,10 @@ const _SPEECH_FILES: Dictionary = {
 	"Selecionado: Voltar": "selecionado_voltar",
 	"Pressione Enter para voltar.": "pressione_enter_voltar",
 	"Seleção atual:": "selecao_atual",
-	"Iniciando quiz. Setas cima e baixo para trocar de alternativa. Enter para responder.": "iniciando_quiz",
+	"Iniciando quiz. Setas cima e baixo para trocar de alternativa.": "iniciando_quiz_setas",
+	"Enter para responder.": "enter_responder",
+	"F para repetir a pergunta.": "f_repetir_pergunta",
+	"Caso a pergunta tenha uma imagem, J para ouvir a sua descrição.": "j_descricao_imagem",
 	"Parabéns! Você acertou!": "parabens_acertou",
 	"Incorreto. A alternativa correta é:": "incorreto_alternativa_correta",
 	"Descrição da imagem:": "descricao_da_imagem",
@@ -566,6 +571,29 @@ func say_blocking(text: String) -> void:
 	print("tts (blocking): " + text)
 	tts_speak(text)
 
+func _normalize_gain_db(stream: AudioStream) -> float:
+	if not stream is AudioStreamWAV:
+		return 0.0
+	var wav := stream as AudioStreamWAV
+	if wav.format != AudioStreamWAV.FORMAT_16_BITS:
+		return 0.0
+	var data := wav.data
+	if data.size() < 2:
+		return 0.0
+	var peak := 0
+	var i := 0
+	while i + 2 <= data.size():
+		var s := absi(data.decode_s16(i))
+		if s > peak:
+			peak = s
+		i += 2
+	if peak < 100:
+		return 0.0
+	const TARGET_PEAK := 0.75
+	var gain := (32767.0 * TARGET_PEAK) / float(peak)
+	gain = minf(gain, 8.0)  # cap at +18 dB
+	return linear_to_db(gain)
+
 func stop() -> void:
 	_kill_tts_process()
 	_is_tts_playing = false
@@ -580,7 +608,7 @@ func play(stream: AudioStream) -> void:
 		return
 	_kill_tts_process()
 	_is_tts_playing = false
-	$AudioStreamPlayer.volume_db = 0.0
+	$AudioStreamPlayer.volume_db = _normalize_gain_db(stream)
 	$AudioStreamPlayer.stop()
 	$AudioStreamPlayer.stream = stream
 	$AudioStreamPlayer.play()
@@ -591,7 +619,7 @@ func play_blocking(stream: AudioStream) -> void:
 	_locked = true
 	_kill_tts_process()
 	_is_tts_playing = false
-	$AudioStreamPlayer.volume_db = 0.0
+	$AudioStreamPlayer.volume_db = _normalize_gain_db(stream)
 	$AudioStreamPlayer.stop()
 	$AudioStreamPlayer.stream = stream
 	$AudioStreamPlayer.play()

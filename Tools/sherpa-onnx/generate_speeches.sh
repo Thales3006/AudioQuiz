@@ -66,7 +66,9 @@ gen() {
 
 # ── Title / Welcome ────────────────────────────────────────────────────────────
 gen "Bem-vindo ao Áudio Quiz! Pressione Enter para começar." "bem_vindo_titulo"
-gen "Bem-vindo ao Áudio Quiz. Aperte Enter para prosseguir, setas para mudar a seleção. Seleção atual: Iniciar." "bem_vindo_menu"
+gen "Bem-vindo ao Áudio Quiz." "bem_vindo_audio_quiz"
+gen "Use Enter para prosseguir." "use_enter_prosseguir"
+gen "e setas cima e baixo para mudar a seleção." "setas_mudar_selecao"
 gen "Seleção atual: Iniciar" "selecao_atual_iniciar"
 gen "Abrindo menu principal" "abrindo_menu_principal"
 
@@ -97,7 +99,10 @@ gen "Pressione Enter para voltar." "pressione_enter_voltar"
 gen "Seleção atual:" "selecao_atual"
 
 # ── Quiz gameplay ──────────────────────────────────────────────────────────────
-gen "Iniciando quiz. Setas cima e baixo para trocar de alternativa. Enter para responder." "iniciando_quiz"
+gen "Iniciando quiz. Setas cima e baixo para trocar de alternativa." "iniciando_quiz_setas"
+gen "Enter para responder." "enter_responder"
+gen "F para repetir a pergunta." "f_repetir_pergunta"
+gen "Caso a pergunta tenha uma imagem, J para ouvir a sua descrição." "j_descricao_imagem"
 gen "Parabéns! Você acertou!" "parabens_acertou"
 gen "Incorreto. A alternativa correta é:" "incorreto_alternativa_correta"
 gen "Descrição da imagem:" "descricao_da_imagem"

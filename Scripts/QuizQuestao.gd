@@ -107,7 +107,19 @@ func _ready():
 
 	$ConfirmarBotao.visible = false
 	$ConfirmarBotao.focus_mode = Control.FOCUS_NONE
-	ca.say_blocking("Iniciando quiz. Setas cima e baixo para trocar de alternativa. Enter para responder. F para repetir a pergunta. Caso a pergunta tenha uma imagem, J para ouvir a sua descrição.")
+	ca.say_blocking("Iniciando quiz. Setas cima e baixo para trocar de alternativa.")
+	if ca.tts_available:
+		await ca.tts_finished
+	await get_tree().create_timer(0.2).timeout
+	ca.say_blocking("Enter para responder.")
+	if ca.tts_available:
+		await ca.tts_finished
+	await get_tree().create_timer(0.3).timeout
+	ca.say_blocking("F para repetir a pergunta.")
+	if ca.tts_available:
+		await ca.tts_finished
+	await get_tree().create_timer(0.3).timeout
+	ca.say_blocking("Caso a pergunta tenha uma imagem, J para ouvir a sua descrição.")
 	if ca.tts_available:
 		await ca.tts_finished
 
