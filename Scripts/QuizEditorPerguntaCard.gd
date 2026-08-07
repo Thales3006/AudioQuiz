@@ -8,7 +8,9 @@ const AlternativaRowScene = preload("res://Scenes/QuizEditorAlternativaRow.tscn"
 var _pergunta: Pergunta = null
 var _enunciado_error: Label = null
 var _alternativas_error: Label = null
-var _descricao_edit: LineEdit = null
+var _descricao_edit: TextEdit = null
+var _descricao_popup: PopupPanel = null
+var _descricao_preview_label: Label = null
 var _descricao_audio_slot: PanelContainer = null
 var _descricao_play_btn: Button = null
 var _descricao_clear_btn: Button = null
@@ -258,6 +260,7 @@ func _update_media_labels() -> void:
 		else:
 			_apply_descricao_ui("texto")
 			_descricao_edit.text = _pergunta.imagemDescricaoTexto
+			_update_descricao_preview()
 		_check_descricao_state()
 
 func _add_alternativa_row(texto: String = "", correta: bool = false, audio: AudioStream = null) -> void:
@@ -273,8 +276,6 @@ func _add_alternativa_row(texto: String = "", correta: bool = false, audio: Audi
 
 func collect_data() -> Pergunta:
 	_pergunta.enunciadoTexto = %EnunciadoEdit.text.strip_edges()
-	if _descricao_edit != null:
-		_pergunta.imagemDescricaoTexto = _descricao_edit.text.strip_edges()
 	_pergunta.alternativasTexto.clear()
 	_pergunta.alternativasCorretas.clear()
 	_pergunta.alternativasAudios.clear()
@@ -322,7 +323,7 @@ func _check_descricao_state() -> void:
 	if _pergunta.enunciadoImagem == null:
 		_descricao_error.visible = false
 		return
-	var text_filled := _descricao_edit != null and not _descricao_edit.text.strip_edges().is_empty()
+	var text_filled := not _pergunta.imagemDescricaoTexto.strip_edges().is_empty()
 	var audio_filled := _pergunta.imagemDescricaoAudio != null
 	_descricao_error.visible = not (text_filled or audio_filled)
 
@@ -355,7 +356,7 @@ func validate(numero: int) -> Array[String]:
 		else:
 			_alternativas_error.visible = false
 	if _pergunta.enunciadoImagem != null:
-		var text_filled := _descricao_edit != null and not _descricao_edit.text.strip_edges().is_empty()
+		var text_filled := not _pergunta.imagemDescricaoTexto.strip_edges().is_empty()
 		var audio_filled := _pergunta.imagemDescricaoAudio != null
 		if not (text_filled or audio_filled):
 			errors.append("%s: imagem sem descrição (adicione texto ou áudio de descrição)" % prefix)
@@ -421,21 +422,22 @@ func _build_descricao_section() -> void:
 	toggle_hbox.add_theme_constant_override("separation", 4)
 	_descricao_modo_texto_btn = _make_toggle_btn("Texto")
 	_descricao_modo_audio_btn = _make_toggle_btn("Áudio")
-	_descricao_modo_texto_btn.pressed.connect(func(): _set_descricao_mode("texto"))
+	_descricao_modo_texto_btn.pressed.connect(func():
+		_set_descricao_mode("texto")
+		_open_descricao_popup()
+	)
 	_descricao_modo_audio_btn.pressed.connect(func(): _set_descricao_mode("audio"))
 	toggle_hbox.add_child(_descricao_modo_texto_btn)
 	toggle_hbox.add_child(_descricao_modo_audio_btn)
 	vbox.add_child(toggle_hbox)
 
-	_descricao_edit = LineEdit.new()
-	_descricao_edit.placeholder_text = "Texto da descrição"
-	_descricao_edit.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_descricao_edit.add_theme_stylebox_override("normal", _s_field)
-	_descricao_edit.add_theme_stylebox_override("focus", _s_field)
-	_descricao_edit.add_theme_color_override("font_color", Color.WHITE)
-	_descricao_edit.add_theme_color_override("font_placeholder_color", Color(0.75, 0.75, 0.75, 0.7))
-	_descricao_edit.text_changed.connect(func(_t): _check_descricao_state())
-	vbox.add_child(_descricao_edit)
+	_descricao_preview_label = Label.new()
+	_descricao_preview_label.text = "Nenhum texto adicionado"
+	_descricao_preview_label.add_theme_color_override("font_color", Color(0.75, 0.75, 0.75, 0.7))
+	_descricao_preview_label.add_theme_font_size_override("font_size", 11)
+	_descricao_preview_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_descricao_preview_label.custom_minimum_size = Vector2(0, 28)
+	vbox.add_child(_descricao_preview_label)
 
 	_descricao_audio_slot = PanelContainer.new()
 	_descricao_audio_slot.add_theme_stylebox_override("panel", _s_slot_empty)
@@ -478,6 +480,7 @@ func _build_descricao_section() -> void:
 	vbox.add_child(_descricao_error)
 	$CardVBox/ContentHBox/ImageCard/ImageCardVBox.add_child(vbox)
 	_apply_descricao_ui("texto")
+	_build_descricao_popup()
 
 func _make_toggle_btn(label: String) -> Button:
 	var btn := Button.new()
@@ -486,7 +489,8 @@ func _make_toggle_btn(label: String) -> Button:
 
 func _apply_descricao_ui(mode: String) -> void:
 	var texto_active := mode == "texto"
-	_descricao_edit.visible = texto_active
+	if _descricao_preview_label != null:
+		_descricao_preview_label.visible = texto_active
 	_descricao_audio_slot.visible = not texto_active
 	var active_btn := _descricao_modo_texto_btn if texto_active else _descricao_modo_audio_btn
 	var inactive_btn := _descricao_modo_audio_btn if texto_active else _descricao_modo_texto_btn
@@ -527,7 +531,9 @@ func _set_descricao_mode(mode: String) -> void:
 		_descricao_clear_btn.visible = false
 	else:
 		_pergunta.imagemDescricaoTexto = ""
-		_descricao_edit.text = ""
+		if _descricao_edit != null:
+			_descricao_edit.text = ""
+		_update_descricao_preview()
 	_check_descricao_state()
 
 func _on_descricao_audio_pressed() -> void:
@@ -550,3 +556,102 @@ func _on_descricao_clear_pressed() -> void:
 	_descricao_play_btn.visible = false
 	_descricao_clear_btn.visible = false
 	_check_descricao_state()
+
+func _build_descricao_popup() -> void:
+	_descricao_popup = PopupPanel.new()
+	_descricao_popup.min_size = Vector2(440, 300)
+
+	var popup_style := StyleBoxFlat.new()
+	popup_style.bg_color = Color(0.15, 0.05, 0.28, 0.97)
+	popup_style.border_width_left = 2
+	popup_style.border_width_top = 2
+	popup_style.border_width_right = 2
+	popup_style.border_width_bottom = 2
+	popup_style.border_color = Color(0.97, 0.75, 0.1, 1)
+	popup_style.corner_radius_top_left = 10
+	popup_style.corner_radius_top_right = 10
+	popup_style.corner_radius_bottom_right = 10
+	popup_style.corner_radius_bottom_left = 10
+	_descricao_popup.add_theme_stylebox_override("panel", popup_style)
+
+	var margin := MarginContainer.new()
+	margin.add_theme_constant_override("margin_left", 16)
+	margin.add_theme_constant_override("margin_right", 16)
+	margin.add_theme_constant_override("margin_top", 16)
+	margin.add_theme_constant_override("margin_bottom", 16)
+
+	var vbox := VBoxContainer.new()
+	vbox.add_theme_constant_override("separation", 10)
+
+	var title := Label.new()
+	title.text = "Descrição da imagem (texto)"
+	title.add_theme_color_override("font_color", Color(0.97, 0.78, 0.12, 1))
+	title.add_theme_font_size_override("font_size", 14)
+	vbox.add_child(title)
+
+	_descricao_edit = TextEdit.new()
+	_descricao_edit.placeholder_text = "Digite a descrição da imagem..."
+	_descricao_edit.custom_minimum_size = Vector2(0, 160)
+	_descricao_edit.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_descricao_edit.wrap_mode = TextEdit.LINE_WRAPPING_BOUNDARY
+	_descricao_edit.add_theme_stylebox_override("normal", _s_field)
+	_descricao_edit.add_theme_stylebox_override("focus", _s_field)
+	_descricao_edit.add_theme_color_override("font_color", Color.WHITE)
+	_descricao_edit.add_theme_color_override("font_placeholder_color", Color(0.75, 0.75, 0.75, 0.7))
+	vbox.add_child(_descricao_edit)
+
+	var btn_hbox := HBoxContainer.new()
+	btn_hbox.add_theme_constant_override("separation", 8)
+	var spacer := Control.new()
+	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	btn_hbox.add_child(spacer)
+
+	var cancel_btn := Button.new()
+	cancel_btn.text = "Cancelar"
+	cancel_btn.add_theme_stylebox_override("normal", _make_toggle_stylebox(Color(0.30, 0.14, 0.50, 0.9)))
+	cancel_btn.add_theme_stylebox_override("hover", _make_toggle_stylebox(Color(0.40, 0.20, 0.62, 0.9)))
+	cancel_btn.add_theme_color_override("font_color", Color(0.85, 0.75, 1.0, 1))
+	cancel_btn.pressed.connect(_on_descricao_popup_cancel)
+	btn_hbox.add_child(cancel_btn)
+
+	var confirm_btn := Button.new()
+	confirm_btn.text = "Confirmar"
+	confirm_btn.add_theme_stylebox_override("normal", _make_toggle_stylebox(Color(0.97, 0.78, 0.12, 1)))
+	confirm_btn.add_theme_stylebox_override("hover", _make_toggle_stylebox(Color(0.82, 0.62, 0.04, 1)))
+	confirm_btn.add_theme_color_override("font_color", Color(0.18, 0.06, 0.30, 1))
+	confirm_btn.pressed.connect(_on_descricao_popup_confirm)
+	btn_hbox.add_child(confirm_btn)
+
+	vbox.add_child(btn_hbox)
+	margin.add_child(vbox)
+	_descricao_popup.add_child(margin)
+	get_tree().root.add_child(_descricao_popup)
+	tree_exiting.connect(func():
+		if is_instance_valid(_descricao_popup):
+			_descricao_popup.queue_free()
+	)
+
+func _open_descricao_popup() -> void:
+	_descricao_edit.text = _pergunta.imagemDescricaoTexto
+	_descricao_popup.popup_centered()
+
+func _on_descricao_popup_cancel() -> void:
+	_descricao_popup.hide()
+
+func _on_descricao_popup_confirm() -> void:
+	_pergunta.imagemDescricaoTexto = _descricao_edit.text.strip_edges()
+	_update_descricao_preview()
+	_check_descricao_state()
+	_descricao_popup.hide()
+
+func _update_descricao_preview() -> void:
+	if _descricao_preview_label == null:
+		return
+	var text := _pergunta.imagemDescricaoTexto
+	if text.strip_edges().is_empty():
+		_descricao_preview_label.text = "Nenhum texto adicionado"
+		_descricao_preview_label.add_theme_color_override("font_color", Color(0.75, 0.75, 0.75, 0.7))
+	else:
+		var preview := text if text.length() <= 50 else text.substr(0, 50) + "..."
+		_descricao_preview_label.text = preview
+		_descricao_preview_label.add_theme_color_override("font_color", Color.WHITE)
