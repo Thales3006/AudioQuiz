@@ -1,22 +1,76 @@
 [gd_resource type="Resource" script_class="Quiz" format=3]
 
 [ext_resource type="Script" path="res://Scripts/ResourcesScripts/Quiz.gd" id="1"]
-[ext_resource type="Texture2D" path="res://Assets/User/Imagens/quiz-2432440_1280.png" id="2"]
-[ext_resource type="Script" path="res://Scripts/ResourcesScripts/Pergunta.gd" id="2_43rsn"]
-[ext_resource type="Resource" path="res://Resources/Perguntas/qual_desses_animais_é_um_mamifero.tres" id="2_ik54q"]
-[ext_resource type="Resource" path="res://Resources/Perguntas/qual_é_a_primeira_letra_do_alfabeto.tres" id="3_6x7sc"]
-[ext_resource type="Resource" path="res://Resources/Perguntas/esfinge.tres" id="4_b58iy"]
-[ext_resource type="Resource" path="res://Resources/Perguntas/escolha_uma_das_opções_que_não_iniclua_uma_planta.tres" id="5_4rggd"]
-[ext_resource type="AudioStream" path="res://Assets/User/Sons/EfeitosSonoros/OK message-incoming-132126 V3 -10dB.mp3" id="7_jl2cc"]
-[ext_resource type="AudioStream" path="res://Assets/User/Sons/EfeitosSonoros/OK error-2-126514 V2 -12dB.mp3" id="8_oikf5"]
-[ext_resource type="AudioStream" path="res://Assets/User/Sons/Leitura/Quiz_teste.mp3" id="9_w1rul"]
+[ext_resource type="Script" path="res://Scripts/ResourcesScripts/Pergunta.gd" id="2"]
+[ext_resource type="Texture2D" path="res://Assets/User/Imagens/quiz-2432440_1280.png" id="3"]
+[ext_resource type="AudioStream" path="res://Assets/User/Sons/EfeitosSonoros/OK message-incoming-132126 V3 -10dB.mp3" id="4"]
+[ext_resource type="AudioStream" path="res://Assets/User/Sons/EfeitosSonoros/OK error-2-126514 V2 -12dB.mp3" id="5"]
+[ext_resource type="AudioStream" path="res://Assets/User/Sons/Leitura/Quiz_teste.mp3" id="6"]
+[ext_resource type="AudioStream" uid="uid://ura6ognq87py" path="res://Assets/User/Sons/Leitura/Qual_é_mamífero MP3 +3dB.mp3" id="7"]
+[ext_resource type="Texture2D" uid="uid://thwkg5wgb6w6" path="res://Assets/User/Imagens/animals-2915390_1280.jpg" id="8"]
+[ext_resource type="AudioStream" uid="uid://bm8vb3b2s8xys" path="res://Assets/User/Sons/Leitura/Cobra MP3 +8dB.mp3" id="9"]
+[ext_resource type="AudioStream" uid="uid://brxkjtrkswmi" path="res://Assets/User/Sons/Leitura/Sapo MP3 +2dB.mp3" id="10"]
+[ext_resource type="AudioStream" uid="uid://chscq2mnsue3x" path="res://Assets/User/Sons/Leitura/Cachorro MP3 +8dB.mp3" id="11"]
+[ext_resource type="AudioStream" uid="uid://c30d0knmos5tr" path="res://Assets/User/Sons/Leitura/Escorpião MP3 +6dB.mp3" id="12"]
+[ext_resource type="AudioStream" uid="uid://dki71rleqxtgm" path="res://Assets/User/Sons/Leitura/Qual_é_a_primeira_letra_do_alfabeto MP3 +5dB.mp3" id="13"]
+[ext_resource type="Texture2D" uid="uid://bl1km1sqmr2vn" path="res://Assets/User/Imagens/letter-n-sand-stick-beach-preview.jpg" id="14"]
+[ext_resource type="AudioStream" uid="uid://ddqql0ym2vd56" path="res://Assets/User/Sons/Leitura/A MP3 +8dB.mp3" id="15"]
+[ext_resource type="AudioStream" uid="uid://cwrk0eh4jpdqo" path="res://Assets/User/Sons/Leitura/B MP3 +8dB.mp3" id="16"]
+[ext_resource type="AudioStream" uid="uid://gohm11y82bb8" path="res://Assets/User/Sons/Leitura/C MP3 +8dB.mp3" id="17"]
+[ext_resource type="AudioStream" uid="uid://c7e204lsvy1ds" path="res://Assets/User/Sons/Leitura/Esfinge MP3 +4dB.mp3" id="18"]
+[ext_resource type="Texture2D" uid="uid://cpnvbk1i0gf8t" path="res://Assets/User/Imagens/Sphinx_with_the_third_pyramid.jpg" id="19"]
+[ext_resource type="AudioStream" uid="uid://by55o05o3ip54" path="res://Assets/User/Sons/Leitura/Ser_humano MP3 +1dB.mp3" id="20"]
+[ext_resource type="AudioStream" uid="uid://s3tj54ufo08h" path="res://Assets/User/Sons/Leitura/Cadeira MP3 +8dB.mp3" id="21"]
+[ext_resource type="AudioStream" uid="uid://wk6awx0hihsl" path="res://Assets/User/Sons/Leitura/Escolha_opção_planta MP3 +6dB.mp3" id="22"]
+[ext_resource type="AudioStream" uid="uid://nrrquf8xt4vk" path="res://Assets/User/Sons/Leitura/Cogumelo MP3 +9dB.mp3" id="23"]
+[ext_resource type="AudioStream" uid="uid://puq04brnm4m6" path="res://Assets/User/Sons/Leitura/Pinheiro MP3 +4dB.mp3" id="24"]
+[ext_resource type="AudioStream" uid="uid://263wqbe5qvhw" path="res://Assets/User/Sons/Leitura/Margarida MP3 +5dB.mp3" id="25"]
+[ext_resource type="AudioStream" uid="uid://bnyytrsn1ygyn" path="res://Assets/User/Sons/Leitura/Levedura MP3 +4dB.mp3" id="26"]
+
+[sub_resource type="Resource" id="P_1"]
+script = ExtResource("2")
+enunciadoTexto = "Qual desses animais é um mamífero?"
+enunciadoAudio = ExtResource("7")
+enunciadoImagem = ExtResource("8")
+imagemDescricaoTexto = "Três Suricatos de costas"
+alternativasTexto = Array[String](["Cobra", "Sapo", "Cachorro", "Escorpião"])
+alternativasCorretas = Array[bool]([false, false, true, false])
+alternativasAudios = Array[AudioStream]([ExtResource("9"), ExtResource("10"), ExtResource("11"), ExtResource("12")])
+
+[sub_resource type="Resource" id="P_2"]
+script = ExtResource("2")
+enunciadoTexto = "Qual é a primeira letra do alfabeto?"
+enunciadoAudio = ExtResource("13")
+enunciadoImagem = ExtResource("14")
+imagemDescricaoTexto = "Letra \"N\" escrita na areia"
+alternativasTexto = Array[String](["A", "B", "C"])
+alternativasCorretas = Array[bool]([true, false, false])
+alternativasAudios = Array[AudioStream]([ExtResource("15"), ExtResource("16"), ExtResource("17")])
+
+[sub_resource type="Resource" id="P_3"]
+script = ExtResource("2")
+enunciadoTexto = "Qual animal tem quatro patas pela manhã, duas pela tarde e à noite, três patas?"
+enunciadoAudio = ExtResource("18")
+enunciadoImagem = ExtResource("19")
+imagemDescricaoTexto = "Esfinge do egito"
+alternativasTexto = Array[String](["Ser humano", "Cadeira"])
+alternativasCorretas = Array[bool]([true, false])
+alternativasAudios = Array[AudioStream]([ExtResource("20"), ExtResource("21")])
+
+[sub_resource type="Resource" id="P_4"]
+script = ExtResource("2")
+enunciadoTexto = "Escolha uma das opções que não contenha uma planta:"
+enunciadoAudio = ExtResource("22")
+alternativasTexto = Array[String](["Cogumelo", "Pinheiro", "Margarida", "Levedura"])
+alternativasCorretas = Array[bool]([true, false, false, true])
+alternativasAudios = Array[AudioStream]([ExtResource("23"), ExtResource("24"), ExtResource("25"), ExtResource("26")])
 
 [resource]
 script = ExtResource("1")
 tituloTexto = "Quiz Teste"
-tituloAudio = ExtResource("9_w1rul")
+tituloAudio = ExtResource("6")
 tagsTexto = PackedStringArray("animais", "natureza", "ciências")
-capaImagem = ExtResource("2")
-somCorreto = ExtResource("7_jl2cc")
-somErrado = ExtResource("8_oikf5")
-perguntasArray = Array[ExtResource("2_43rsn")]([ExtResource("2_ik54q"), ExtResource("3_6x7sc"), ExtResource("4_b58iy"), ExtResource("5_4rggd")])
+capaImagem = ExtResource("3")
+somCorreto = ExtResource("4")
+somErrado = ExtResource("5")
+perguntasArray = Array[ExtResource("2")]([SubResource("P_1"), SubResource("P_2"), SubResource("P_3"), SubResource("P_4")])

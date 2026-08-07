@@ -73,16 +73,18 @@ func updateNovaAlternativaAudio(text):
 	print_debug("\n" + text + "\n")
 	
 func saveQuestion():
-	var path = "user://Resources/Perguntas/" + PerguntaNova.enunciadoTexto.replace(" ","_") + ".tres"
-	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path("user://Resources/Perguntas"))
-	ResourceSaver.save(PerguntaNova, path)
-	QuizNovo.perguntasArray.append(ResourceLoader.load(path))
+	PerguntaNova.resource_path = ""
+	QuizNovo.perguntasArray.append(PerguntaNova)
 
 func saveQuiz(quiz: Quiz, path: String) -> void:
+	for p in quiz.perguntasArray:
+		p.resource_path = ""
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path("user://Resources/Quizes"))
 	ResourceSaver.save(quiz, path)
 
 func saveNewQuiz():
+	for p in QuizNovo.perguntasArray:
+		p.resource_path = ""
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path("user://Resources/Quizes"))
 	ResourceSaver.save(QuizNovo, "user://Resources/Quizes/" + QuizNovo.tituloTexto.replace(" ","_") + ".tres")
 
