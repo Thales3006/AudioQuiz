@@ -11,6 +11,9 @@
 [ext_resource type="Texture2D" uid="uid://de1hphav67jg7" path="res://Assets/Elementos/1_0000_Group-6-copy.png" id="8"]
 [ext_resource type="FontFile" uid="uid://cq7u10ccvx11r" path="res://Assets/Fonte/LuckiestGuy-Regular.ttf" id="9"]
 [ext_resource type="Script" uid="uid://c1l3txhhuo1w0" path="res://Scripts/MainMenu.gd" id="10_menu"]
+[ext_resource type="Texture2D" uid="uid://bf7bvhbn1mxyf" path="res://Assets/Elementos/utfpr.png" id="12_8e205"]
+[ext_resource type="Texture2D" uid="uid://lxnamr344gh5" path="res://Assets/Elementos/d.png" id="13_7467j"]
+[ext_resource type="Texture2D" uid="uid://b6nemlst0qrb3" path="res://Assets/Elementos/lesic.png" id="14_2x1g0"]
 
 [sub_resource type="GDScript" id="2"]
 script/source = "extends TextureButton
@@ -414,6 +417,35 @@ text = "AUDIO
 "
 horizontal_alignment = 1
 metadata/_edit_use_anchors_ = true
+
+[node name="TextureRect" type="TextureRect" parent="." index="7" unique_id=576581092]
+layout_mode = 0
+offset_left = 9.0
+offset_right = 332.0
+offset_bottom = 103.0
+texture = ExtResource("12_8e205")
+expand_mode = 1
+stretch_mode = 4
+
+[node name="TextureRect3" type="TextureRect" parent="." index="8" unique_id=717500715]
+layout_mode = 0
+offset_left = 275.0
+offset_top = -6.0
+offset_right = 599.0
+offset_bottom = 115.0
+texture = ExtResource("13_7467j")
+expand_mode = 1
+stretch_mode = 4
+
+[node name="TextureRect2" type="TextureRect" parent="." index="9" unique_id=84883718]
+layout_mode = 0
+offset_left = 410.0
+offset_top = -2.0
+offset_right = 748.0
+offset_bottom = 105.0
+texture = ExtResource("14_2x1g0")
+expand_mode = 1
+stretch_mode = 4
 
 [connection signal="button_down" from="MarginContainer/VBoxContainer/Iniciar" to="MarginContainer/VBoxContainer/Iniciar" method="_on_Iniciar_button_down"]
 [connection signal="button_up" from="MarginContainer/VBoxContainer/Iniciar" to="MarginContainer/VBoxContainer/Iniciar" method="_on_Iniciar_button_up"]

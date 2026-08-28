@@ -1,11 +1,8 @@
-[gd_scene load_steps=7 format=3 uid="uid://wdtyirfu1p84"]
+[gd_scene format=3 uid="uid://wdtyirfu1p84"]
 
 [ext_resource type="PackedScene" uid="uid://dbii1g5napm1a" path="res://Scenes/MenuBase.tscn" id="1_d358j"]
 [ext_resource type="FontFile" uid="uid://cq7u10ccvx11r" path="res://Assets/Fonte/LuckiestGuy-Regular.ttf" id="2_1131w"]
-[ext_resource type="Script" path="res://Scripts/SobreLabel.gd" id="3_ngjwe"]
-
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_5fxjg"]
-load_path = "res://.godot/imported/Group 15.png-e66dc38af062747a202b3e2e02af5469.ctex"
+[ext_resource type="Script" uid="uid://b4fe64k5bbomx" path="res://Scripts/SobreLabel.gd" id="3_ngjwe"]
 
 [sub_resource type="GDScript" id="GDScript_root"]
 script/source = "extends Control
@@ -16,13 +13,16 @@ func _ready():
 
 func _announce():
 	var ca = get_tree().get_root().get_child(0).get_node(\"ControladorAudio\")
-	ca.say($SobreLabel.get_parsed_text())
+	ca.say(\"sobre_texto_conteudo\")
 	if ca.tts_available:
 		await ca.tts_finished
 	if not is_instance_valid(self):
 		return
 	ca.say(\"Pressione Enter para voltar.\")
 "
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_5fxjg"]
+load_path = "res://.godot/imported/Group 15.png-e66dc38af062747a202b3e2e02af5469.ctex"
 
 [sub_resource type="GDScript" id="GDScript_iyrwj"]
 script/source = "extends TextureButton
@@ -62,10 +62,10 @@ func _on_Voltar_focus_exited():
 	self.modulate = Color(1, 1, 1)
 "
 
-[node name="Sobre" instance=ExtResource("1_d358j")]
+[node name="Sobre" unique_id=1550187597 instance=ExtResource("1_d358j")]
 script = SubResource("GDScript_root")
 
-[node name="SobreLabel" type="RichTextLabel" parent="." index="1"]
+[node name="SobreLabel" type="RichTextLabel" parent="." index="1" unique_id=297725842]
 layout_mode = 1
 anchors_preset = -1
 anchor_top = 0.0597222
@@ -73,21 +73,21 @@ anchor_right = 1.0
 anchor_bottom = 0.801389
 grow_horizontal = 2
 theme_override_fonts/normal_font = ExtResource("2_1131w")
-theme_override_font_sizes/normal_font_size = 42
+theme_override_font_sizes/normal_font_size = 38
 bbcode_enabled = true
 text = "[center]
-jogo apresentado como parte do trabalho de conclusão de curso \"AUDIOQUIZ: UM JOGO SÉRIO PARA PESSOAS COM DEFICIÊNCIA VISUAL\", feito pelo aluno bruno dos santos koga, sob a orientação da Profa. Dra. Simone Nasser Matos.
+jogo apresentado como parte do trabalho de conclusão de curso \"AUDIOQUIZ: UM JOGO SÉRIO PARA PESSOAS COM DEFICIÊNCIA VISUAL\", feito pelo aluno bruno dos santos koga e Refinado por Thales Janisch Santos, sob a orientação da Profa. Dra. Simone Nasser Matos.
 
-Programação: Bruno dos santos Koga.
+Programação: Bruno dos santos Koga e Thales Janisch Santos.
 
-design das interfaces gráficas: Bruno dos santos koga, Rafael de Andrade.
+design das interfaces gráficas: Bruno dos santos koga, Rafael de Andrade e Thales Janisch Santos.
 
 software e ferramentas utilizadas: Photoshop, godot 4.0.
 [/center]"
 script = ExtResource("3_ngjwe")
 metadata/_edit_use_anchors_ = true
 
-[node name="Voltar" type="TextureButton" parent="." index="2"]
+[node name="Voltar" type="TextureButton" parent="." index="2" unique_id=2009389392]
 layout_mode = 1
 anchors_preset = -1
 anchor_top = 0.81

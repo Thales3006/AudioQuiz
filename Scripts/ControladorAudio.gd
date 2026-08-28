@@ -85,6 +85,7 @@ const _SPEECH_FILES: Dictionary = {
 	"Abrindo seleção de arquivo": "abrindo_selecao_arquivo",
 	"Escolher áudio do título": "escolher_audio_titulo",
 	"Campo: título do quiz": "campo_titulo_quiz",
+	"sobre_texto_conteudo": "sobre_conteudo",
 }
 
 signal tts_finished

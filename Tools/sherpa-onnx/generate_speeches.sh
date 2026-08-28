@@ -132,6 +132,9 @@ gen "5" "num_5"
 # ── Score screen ───────────────────────────────────────────────────────────────
 gen "Seleção atual: Voltar" "selecao_atual_voltar"
 
+# ── Sobre (About) screen ───────────────────────────────────────────────────────
+gen $'jogo apresentado como parte do trabalho de conclusão de curso "AUDIOQUIZ: UM JOGO SÉRIO PARA PESSOAS COM DEFICIÊNCIA VISUAL", feito pelo aluno bruno dos santos koga e Refinado por Thales Janisch Santos, sob a orientação da Profa. Dra. Simone Nasser Matos.\n\nProgramação: Bruno dos santos Koga e Thales Janisch Santos.\n\ndesign das interfaces gráficas: Bruno dos santos koga, Rafael de Andrade e Thales Janisch Santos.\n\nsoftware e ferramentas utilizadas: Photoshop, godot 4.0.' "sobre_conteudo"
+
 # ── Quiz editor ────────────────────────────────────────────────────────────────
 gen "Abrindo seleção de arquivo" "abrindo_selecao_arquivo"
 gen "Escolher áudio do título" "escolher_audio_titulo"
