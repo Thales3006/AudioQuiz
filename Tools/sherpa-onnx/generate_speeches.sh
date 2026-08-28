@@ -31,6 +31,9 @@ normalize() {
     local t="$1"
     t="${t/Quiz/Qüiz}"
     t="${t/quiz/qüiz}"
+    # Force /vow/ for "voltar"; espeak-ng renders it as /vot/ (votar) without the phonetic hint
+    t="${t/Voltar/Voutar}"
+    t="${t/voltar/voutar}"
     # Single isolated words need "a, " prefix + ", pá" suffix for VITS attention warmup.
     # Must match _normalize_tts() in ControladorAudio.gd exactly (commas matter for prosody).
     # Suffix ", pá" uses bilabial /p/ (~25 ms closure) instead of alveolar /t/ (~5 ms) so

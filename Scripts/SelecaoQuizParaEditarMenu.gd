@@ -28,9 +28,16 @@ func loadResources(dir_path: String) -> void:
 		file_name = dir.get_next()
 
 func _ready() -> void:
-	get_tree().get_root().get_child(0).get_node("ControladorAudio").stop()
+	var ca = get_tree().get_root().get_child(0).get_node("ControladorAudio")
+	ca.stop()
+	ca.show_loading()
+	call_deferred("_load_and_init")
+
+func _load_and_init() -> void:
 	loadResources(pasta)
 	loadResources("user://Resources/Quizes/")
+	var ca = get_tree().get_root().get_child(0).get_node("ControladorAudio")
+	ca.hide_loading()
 	if $TextureRect/ScrollContainer/GridContainer.get_child_count() == 0:
 		$Voltar.grab_focus()
 	else:

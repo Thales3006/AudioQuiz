@@ -24,6 +24,7 @@ func _ready() -> void:
 		_quiz = Quiz.new()
 	_apply_styles()
 	_populate_quiz_info()
+	get_tree().get_root().get_child(0).get_node("ControladorAudio").show_loading()
 	call_deferred("_populate_perguntas")
 	_titulo_error = Label.new()
 	_titulo_error.text = "título não pode estar vazio"
@@ -217,6 +218,7 @@ func _populate_perguntas() -> void:
 	for p in _quiz.perguntasArray:
 		_add_pergunta_card(p, false)
 	_update_pergunta_numbers()
+	get_tree().get_root().get_child(0).get_node("ControladorAudio").hide_loading()
 
 func _add_pergunta_card(pergunta: Pergunta = null, update_numbers: bool = true) -> void:
 	if pergunta == null:
