@@ -78,6 +78,8 @@ func _ready():
 	_descricao_player = AudioStreamPlayer.new()
 	_descricao_player.name = "DescricaoAudioPlayer"
 	add_child(_descricao_player)
+	for btn in $AlternativasContainer.get_children():
+		btn.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var ca = _ca()
 	_scene_token = ca.begin_scene()
 	var cq = get_tree().get_root().get_child(0).get_node("ControladorQuiz")
@@ -108,20 +110,16 @@ func _ready():
 	$ConfirmarBotao.visible = false
 	$ConfirmarBotao.focus_mode = Control.FOCUS_NONE
 	ca.say_blocking("Iniciando quiz. Setas cima e baixo para trocar de alternativa.")
-	if ca.tts_available:
-		await ca.tts_finished
+	await ca.tts_finished
 	await get_tree().create_timer(0.2).timeout
 	ca.say_blocking("Enter para responder.")
-	if ca.tts_available:
-		await ca.tts_finished
+	await ca.tts_finished
 	await get_tree().create_timer(0.3).timeout
 	ca.say_blocking("F para repetir a pergunta.")
-	if ca.tts_available:
-		await ca.tts_finished
+	await ca.tts_finished
 	await get_tree().create_timer(0.3).timeout
 	ca.say_blocking("Caso a pergunta tenha uma imagem, J para ouvir a sua descrição.")
-	if ca.tts_available:
-		await ca.tts_finished
+	await ca.tts_finished
 
 	overlay.queue_free()
 	loadQuestion(perguntasArray[0])
@@ -255,6 +253,9 @@ func _play_image_description() -> void:
 
 
 func _input(event: InputEvent) -> void:
+	if perguntaAtual == null:
+		get_viewport().set_input_as_handled()
+		return
 	if event is InputEventKey and not event.echo and event.pressed:
 		if event.keycode == KEY_F:
 			get_viewport().set_input_as_handled()

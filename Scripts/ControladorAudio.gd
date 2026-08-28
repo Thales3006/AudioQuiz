@@ -74,6 +74,7 @@ const _SPEECH_FILES: Dictionary = {
 	"3": "num_3",
 	"4": "num_4",
 	"5": "num_5",
+	"Seleção atual: Voltar": "selecao_atual_voltar",
 	"Abrindo seleção de arquivo": "abrindo_selecao_arquivo",
 	"Escolher áudio do título": "escolher_audio_titulo",
 	"Campo: título do quiz": "campo_titulo_quiz",
@@ -310,8 +311,11 @@ func _normalize_tts(text: String) -> String:
 	# Single isolated words suffer VITS attention dropout (first phoneme dropped/wrong).
 	# Prepending "a " as one sentence gives the attention warmup context before the real word.
 	# Multi-word phrases already have internal context; they must NOT get the prefix.
+	# Suffix ", pá" uses bilabial /p/ whose stop closure (~25 ms) is reliably detected by
+	# _trim_context_suffix; the old suffix ", tá" had a ~5 ms alveolar closure that the
+	# 10 ms RMS window averaged away, causing vowel-final words to sound like "vacata".
 	if " " not in t:
-		t = "a, " + t + ", tá"
+		t = "a, " + t + ", pá"
 	if not t[t.length() - 1] in [".", "!", "?", ",", ";", ":"]:
 		t += "."
 	return t
@@ -332,7 +336,6 @@ func _play_speech(slug: String, phrase: String) -> void:
 	$AudioStreamPlayer.play()
 
 func tts_speak(text: String) -> void:
-	_kill_prewarm()
 	_kill_tts_process()
 	if _is_tts_playing:
 		$AudioStreamPlayer.stop()
@@ -351,6 +354,8 @@ func tts_speak(text: String) -> void:
 		_play_tts_wav(wav_path, trim_prefix)
 		return
 
+	# Só agora o processo sherpa-onnx é necessário — pausa o prewarm para não competir
+	_kill_prewarm()
 	_pending_wav_path = wav_path
 	_pending_trim_prefix = trim_prefix
 	_tts_pid = OS.create_process(_binary, [
@@ -511,10 +516,10 @@ func _trim_context_prefix(data: PackedByteArray, mix_rate: int, bpf: int) -> Pac
 
 	return data
 
-# Removes the " tá" context suffix added by _normalize_tts(). Scans backwards: skips
-# trailing silence, then skips through the "tá" vowel content, and trims at the first
-# near-silent window found — which is the word boundary gap before "tá".
-# Scans last 500 ms so the "tá" vowel peak (~350 ms before end) is always in range.
+# Removes the ", pá" context suffix added by _normalize_tts(). Scans backwards: skips
+# trailing silence, then skips through the "pá" vowel content, and trims at the first
+# near-silent window found — which is the /p/ stop closure before "pá" (~25 ms of silence).
+# Scans last 500 ms so the "pá" vowel peak (~350 ms before end) is always in range.
 func _trim_context_suffix(data: PackedByteArray, mix_rate: int, bpf: int) -> PackedByteArray:
 	var win_bytes := mix_rate / 100 * bpf  # 10 ms window
 	if data.size() < win_bytes * 4:
@@ -566,6 +571,7 @@ func say(text: String) -> void:
 
 func say_blocking(text: String) -> void:
 	if not tts_available and not _SPEECH_FILES.has(text):
+		tts_finished.emit()
 		return
 	_locked = true
 	print("tts (blocking): " + text)

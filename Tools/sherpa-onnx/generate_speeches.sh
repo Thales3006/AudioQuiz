@@ -31,10 +31,12 @@ normalize() {
     local t="$1"
     t="${t/Quiz/Qüiz}"
     t="${t/quiz/qüiz}"
-    # Single isolated words need "a, " prefix + ", tá" suffix for VITS attention warmup.
+    # Single isolated words need "a, " prefix + ", pá" suffix for VITS attention warmup.
     # Must match _normalize_tts() in ControladorAudio.gd exactly (commas matter for prosody).
+    # Suffix ", pá" uses bilabial /p/ (~25 ms closure) instead of alveolar /t/ (~5 ms) so
+    # the suffix trimmer's 10 ms RMS window reliably detects the silence before the suffix.
     if [[ "$t" != *" "* ]]; then
-        t="a, $t, tá"
+        t="a, $t, pá"
     fi
     local last="${t: -1}"
     case "$last" in
@@ -123,6 +125,9 @@ gen "2" "num_2"
 gen "3" "num_3"
 gen "4" "num_4"
 gen "5" "num_5"
+
+# ── Score screen ───────────────────────────────────────────────────────────────
+gen "Seleção atual: Voltar" "selecao_atual_voltar"
 
 # ── Quiz editor ────────────────────────────────────────────────────────────────
 gen "Abrindo seleção de arquivo" "abrindo_selecao_arquivo"
