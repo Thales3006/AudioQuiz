@@ -4,7 +4,11 @@ extends Node
 
 var volume_tts = 100
 var volume_stream = 0
+var speed_step: int = 3
 var tts_available: bool = false
+
+const _SPEED_SCALES: Array[float] = [2.0, 1.5, 1.33, 1.0, 0.75]
+var _config: ConfigFile
 var _scene_token: int = 0
 var _locked: bool = false
 
@@ -94,6 +98,7 @@ func _ready():
 	soundOn = true
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(_CACHE_DIR))
 	_resolve_paths()
+	_load_config()
 	$AudioStreamPlayer.finished.connect(_on_audio_finished)
 	_setup_spinner()
 	print("TTS: ready via sherpa-onnx")
@@ -123,14 +128,41 @@ func _resolve_paths() -> void:
 	else:
 		print("TTS: using binary: " + _binary)
 
+func _load_config() -> void:
+	_config = ConfigFile.new()
+	if _config.load("user://config.cfg") == OK:
+		volume_tts = _config.get_value("audio", "volume_tts", 100)
+		speed_step = clamp(_config.get_value("audio", "speed_step", 3), 1, 5)
+
+func save_config() -> void:
+	if _config == null:
+		_config = ConfigFile.new()
+	_config.set_value("audio", "volume_tts", volume_tts)
+	_config.set_value("audio", "speed_step", speed_step)
+	_config.save("user://config.cfg")
+	_prewarm_static_phrases()
+	_next_prewarm()
+
 func prewarm_all() -> void:
 	if not tts_available:
 		return
+	_prewarm_static_phrases()
 	_prewarm_dir("res://Resources/Quizes/", true)
 	_prewarm_dir("user://Resources/Quizes/", true)
 	_prewarm_dir("res://Resources/Atividades/", false)
 	_prewarm_dir("user://Resources/Atividades/", false)
 	_next_prewarm()
+
+func _prewarm_static_phrases() -> void:
+	if not tts_available:
+		return
+	var to_add: Array[String] = []
+	for phrase in _SPEECH_FILES:
+		var norm := _normalize_tts(phrase)
+		var wav_path = ProjectSettings.globalize_path(_CACHE_DIR + (norm + "@" + str(speed_step)).md5_text() + ".wav")
+		if not FileAccess.file_exists(wav_path) and not phrase in _prewarm_queue and not phrase in to_add:
+			to_add.append(phrase)
+	_prewarm_queue = to_add + _prewarm_queue
 
 func _prewarm_dir(path: String, is_quiz_dir: bool) -> void:
 	var dir := DirAccess.open(path)
@@ -207,7 +239,7 @@ func _enqueue_text(text: String) -> void:
 	if _SPEECH_FILES.has(text) or text in _prewarm_queue:
 		return
 	var norm := _normalize_tts(text)
-	if FileAccess.file_exists(ProjectSettings.globalize_path(_CACHE_DIR + norm.md5_text() + ".wav")):
+	if FileAccess.file_exists(ProjectSettings.globalize_path(_CACHE_DIR + (norm + "@" + str(speed_step)).md5_text() + ".wav")):
 		return
 	_prewarm_queue.append(text)
 
@@ -236,7 +268,7 @@ func prewarm_quiz(quiz: Quiz) -> void:
 
 func _collect_front(text: String, front: Array[String]) -> void:
 	var norm := _normalize_tts(text)
-	if FileAccess.file_exists(ProjectSettings.globalize_path(_CACHE_DIR + norm.md5_text() + ".wav")):
+	if FileAccess.file_exists(ProjectSettings.globalize_path(_CACHE_DIR + (norm + "@" + str(speed_step)).md5_text() + ".wav")):
 		return
 	if text in front:
 		return
@@ -249,7 +281,7 @@ func _next_prewarm() -> void:
 	while not _prewarm_queue.is_empty():
 		var text: String = _prewarm_queue.pop_front()
 		var norm := _normalize_tts(text)
-		var wav_path = ProjectSettings.globalize_path(_CACHE_DIR + norm.md5_text() + ".wav")
+		var wav_path = ProjectSettings.globalize_path(_CACHE_DIR + (norm + "@" + str(speed_step)).md5_text() + ".wav")
 		if FileAccess.file_exists(wav_path):
 			continue
 		_prewarm_path = wav_path
@@ -259,6 +291,7 @@ func _next_prewarm() -> void:
 			"--vits-data-dir=" + _espeak_data_dir,
 			"--vits-noise-scale=0",
 			"--vits-noise-scale-w=0",
+			"--vits-length-scale=" + str(_SPEED_SCALES[speed_step - 1]),
 			"--output-filename=" + wav_path,
 			norm
 		])
@@ -340,6 +373,14 @@ func _normalize_tts(text: String) -> String:
 	return t
 
 func _play_speech(slug: String, phrase: String) -> void:
+	var norm := _normalize_tts(phrase)
+	var trim_prefix := norm.begins_with("a,")
+	var cache_key = (norm + "@" + str(speed_step)).md5_text()
+	var wav_path = ProjectSettings.globalize_path(_CACHE_DIR + cache_key + ".wav")
+	if FileAccess.file_exists(wav_path):
+		_play_tts_wav(wav_path, trim_prefix)
+		return
+	# Not in cache yet — play pre-baked file immediately as fallback
 	var path := "res://speeches/" + slug + ".wav"
 	var trim := " " not in phrase
 	var stream := _load_wav_file(path, trim)
@@ -414,7 +455,7 @@ func tts_speak(text: String) -> void:
 		return
 
 	var norm := _normalize_tts(text)
-	var cache_key = norm.md5_text()
+	var cache_key = (norm + "@" + str(speed_step)).md5_text()
 	var wav_path = ProjectSettings.globalize_path(_CACHE_DIR + cache_key + ".wav")
 
 	var trim_prefix := norm.begins_with("a,")
@@ -432,6 +473,7 @@ func tts_speak(text: String) -> void:
 		"--vits-data-dir=" + _espeak_data_dir,
 		"--vits-noise-scale=0",
 		"--vits-noise-scale-w=0",
+		"--vits-length-scale=" + str(_SPEED_SCALES[speed_step - 1]),
 		"--output-filename=" + wav_path,
 		norm
 	])

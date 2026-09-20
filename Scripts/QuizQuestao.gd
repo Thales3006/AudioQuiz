@@ -34,7 +34,7 @@ func loadQuestion(pergunta:Pergunta):
 	var ca = _ca()
 	if pergunta.enunciadoAudio != null:
 		ca.play(pergunta.enunciadoAudio)
-	else:
+	elif not pergunta.enunciadoTexto.is_empty():
 		ca.say(pergunta.enunciadoTexto)
 	for i in range($AlternativasContainer.get_child_count()):
 		var btn = $AlternativasContainer.get_child(i)
@@ -59,7 +59,7 @@ func _play_after_question_async(pergunta: Pergunta, ca: Node, token: int) -> voi
 	var pid := _playback_id
 	if pergunta.enunciadoAudio != null:
 		await ca.get_node("AudioStreamPlayer").finished
-	else:
+	elif not pergunta.enunciadoTexto.is_empty():
 		await ca.tts_finished
 	if not is_instance_valid(self) or perguntaAtual != pergunta or ca._scene_token != token or _playback_id != pid:
 		_question_playing = false
@@ -155,7 +155,7 @@ func darFeedbackErrado():
 			if i < audios.size() and audios[i] != null:
 				ca.play(audios[i])
 				await ca.get_node("AudioStreamPlayer").finished
-			else:
+			elif not perguntaAtual.alternativasTexto[i].is_empty():
 				ca.say(perguntaAtual.alternativasTexto[i])
 				await ca.tts_finished
 
@@ -200,7 +200,7 @@ func _on_pergunta_label_focus_entered():
 	_playback_id += 1
 	if perguntaAtual.enunciadoAudio != null:
 		ca.play(perguntaAtual.enunciadoAudio)
-	else:
+	elif not perguntaAtual.enunciadoTexto.is_empty():
 		ca.say(perguntaAtual.enunciadoTexto)
 	_play_after_question_async(perguntaAtual, ca, _scene_token)
 
@@ -214,15 +214,15 @@ func playsound(alternativaNmr: int, blocking: bool = false):
 		if alternativaNmr < audios.size() and audios[alternativaNmr] != null:
 			ca.play(audios[alternativaNmr])
 			await ca.get_node("AudioStreamPlayer").finished
-		else:
+		elif not perguntaAtual.alternativasTexto[alternativaNmr].is_empty():
 			ca.say(perguntaAtual.alternativasTexto[alternativaNmr])
 			await ca.tts_finished
 		_alt_playing = false
 	else:
+		ca.stop()
 		if alternativaNmr < audios.size() and audios[alternativaNmr] != null:
 			ca.play(audios[alternativaNmr])
-		else:
-			ca.stop()
+		elif not perguntaAtual.alternativasTexto[alternativaNmr].is_empty():
 			ca.say(perguntaAtual.alternativasTexto[alternativaNmr])
 
 func atualizarAltSelecao(alternativaNmr:int):
@@ -248,7 +248,7 @@ func _play_image_description() -> void:
 	if has_desc_audio:
 		_descricao_player.stream = pergunta.imagemDescricaoAudio
 		_descricao_player.play()
-	else:
+	elif has_desc_text:
 		ca.say(pergunta.imagemDescricaoTexto)
 
 

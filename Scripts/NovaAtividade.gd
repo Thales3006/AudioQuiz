@@ -32,6 +32,7 @@ func _ready():
 	tags_edit.get_parent().add_child(_tags_error)
 	tags_edit.get_parent().move_child(_tags_error, tags_edit.get_index() + 1)
 	tags_edit.focus_exited.connect(_on_tags_focus_exited)
+	$PainelPrincipal/TituloLineEdit.call_deferred("grab_focus")
 
 func _apply_styles() -> void:
 	var lucky := load("res://Assets/Fonte/LuckiestGuy-Regular.ttf") as FontFile

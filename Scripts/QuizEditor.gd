@@ -44,6 +44,7 @@ func _ready() -> void:
 	tags_parent.add_child(_tags_error)
 	tags_parent.move_child(_tags_error, %TagsEdit.get_index() + 1)
 	%TagsEdit.focus_exited.connect(_on_tags_focus_exited)
+	%TopBar.get_node("TopBarHBox/BotaoVoltar").call_deferred("grab_focus")
 
 func _apply_styles() -> void:
 	# TopBar: transparent so the purple background shows through

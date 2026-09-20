@@ -52,9 +52,9 @@ func _load_and_init() -> void:
 	var ca = get_tree().get_root().get_child(0).get_node("ControladorAudio")
 	ca.hide_loading()
 	if $TextureRect/ScrollContainer/GridContainer.get_child_count() == 0:
-		$Voltar.grab_focus()
+		$Voltar.call_deferred("grab_focus")
 	else:
-		$TextureRect/ScrollContainer/GridContainer.get_child(0).get_node("Botao").grab_focus()
+		$TextureRect/ScrollContainer/GridContainer.get_child(0).get_node("Botao").call_deferred("grab_focus")
 	call_deferred("_announce")
 
 func _announce() -> void:

@@ -3,6 +3,7 @@ extends Control
 
 func _ready():
 	get_tree().get_root().get_child(0).get_node("ControladorAudio").begin_scene()
+	call_deferred("_focus_voltar")
 
 func setPontuacao(pontos: int, total: int):
 	$PontuacaoLabel.text = "[center]Sua pontuação:\n\n" + str(pontos) + " de " + str(total) + "[/center]"

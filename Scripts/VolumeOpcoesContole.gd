@@ -13,6 +13,11 @@ var isFocused: bool = false
 
 func _ready():
 	focus_mode = FOCUS_ALL
+	var audio = get_tree().get_root().get_child(0).get_node("ControladorAudio")
+	if volumeType == "voz":
+		currentStep = clamp(audio.volume_tts / 40, 0, stepCount)
+	elif volumeType == "velocidade":
+		currentStep = audio.speed_step
 	updateSteps()
 	if grabFocusOnReady:
 		call_deferred("grab_focus")
@@ -22,7 +27,7 @@ func _notification(what):
 		isFocused = true
 		updateSteps()
 		_setButtonColor(Color(0.160784, 0.878431, 0.235294))
-		var label = "Volume da voz" if volumeType == "voz" else "Volume dos efeitos"
+		var label = "Volume da voz" if volumeType == "voz" else ("Velocidade da voz" if volumeType == "velocidade" else "Volume dos efeitos")
 		get_tree().get_root().get_child(0).get_node("ControladorAudio").say(
 			label + ". Seta esquerda e direita para alterar."
 		)
@@ -62,6 +67,10 @@ func applyVolume():
 	var audio = get_tree().get_root().get_child(0).get_node("ControladorAudio")
 	if volumeType == "voz":
 		audio.volume_tts = currentStep * 40
+		audio.save_config()
+	elif volumeType == "velocidade":
+		audio.speed_step = currentStep
+		audio.save_config()
 	else:
 		if currentStep == 0:
 			AudioServer.set_bus_volume_db(0, -80.0)

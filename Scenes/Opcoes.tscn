@@ -9,7 +9,9 @@
 [ext_resource type="Texture2D" uid="uid://bbx5iwuoy46uw" path="res://Assets/Elementos/3_0003_Group-15-copy.png" id="6"]
 [ext_resource type="Texture2D" uid="uid://mfk14pdgq073" path="res://Assets/Elementos/6_0000_Group-6-copy.png" id="8"]
 [ext_resource type="Texture2D" uid="uid://t0mdogqqknml" path="res://Assets/Elementos/6_0005_Group-6-copy-7.png" id="9"]
+[ext_resource type="PackedScene" uid="uid://b0sijielhgl7g" path="res://Scenes/Text.tscn" id="9_q2fuh"]
 [ext_resource type="Script" uid="uid://cyw1qec4p107n" path="res://Scripts/BotaoMainMenu.gd" id="10"]
+[ext_resource type="FontFile" uid="uid://cq7u10ccvx11r" path="res://Assets/Fonte/LuckiestGuy-Regular.ttf" id="10_y85ve"]
 
 [sub_resource type="GDScript" id="GDScript_opcoes_ctx"]
 script/source = "extends Control
@@ -17,6 +19,42 @@ script/source = "extends Control
 func _ready():
 	get_tree().get_root().get_child(0).get_node(\"ControladorAudio\").begin_scene()
 "
+
+[sub_resource type="FontFile" id="FontFile_s84ma"]
+fallbacks = Array[Font]([ExtResource("10_y85ve")])
+cache/0/variation_coordinates = {}
+cache/0/face_index = 0
+cache/0/embolden = 0.0
+cache/0/transform = Transform2D(1, 0, 0, 1, 0, 0)
+cache/0/spacing_top = 0
+cache/0/spacing_bottom = 0
+cache/0/spacing_space = 0
+cache/0/spacing_glyph = 0
+cache/0/baseline_offset = 0.0
+cache/0/16/0/ascent = 0.0
+cache/0/16/0/descent = 0.0
+cache/0/16/0/underline_position = 0.0
+cache/0/16/0/underline_thickness = 0.0
+cache/0/16/0/scale = 1.0
+cache/0/16/0/kerning_overrides/16/0 = Vector2(0, 0)
+cache/0/16/0/kerning_overrides/140/0 = Vector2(0, 0)
+cache/0/140/0/ascent = 0.0
+cache/0/140/0/descent = 0.0
+cache/0/140/0/underline_position = 0.0
+cache/0/140/0/underline_thickness = 0.0
+cache/0/140/0/scale = 1.0
+cache/0/140/0/kerning_overrides/16/0 = Vector2(0, 0)
+cache/0/140/0/kerning_overrides/140/0 = Vector2(0, 0)
+cache/0/32/0/ascent = 0.0
+cache/0/32/0/descent = 0.0
+cache/0/32/0/underline_position = 0.0
+cache/0/32/0/underline_thickness = 0.0
+cache/0/32/0/scale = 1.0
+cache/0/40/0/ascent = 0.0
+cache/0/40/0/descent = 0.0
+cache/0/40/0/underline_position = 0.0
+cache/0/40/0/underline_thickness = 0.0
+cache/0/40/0/scale = 1.0
 
 [node name="Opcoes" unique_id=118768859 instance=ExtResource("1")]
 script = SubResource("GDScript_opcoes_ctx")
@@ -55,7 +93,7 @@ layout_mode = 2
 custom_minimum_size = Vector2(700, 0)
 layout_mode = 2
 focus_neighbor_top = NodePath("../../../Voltar")
-focus_neighbor_bottom = NodePath("../../../Voltar")
+focus_neighbor_bottom = NodePath("../../../Velvoz/AspectRatioContainer2/VolumeVozBarra")
 texture = ExtResource("4")
 expand_mode = 1
 script = ExtResource("5_iibdo")
@@ -143,7 +181,123 @@ texture_normal = ExtResource("6")
 ignore_texture_size = true
 stretch_mode = 0
 
-[node name="Voltar" type="TextureButton" parent="." index="5" unique_id=1673828798]
+[node name="Velvoz" type="HBoxContainer" parent="." index="5" unique_id=908237390]
+layout_mode = 0
+offset_left = 142.0
+offset_top = 414.0
+offset_right = 1088.0
+offset_bottom = 499.0
+theme_override_constants/separation = 30
+alignment = 1
+
+[node name="AspectRatioContainer" type="AspectRatioContainer" parent="Velvoz" index="0" unique_id=1972198327]
+layout_mode = 2
+
+[node name="Text3" parent="Velvoz/AspectRatioContainer" index="0" unique_id=34083676 instance=ExtResource("9_q2fuh")]
+layout_mode = 2
+theme_override_fonts/font = SubResource("FontFile_s84ma")
+theme_override_font_sizes/font_size = 40
+text = "Velocidade
+da voz"
+horizontal_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="AspectRatioContainer2" type="AspectRatioContainer" parent="Velvoz" index="1" unique_id=1954746791]
+layout_mode = 2
+
+[node name="VolumeVozBarra" type="TextureRect" parent="Velvoz/AspectRatioContainer2" index="0" unique_id=1723490432]
+custom_minimum_size = Vector2(700, 0)
+layout_mode = 2
+focus_neighbor_top = NodePath("../../../HBoxContainer/AspectRatioContainer2/VolumeVozBarra")
+focus_neighbor_bottom = NodePath("../../../Voltar")
+texture = ExtResource("4")
+expand_mode = 1
+script = ExtResource("5_iibdo")
+volumeType = "velocidade"
+buttonMenos = NodePath("../../../velvoz1/Menos")
+buttonMais = NodePath("../../../velvoz2/Mais")
+
+[node name="MarginContainer" type="MarginContainer" parent="Velvoz/AspectRatioContainer2/VolumeVozBarra" index="0" unique_id=489270313]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 5.0
+offset_top = 5.0
+offset_right = -5.0
+offset_bottom = -5.0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Velvoz/AspectRatioContainer2/VolumeVozBarra/MarginContainer" index="0" unique_id=930254990]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="Velvoz/AspectRatioContainer2/VolumeVozBarra/MarginContainer/HBoxContainer" index="0" unique_id=2010103531]
+custom_minimum_size = Vector2(134, 74)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 3
+texture = ExtResource("9")
+expand_mode = 1
+
+[node name="TextureRect2" type="TextureRect" parent="Velvoz/AspectRatioContainer2/VolumeVozBarra/MarginContainer/HBoxContainer" index="1" unique_id=3852686]
+custom_minimum_size = Vector2(134, 74)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 3
+texture = ExtResource("9")
+expand_mode = 1
+
+[node name="TextureRect3" type="TextureRect" parent="Velvoz/AspectRatioContainer2/VolumeVozBarra/MarginContainer/HBoxContainer" index="2" unique_id=1804053825]
+custom_minimum_size = Vector2(134, 74)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 3
+texture = ExtResource("9")
+expand_mode = 1
+
+[node name="TextureRect4" type="TextureRect" parent="Velvoz/AspectRatioContainer2/VolumeVozBarra/MarginContainer/HBoxContainer" index="3" unique_id=1097674909]
+custom_minimum_size = Vector2(134, 74)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 3
+texture = ExtResource("9")
+expand_mode = 1
+
+[node name="TextureRect5" type="TextureRect" parent="Velvoz/AspectRatioContainer2/VolumeVozBarra/MarginContainer/HBoxContainer" index="4" unique_id=1273495894]
+custom_minimum_size = Vector2(134, 74)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 3
+texture = ExtResource("9")
+expand_mode = 1
+
+[node name="velvoz1" type="AspectRatioContainer" parent="." index="6" unique_id=1061689847]
+layout_mode = 0
+offset_left = 379.0
+offset_top = 512.0
+offset_right = 442.0
+offset_bottom = 567.0
+
+[node name="Menos" type="TextureButton" parent="velvoz1" index="0" unique_id=788194246]
+layout_mode = 2
+focus_mode = 0
+texture_normal = ExtResource("5")
+ignore_texture_size = true
+stretch_mode = 4
+
+[node name="velvoz2" type="AspectRatioContainer" parent="." index="7" unique_id=1063377726]
+layout_mode = 0
+offset_left = 447.0
+offset_top = 512.0
+offset_right = 503.0
+offset_bottom = 566.0
+
+[node name="Mais" type="TextureButton" parent="velvoz2" index="0" unique_id=343672307]
+layout_mode = 2
+focus_mode = 0
+texture_normal = ExtResource("6")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Voltar" type="TextureButton" parent="." index="8" unique_id=1673828798]
 layout_mode = 0
 anchor_left = 0.5
 anchor_top = 1.0
@@ -153,7 +307,7 @@ offset_left = -157.0
 offset_top = -127.0
 offset_right = 157.0
 offset_bottom = -50.0
-focus_neighbor_top = NodePath("../HBoxContainer/AspectRatioContainer2/VolumeVozBarra")
+focus_neighbor_top = NodePath("../Velvoz/AspectRatioContainer2/VolumeVozBarra")
 focus_neighbor_bottom = NodePath("../HBoxContainer/AspectRatioContainer2/VolumeVozBarra")
 texture_normal = ExtResource("8")
 ignore_texture_size = true
@@ -162,6 +316,8 @@ script = ExtResource("10")
 
 [connection signal="pressed" from="AspectRatioContainer/VozMenos" to="HBoxContainer/AspectRatioContainer2/VolumeVozBarra" method="_on_menos_pressed"]
 [connection signal="pressed" from="AspectRatioContainer2/VozMais" to="HBoxContainer/AspectRatioContainer2/VolumeVozBarra" method="_on_mais_pressed"]
+[connection signal="pressed" from="velvoz1/Menos" to="Velvoz/AspectRatioContainer2/VolumeVozBarra" method="_on_menos_pressed"]
+[connection signal="pressed" from="velvoz2/Mais" to="Velvoz/AspectRatioContainer2/VolumeVozBarra" method="_on_mais_pressed"]
 [connection signal="button_down" from="Voltar" to="Voltar" method="_on_button_down"]
 [connection signal="button_up" from="Voltar" to="Voltar" method="_on_button_up"]
 [connection signal="focus_entered" from="Voltar" to="Voltar" method="_on_focus_entered"]
