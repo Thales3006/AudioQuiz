@@ -2,7 +2,7 @@
 .claude/
 build/
 
-# Large TTS binaries and models — install via Tools/sherpa-onnx/SETUP.md
+# Large TTS binaries and models — install following the README (section 1)
 Tools/sherpa-onnx/linux/
 Tools/sherpa-onnx/windows/
 Tools/sherpa-onnx/models/

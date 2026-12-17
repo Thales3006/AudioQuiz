@@ -1,57 +1,177 @@
 # Áudio Quiz
 
-Jogo de quiz acessível para estudantes com deficiência visual, desenvolvido em Godot 4.7.
-A fala é gerada localmente pelo motor **sherpa-onnx** com o modelo VITS pt-BR Faber — sem
-internet, sem serviço externo.
+Jogo de quiz **acessível para estudantes cegos e com baixa visão**, desenvolvido em
+**Godot 4.7** como Trabalho de Conclusão de Curso (TCC).
+
+Toda a fala do jogo é gerada **localmente** pelo motor **sherpa-onnx** com o modelo de voz
+VITS pt-BR Faber — sem internet e sem nenhum serviço externo.
+
+## Para quem é
+
+O projeto tem dois tipos de usuário, com experiências diferentes:
+
+| Usuário | Como usa | O que faz |
+|---|---|---|
+| **Professor** | Mouse + teclado, tela de edição | Cria e edita quizzes e atividades; anexa áudio, imagem e vídeo a cada pergunta |
+| **Estudante cego / baixa visão** | **Somente teclado**, sem depender da tela | Joga os quizzes ouvindo tudo narrado |
+
+### Controles do estudante
+
+| Tecla | Ação |
+|---|---|
+| **↑ / ↓** | Troca de alternativa (cada alternativa é lida em voz alta ao receber o foco) |
+| **Enter** | Confirma a resposta |
+| **F** | Repete a pergunta |
+| **J** | Lê a descrição em áudio da imagem da pergunta |
+
+Cada texto (título, enunciado, alternativas, descrição de imagem) pode ter um **áudio
+gravado** pelo professor. Quando não há gravação, o jogo usa a voz sintética.
 
 ---
 
-## Pré-requisitos
+## Índice
 
-Instale o binário do sherpa-onnx, o modelo de voz e os dados do espeak-ng seguindo o guia:
-
-```
-Tools/sherpa-onnx/SETUP.md
-```
-
-Sem esses arquivos o jogo abre, mas não produz fala. O repositório não os inclui por serem
-binários grandes — você precisa baixar uma vez e colocar nas pastas certas.
+1. [Pré-requisitos: instalar o motor de voz](#1-pré-requisitos-instalar-o-motor-de-voz)
+2. [Áudios padrão da interface](#2-áudios-padrão-da-interface)
+3. [Rodar o projeto](#3-rodar-o-projeto)
+4. [Exportar](#4-exportar)
+5. [Estrutura do projeto](#estrutura-do-projeto)
+6. [Problemas comuns](#problemas-comuns)
 
 ---
 
-## 1. Gerar os áudios padrão da interface (obrigatório)
+## 1. Pré-requisitos: instalar o motor de voz
 
-Os áudios de navegação ("Voltar", "Iniciar", "Parabéns!", etc.) ficam em `speeches/` como
-arquivos WAV pré-gerados. **Eles já estão no repositório** — você não precisa rodar nada
-para simplesmente rodar o projeto depois de clonar.
+Sem estes arquivos o jogo abre, mas **não produz fala**. Eles não estão no repositório por
+serem binários grandes (estão no `.gitignore`): é preciso baixar **uma vez** e colocar nas
+pastas certas. Tudo vem de <https://github.com/k2-fsa/sherpa-onnx> e **não precisa de Python**.
 
-Só é necessário rodar o script abaixo se:
-- Você adicionou ou alterou frases em `_SPEECH_FILES` dentro de `Scripts/ControladorAudio.gd`
-- Você quer regenerar todos os áudios com `--force` (ex.: trocou o modelo de voz)
+Crie as pastas, se ainda não existirem, a partir da raiz do projeto:
 
 ```bash
-bash Tools/sherpa-onnx/generate_speeches.sh          # pula arquivos que já existem
+mkdir -p Tools/sherpa-onnx/linux Tools/sherpa-onnx/windows Tools/sherpa-onnx/models
+```
+
+### 1.1 Binário do sherpa-onnx
+
+**Linux** — baixe `sherpa-onnx-v1.13.4-linux-x64-static.tar.bz2` em
+<https://github.com/k2-fsa/sherpa-onnx/releases/tag/v1.13.4>, extraia e copie a ferramenta de TTS:
+
+```bash
+tar xf sherpa-onnx-v1.13.4-linux-x64-static.tar.bz2
+cp sherpa-onnx-v1.13.4-linux-x64-static/bin/sherpa-onnx-offline-tts Tools/sherpa-onnx/linux/
+chmod +x Tools/sherpa-onnx/linux/sherpa-onnx-offline-tts
+```
+
+**Windows** — na mesma página de releases, baixe
+`sherpa-onnx-v1.13.4-win-x64-static-MT-Release.tar.bz2`, extraia e copie:
+
+```
+bin/sherpa-onnx-offline-tts.exe  →  Tools/sherpa-onnx/windows/sherpa-onnx-offline-tts.exe
+```
+
+### 1.2 Dados do espeak-ng (obrigatório, compartilhado por todas as vozes)
+
+```bash
+wget https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/espeak-ng-data.tar.bz2
+tar xf espeak-ng-data.tar.bz2 -C Tools/sherpa-onnx/
+```
+
+Resultado: `Tools/sherpa-onnx/espeak-ng-data/`
+
+### 1.3 Modelo de voz pt-BR
+
+Baixe `vits-piper-pt_BR-faber-medium.tar.bz2` em
+<https://github.com/k2-fsa/sherpa-onnx/releases/tag/tts-models> e extraia:
+
+```bash
+tar xf vits-piper-pt_BR-faber-medium.tar.bz2 -C Tools/sherpa-onnx/models/
+```
+
+Resultado: `Tools/sherpa-onnx/models/vits-piper-pt_BR-faber-medium/` contendo
+`*.onnx`, `tokens.txt` e `*.json`.
+
+### 1.4 Como deve ficar
+
+```
+Tools/sherpa-onnx/
+├── linux/
+│   └── sherpa-onnx-offline-tts
+├── windows/
+│   └── sherpa-onnx-offline-tts.exe
+├── espeak-ng-data/
+└── models/
+    └── vits-piper-pt_BR-faber-medium/
+        ├── pt_BR-faber-medium.onnx
+        ├── pt_BR-faber-medium.onnx.json
+        └── tokens.txt
+```
+
+### 1.5 Testar pelo terminal
+
+Se isto tocar a frase, a instalação está correta:
+
+```bash
+Tools/sherpa-onnx/linux/sherpa-onnx-offline-tts \
+  --vits-model=Tools/sherpa-onnx/models/vits-piper-pt_BR-faber-medium/pt_BR-faber-medium.onnx \
+  --vits-tokens=Tools/sherpa-onnx/models/vits-piper-pt_BR-faber-medium/tokens.txt \
+  --vits-data-dir=Tools/sherpa-onnx/espeak-ng-data \
+  --output-filename=/tmp/test.wav \
+  "Olá, este é um teste de voz." && aplay /tmp/test.wav
+```
+
+### 1.6 Usar outra voz (opcional)
+
+Outras vozes pt-BR disponíveis na mesma página de modelos:
+`vits-piper-pt_BR-jeff-medium`, `vits-piper-pt_BR-miro-high`, `vits-piper-pt_BR-dii-high`,
+`vits-piper-pt_BR-cadu-medium` e `vits-piper-pt_BR-edresson-low`.
+
+Para trocar de voz, ajuste `_model_path` e `_tokens_path` em `_resolve_paths()`, dentro de
+`Scripts/ControladorAudio.gd`. Depois, regenere os áudios fixos com `--force` (próxima seção).
+
+---
+
+## 2. Áudios padrão da interface
+
+Os áudios de navegação ("Voltar", "Iniciar", "Parabéns!" etc.) ficam em `speeches/` como
+arquivos WAV pré-gerados. **Eles já estão no repositório** — não é preciso rodar nada para
+simplesmente abrir o projeto depois de clonar.
+
+Só rode o script abaixo se:
+
+- você adicionou ou alterou frases em `_SPEECH_FILES`, dentro de `Scripts/ControladorAudio.gd`;
+- você quer regenerar tudo (por exemplo, depois de trocar o modelo de voz).
+
+```bash
+bash Tools/sherpa-onnx/generate_speeches.sh          # pula os arquivos que já existem
 bash Tools/sherpa-onnx/generate_speeches.sh --force  # regenera tudo
 ```
 
-Após gerar, faça commit dos arquivos `.wav` resultantes em `speeches/`.
+Depois de gerar, faça commit dos `.wav` resultantes em `speeches/`.
 
 ---
 
-## 2. Rodar o projeto
+## 3. Rodar o projeto
 
 Abra o projeto no **Godot 4.7** e pressione **F5**.
 
-O jogo pré-aquece automaticamente os arquivos TTS de todas as perguntas e respostas dos
-quizzes em segundo plano enquanto o usuário navega nos menus. O áudio de perguntas que
-ainda não foram geradas é criado na primeira vez que o quiz é jogado e armazenado em cache
-em `user://tts_cache/`.
+O jogo **pré-aquece** a fala de todas as perguntas e respostas dos quizzes em segundo
+plano enquanto a pessoa navega pelos menus. O áudio de textos ainda não gerados é criado na
+primeira vez que são necessários e guardado em cache em `user://tts_cache/`
+(no Linux: `~/.local/share/godot/app_userdata/TCC-Jogo/tts_cache/`).
+
+Para apagar esse cache (por exemplo, depois de mudar de voz):
+
+```bash
+bash Tools/sherpa-onnx/clear_cache.sh
+```
 
 ---
 
-## 3. Exportar
+## 4. Exportar
 
-Use o script `export.sh` a partir da raiz do projeto:
+Use o script `export.sh` a partir da raiz do projeto (requer o `godot` no `PATH`, ou defina a
+variável `GODOT` com o caminho do executável):
 
 ```bash
 bash export.sh          # gera Linux + Windows
@@ -59,8 +179,8 @@ bash export.sh linux    # só Linux
 bash export.sh windows  # só Windows
 ```
 
-O script exporta o PCK via Godot headless e copia automaticamente `Tools/` e `speeches/`
-para dentro da pasta do executável.
+O script exporta o PCK via Godot headless e copia automaticamente `Tools/` e `speeches/` para
+a pasta do executável. A saída vai para `../build/` (ao lado da pasta do projeto).
 
 Ou manualmente pelo editor:
 
@@ -69,8 +189,8 @@ Ou manualmente pelo editor:
 3. Copie `Tools/` para a pasta do executável.
 4. Copie `speeches/` para a pasta do executável.
 
-> `speeches/` usa `.gdignore` e **não é incluída no PCK** — precisa estar como pasta solta
-> ao lado do executável.
+> `speeches/` usa `.gdignore` e **não é incluída no PCK** — precisa estar como pasta solta ao
+> lado do executável. O jogo encontra `Tools/` automaticamente a partir do executável.
 
 ### Estrutura esperada após exportar
 
@@ -94,20 +214,49 @@ speeches/
 
 ---
 
-## Estrutura relevante do projeto
+## Estrutura do projeto
 
 ```
+Scenes/                 — telas do jogo e do editor (.tscn); a principal é Contoladores.tscn
 Scripts/
-  ControladorAudio.gd   — motor TTS: speeches/, tts_cache, fila de prewarm
+  ControladorAudio.gd   — motor de voz: speeches/, tts_cache, fila de pré-aquecimento
+  ControladorQuiz.gd    — guarda o quiz selecionado antes de jogar
+  ControladorCriacaoQuiz.gd — salva quizzes novos/editados em disco
+  QuizQuestao.gd        — tela de pergunta (navegação por teclado)
   ResourcesScripts/
-    Quiz.gd             — recurso Quiz (título, perguntas, som correto/errado)
-    Pergunta.gd         — recurso Pergunta (enunciado, alternativas, imagem)
+    Quiz.gd             — recurso Quiz (título, perguntas, som de acerto/erro)
+    Pergunta.gd         — recurso Pergunta (enunciado, alternativas, imagem e sua descrição)
     Atividade.gd        — recurso Atividade (agrupa quizzes)
 Resources/
-  Quizes/               — quizzes padrão (.tres)
-  Atividades/           — atividades padrão (.tres)
-speeches/               — WAVs pré-gerados para frases fixas da interface
+  Quizes/               — quizzes que acompanham o jogo (.tres)
+  Atividades/           — atividades que acompanham o jogo (.tres)
+speeches/               — WAVs pré-gerados das frases fixas da interface
 Tools/sherpa-onnx/
   generate_speeches.sh  — gera/regenera speeches/
-  SETUP.md              — instruções para instalar o motor de voz
+  clear_cache.sh        — apaga o cache de fala dinâmica
+export.sh               — exporta Linux e Windows
 ```
+
+**Onde ficam os quizzes**
+
+- `res://Resources/` — conteúdo que vem com o jogo.
+- `user://Resources/Quizes/` e `user://Resources/Atividades/` — conteúdo criado pelo professor
+  em tempo de execução.
+
+**Como a fala funciona**
+
+1. Frases fixas da interface saem direto de `speeches/<nome>.wav` (instantâneo).
+2. Textos dinâmicos (conteúdo dos quizzes) são buscados em `user://tts_cache/` pelo MD5 do
+   texto; se não existirem, o `sherpa-onnx-offline-tts` é chamado para gerá-los.
+3. Se a pergunta tiver áudio gravado pelo professor, ele tem prioridade sobre a voz sintética.
+
+---
+
+## Problemas comuns
+
+| Sintoma | Causa provável |
+|---|---|
+| O jogo abre mas fica mudo | Falta o binário, o modelo ou o `espeak-ng-data` — refaça a [seção 1](#1-pré-requisitos-instalar-o-motor-de-voz) e rode o teste 1.5 |
+| Frases fixas da interface não tocam | Pasta `speeches/` ausente ou fora do lugar (no jogo exportado ela fica **solta** ao lado do executável) |
+| Voz continua a antiga depois de trocar o modelo | Cache antigo — rode `clear_cache.sh` e `generate_speeches.sh --force` |
+| `Permission denied` ao gerar fala no Linux | Falta `chmod +x` no `sherpa-onnx-offline-tts` |
