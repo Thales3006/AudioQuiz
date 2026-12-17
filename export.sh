@@ -8,7 +8,7 @@ TOOLS_DIR="$PROJECT_DIR/Tools/sherpa-onnx"
 
 linux() {
     local out="$BUILD_DIR/linux"
-    mkdir -p "$out"
+    mkdir -p "$out/Tools/sherpa-onnx"
     "$GODOT" --headless --export-release "Linux" "$out/Audio_Quiz-linux_x64.x86_64"
     cp -r "$TOOLS_DIR/linux"  "$out/Tools/sherpa-onnx/"
     cp -r "$TOOLS_DIR/models" "$out/Tools/sherpa-onnx/"
@@ -18,7 +18,7 @@ linux() {
 
 windows() {
     local out="$BUILD_DIR/windows"
-    mkdir -p "$out"
+    mkdir -p "$out/Tools/sherpa-onnx"
     "$GODOT" --headless --export-release "Windows" "$out/Audio_Quiz-windows_x64.exe"
     cp -r "$TOOLS_DIR/windows" "$out/Tools/sherpa-onnx/"
     cp -r "$TOOLS_DIR/models"  "$out/Tools/sherpa-onnx/"
