@@ -6,6 +6,11 @@ PROJECT_DIR="$(cd "$(dirname "$0")" && pwd)"
 BUILD_DIR="$PROJECT_DIR/../build"
 TOOLS_DIR="$PROJECT_DIR/Tools/sherpa-onnx"
 
+# speeches/*.wav are build artifacts (not versioned): generate any that are missing.
+generate_speeches() {
+    bash "$TOOLS_DIR/generate_speeches.sh"
+}
+
 linux() {
     local out="$BUILD_DIR/linux"
     mkdir -p "$out/Tools/sherpa-onnx"
@@ -27,8 +32,8 @@ windows() {
 }
 
 case "${1:-all}" in
-    linux)   linux ;;
-    windows) windows ;;
-    all)     linux; windows ;;
+    linux)   generate_speeches; linux ;;
+    windows) generate_speeches; windows ;;
+    all)     generate_speeches; linux; windows ;;
     *)       echo "Usage: $0 [linux|windows|all]"; exit 1 ;;
 esac

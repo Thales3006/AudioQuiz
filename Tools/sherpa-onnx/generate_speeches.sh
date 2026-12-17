@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Generates pre-baked WAV files for all static UI phrases.
-# Output: speeches/ directory in project root — commit these to git so they ship with the game.
+# Output: speeches/ directory in project root. These WAVs are build artifacts: they are NOT
+# versioned (see .gitignore). export.sh runs this script before exporting.
 # Dynamic content (quiz questions, activity text) continues to use user://tts_cache at runtime.
 #
 # Usage:

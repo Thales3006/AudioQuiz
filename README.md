@@ -140,27 +140,41 @@ Para trocar de voz, ajuste `_model_path` e `_tokens_path` em `_resolve_paths()`,
 
 ## 2. Áudios padrão da interface
 
-Os áudios de navegação ("Voltar", "Iniciar", "Parabéns!" etc.) ficam em `speeches/` como
-arquivos WAV pré-gerados. **Eles já estão no repositório** — não é preciso rodar nada para
-simplesmente abrir o projeto depois de clonar.
+Os áudios de navegação ("Voltar", "Iniciar", "Parabéns!", descrição de cada tela etc.) ficam
+em `speeches/` como arquivos WAV **pré-gerados**. Eles são **artefatos de build**, como um
+binário compilado: **não são versionados** (`speeches/*.wav` está no `.gitignore`) e **você
+precisa gerá-los** depois de clonar o projeto — e de novo sempre que as frases mudarem.
 
-Só rode o script abaixo se:
+> ⚠️ Não remova `speeches/*.wav` do `.gitignore` nem faça commit desses arquivos. A fonte da
+> verdade são as frases em `Tools/sherpa-onnx/generate_speeches.sh` e `_SPEECH_FILES`, em
+> `Scripts/ControladorAudio.gd`; os `.wav` são consequência delas.
 
-- você adicionou ou alterou frases em `_SPEECH_FILES`, dentro de `Scripts/ControladorAudio.gd`;
-- você quer regenerar tudo (por exemplo, depois de trocar o modelo de voz).
+**Pré-requisito:** o motor de voz da [seção 1](#1-pré-requisitos-instalar-o-motor-de-voz)
+instalado. O script usa o binário do **Linux** (em Windows, use o WSL).
 
 ```bash
-bash Tools/sherpa-onnx/generate_speeches.sh          # pula os arquivos que já existem
+bash Tools/sherpa-onnx/generate_speeches.sh          # gera só os que ainda não existem
 bash Tools/sherpa-onnx/generate_speeches.sh --force  # regenera tudo
 ```
 
-Depois de gerar, faça commit dos `.wav` resultantes em `speeches/`.
+Rode isso:
+
+- **uma vez depois de clonar**, antes do primeiro F5;
+- quando você adicionar ou alterar frases (no script e em `_SPEECH_FILES`) — gere de novo;
+- com `--force`, quando trocar o modelo de voz.
+
+O `export.sh` já roda esse script antes de exportar, então a build sempre sai com os áudios.
+Se você exportar **pelo editor**, rode o script antes.
+
+Sem esses arquivos o jogo ainda funciona, mas as frases fixas ficam mudas até serem geradas
+em segundo plano na primeira abertura — o que é ruim para quem depende só do áudio.
 
 ---
 
 ## 3. Rodar o projeto
 
-Abra o projeto no **Godot 4.7** e pressione **F5**.
+Com o motor de voz instalado (seção 1) e os áudios gerados (seção 2), abra o projeto no
+**Godot 4.7** e pressione **F5**.
 
 O jogo **pré-aquece** a fala de todas as perguntas e respostas dos quizzes em segundo
 plano enquanto a pessoa navega pelos menus. O áudio de textos ainda não gerados é criado na
@@ -186,11 +200,12 @@ bash export.sh linux    # só Linux
 bash export.sh windows  # só Windows
 ```
 
-O script exporta o PCK via Godot headless e copia automaticamente `Tools/` e `speeches/` para
-a pasta do executável. A saída vai para `../build/` (ao lado da pasta do projeto).
+O script gera os áudios fixos que faltarem (seção 2), exporta o PCK via Godot headless e copia
+automaticamente `Tools/` e `speeches/` para a pasta do executável. A saída vai para `../build/` (ao lado da pasta do projeto).
 
 Ou manualmente pelo editor:
 
+0. Rode `bash Tools/sherpa-onnx/generate_speeches.sh` (seção 2).
 1. **Projeto → Exportar** → selecione o preset (**Linux** ou **Windows**).
 2. Clique em **Exportar projeto**.
 3. Copie `Tools/` para a pasta do executável.
@@ -237,7 +252,7 @@ Scripts/
 Resources/
   Quizes/               — quizzes que acompanham o jogo (.tres)
   Atividades/           — atividades que acompanham o jogo (.tres)
-speeches/               — WAVs pré-gerados das frases fixas da interface
+speeches/               — WAVs das frases fixas da interface (gerados, não versionados)
 Tools/sherpa-onnx/
   generate_speeches.sh  — gera/regenera speeches/
   clear_cache.sh        — apaga o cache de fala dinâmica
@@ -264,6 +279,6 @@ export.sh               — exporta Linux e Windows
 | Sintoma | Causa provável |
 |---|---|
 | O jogo abre mas fica mudo | Falta o binário ou o modelo — refaça a [seção 1](#1-pré-requisitos-instalar-o-motor-de-voz) e rode o teste 1.4 |
-| Frases fixas da interface não tocam | Pasta `speeches/` ausente ou fora do lugar (no jogo exportado ela fica **solta** ao lado do executável) |
+| Frases fixas da interface não tocam | Os WAVs de `speeches/` não foram gerados — rode `generate_speeches.sh` (seção 2). No jogo exportado, a pasta fica **solta** ao lado do executável |
 | Voz continua a antiga depois de trocar o modelo | Cache antigo — rode `clear_cache.sh` e `generate_speeches.sh --force` |
 | `Permission denied` ao gerar fala no Linux | Falta `chmod +x` no `sherpa-onnx-offline-tts` |
