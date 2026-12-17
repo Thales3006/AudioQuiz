@@ -18,6 +18,19 @@ script/source = "extends Control
 
 func _ready():
 	get_tree().get_root().get_child(0).get_node(\"ControladorAudio\").begin_scene()
+	call_deferred(\"_announce\")
+
+func _announce():
+	var ca = get_tree().get_root().get_child(0).get_node(\"ControladorAudio\")
+	ca.say_blocking(\"Tela de opções. Há dois controles: Volume da voz e Velocidade da voz, cada um mostrado como uma barra de cinco níveis. Use as setas esquerda e direita para ajustar. Na parte inferior há o botão Voltar.\")
+	await ca.tts_finished
+	if not is_instance_valid(self):
+		return
+	ca.say_blocking(\"Você selecionou:\")
+	await ca.tts_finished
+	if not is_instance_valid(self):
+		return
+	$HBoxContainer/AspectRatioContainer2/VolumeVozBarra.grab_focus()
 "
 
 [sub_resource type="FontFile" id="FontFile_s84ma"]
@@ -97,7 +110,7 @@ focus_neighbor_bottom = NodePath("../../../Velvoz/AspectRatioContainer2/VolumeVo
 texture = ExtResource("4")
 expand_mode = 1
 script = ExtResource("5_iibdo")
-grabFocusOnReady = true
+grabFocusOnReady = false
 buttonMenos = NodePath("../../../AspectRatioContainer/VozMenos")
 buttonMais = NodePath("../../../AspectRatioContainer2/VozMais")
 

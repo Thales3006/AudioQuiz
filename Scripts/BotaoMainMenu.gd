@@ -7,8 +7,10 @@ extends TextureButton
 
 
 # Called when the node enters the scene tree for the first time.
+# Note: initial focus is granted explicitly by the Opcoes scene's _announce() so the
+# screen starts on "Volume da voz", not on this back button.
 func _ready():
-	self.grab_focus()
+	pass
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

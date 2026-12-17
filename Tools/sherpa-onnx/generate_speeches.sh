@@ -102,11 +102,14 @@ gen "Voltar" "voltar"
 gen "Selecionado: Voltar" "selecionado_voltar"
 gen "Pressione Enter para voltar." "pressione_enter_voltar"
 gen "Seleção atual:" "selecao_atual"
+gen "Você selecionou:" "voce_selecionou"
 
 # ── Quiz gameplay ──────────────────────────────────────────────────────────────
 gen "Iniciando quiz. Setas cima e baixo para trocar de alternativa." "iniciando_quiz_setas"
+gen "Iniciando quiz." "iniciando_quiz"
+gen "Setas cima e baixo para trocar de alternativa." "setas_trocar_alternativa"
 gen "Enter para responder." "enter_responder"
-gen "F para repetir a pergunta." "f_repetir_pergunta"
+gen "Tecla F para repetir a pergunta." "f_repetir_pergunta"
 gen "Caso a pergunta tenha uma imagem, J para ouvir a sua descrição." "j_descricao_imagem"
 gen "Parabéns! Você acertou!" "parabens_acertou"
 gen "Incorreto. A alternativa correta é:" "incorreto_alternativa_correta"
@@ -139,6 +142,26 @@ gen $'jogo apresentado como parte do trabalho de conclusão de curso "AUDIOQUIZ:
 gen "Abrindo seleção de arquivo" "abrindo_selecao_arquivo"
 gen "Escolher áudio do título" "escolher_audio_titulo"
 gen "Campo: título do quiz" "campo_titulo_quiz"
+
+# ── Question image description prefix ────────────────────────────────────────────
+gen "Ilustração da pergunta:" "ilustracao_pergunta"
+gen "Atenção para as instruções:" "atencao_instrucoes"
+
+# ── Alternative prefixes (full question read-through) ────────────────────────────
+gen "Alternativa 1" "alternativa_1"
+gen "Alternativa 2" "alternativa_2"
+gen "Alternativa 3" "alternativa_3"
+gen "Alternativa 4" "alternativa_4"
+
+# ── Per-scene layout descriptions ───────────────────────────────────────────────
+gen "Tela do menu principal. O fundo tem um gradiente roxo. O título principal fica à esquerda e, à direita, quatro botões amarelos empilhados na vertical: Iniciar, Opções, Sobre e Sair." "desc_menu_principal"
+gen "Tela de escolha. Ao centro há dois botões amarelos: Escolher quiz e Escolher atividade. Na parte inferior há o botão Voltar." "desc_escolha_quiz_atividade"
+gen "Tela de seleção de quiz. Os quizzes aparecem em uma grade de três colunas; cada item mostra a imagem de capa e o título. Use as setas para navegar e Enter para começar. Na parte inferior há o botão Voltar." "desc_selecao_quiz"
+gen "Tela de seleção de atividade. As atividades aparecem em uma grade de três colunas; cada item mostra a imagem de capa e o título. Use as setas para navegar e Enter para começar. Na parte inferior há o botão Voltar." "desc_selecao_atividade"
+gen "Tela de pergunta. No topo aparece o enunciado e uma imagem de ilustração. Abaixo ficam as alternativas empilhadas na vertical." "desc_pergunta"
+gen "Tela de resultado. Ao centro aparece a sua pontuação. Na parte inferior há o botão Voltar, que retorna ao menu principal." "desc_resultado"
+gen "Tela de opções. Há dois controles: Volume da voz e Velocidade da voz, cada um mostrado como uma barra de cinco níveis. Use as setas esquerda e direita para ajustar. Na parte inferior há o botão Voltar." "desc_opcoes"
+gen "Tela Sobre." "desc_sobre"
 
 echo ""
 WAV_COUNT=$(find "$OUT" -maxdepth 1 -name '*.wav' | wc -l)

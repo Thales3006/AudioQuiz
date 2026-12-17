@@ -12,7 +12,12 @@ func _ready():
 	call_deferred(\"_announce\")
 
 func _announce():
-	get_tree().get_root().get_child(0).get_node(\"ControladorAudio\").say(\"Seleção atual: Escolher quiz.\")
+	var ca = get_tree().get_root().get_child(0).get_node(\"ControladorAudio\")
+	ca.say_blocking(\"Tela de escolha. Ao centro há dois botões amarelos: Escolher quiz e Escolher atividade. Na parte inferior há o botão Voltar.\")
+	await ca.tts_finished
+	if not is_instance_valid(self):
+		return
+	ca.say(\"Seleção atual: Escolher quiz.\")
 "
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_jbixl"]

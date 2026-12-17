@@ -60,6 +60,10 @@ func _announce() -> void:
 	var grid = $TextureRect/ScrollContainer/GridContainer
 	var audio = get_tree().get_root().get_child(0).get_node("ControladorAudio")
 	audio.get_node("AudioStreamPlayer").stop()
+	audio.say_blocking("Tela de seleção de atividade. As atividades aparecem em uma grade de três colunas; cada item mostra a imagem de capa e o título. Use as setas para navegar e Enter para começar. Na parte inferior há o botão Voltar.")
+	await audio.tts_finished
+	if not is_instance_valid(self):
+		return
 	if grid.get_child_count() > 0:
 		audio.say("Selecione uma atividade para iniciar. Seleção atual:")
 		if audio.tts_available:
