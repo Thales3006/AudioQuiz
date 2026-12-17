@@ -31,12 +31,25 @@ gravado** pelo professor. Quando não há gravação, o jogo usa a voz sintétic
 
 ## Índice
 
+0. [Ferramentas necessárias](#0-ferramentas-necessárias)
 1. [Pré-requisitos: instalar o motor de voz](#1-pré-requisitos-instalar-o-motor-de-voz)
 2. [Áudios padrão da interface](#2-áudios-padrão-da-interface)
 3. [Rodar o projeto](#3-rodar-o-projeto)
 4. [Exportar](#4-exportar)
 5. [Estrutura do projeto](#estrutura-do-projeto)
 6. [Problemas comuns](#problemas-comuns)
+
+---
+
+## 0. Ferramentas necessárias
+
+- **Godot 4.7** (versão estável) — <https://godotengine.org/download>.
+- **Modelos de exportação do Godot 4.7** (*export templates*), só se for exportar: no editor,
+  **Editor → Gerenciar modelos de exportação → Baixar e instalar**. Sem eles a exportação falha.
+- **Bash, `tar` e `wget`** para os scripts `.sh`. No Linux já vêm instalados. No Windows, use
+  o **WSL** ou o **Git Bash** (ou exporte pelo editor e baixe os arquivos à mão).
+- Para o script `export.sh`, o executável do Godot precisa estar no `PATH` com o nome `godot`.
+  Se o seu tem outro nome ou caminho, informe-o assim: `GODOT=/caminho/do/godot bash export.sh`.
 
 ---
 
@@ -70,16 +83,7 @@ chmod +x Tools/sherpa-onnx/linux/sherpa-onnx-offline-tts
 bin/sherpa-onnx-offline-tts.exe  →  Tools/sherpa-onnx/windows/sherpa-onnx-offline-tts.exe
 ```
 
-### 1.2 Dados do espeak-ng (obrigatório, compartilhado por todas as vozes)
-
-```bash
-wget https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/espeak-ng-data.tar.bz2
-tar xf espeak-ng-data.tar.bz2 -C Tools/sherpa-onnx/
-```
-
-Resultado: `Tools/sherpa-onnx/espeak-ng-data/`
-
-### 1.3 Modelo de voz pt-BR
+### 1.2 Modelo de voz pt-BR
 
 Baixe `vits-piper-pt_BR-faber-medium.tar.bz2` em
 <https://github.com/k2-fsa/sherpa-onnx/releases/tag/tts-models> e extraia:
@@ -88,10 +92,10 @@ Baixe `vits-piper-pt_BR-faber-medium.tar.bz2` em
 tar xf vits-piper-pt_BR-faber-medium.tar.bz2 -C Tools/sherpa-onnx/models/
 ```
 
-Resultado: `Tools/sherpa-onnx/models/vits-piper-pt_BR-faber-medium/` contendo
-`*.onnx`, `tokens.txt` e `*.json`.
+Esse pacote **já inclui** a pasta `espeak-ng-data` (o dicionário de pronúncia), que é a que o
+jogo e os scripts usam. Não é preciso baixar o espeak-ng separadamente.
 
-### 1.4 Como deve ficar
+### 1.3 Como deve ficar
 
 ```
 Tools/sherpa-onnx/
@@ -99,15 +103,18 @@ Tools/sherpa-onnx/
 │   └── sherpa-onnx-offline-tts
 ├── windows/
 │   └── sherpa-onnx-offline-tts.exe
-├── espeak-ng-data/
 └── models/
     └── vits-piper-pt_BR-faber-medium/
+        ├── espeak-ng-data/
         ├── pt_BR-faber-medium.onnx
         ├── pt_BR-faber-medium.onnx.json
         └── tokens.txt
 ```
 
-### 1.5 Testar pelo terminal
+Você só precisa da pasta do seu sistema (`linux/` **ou** `windows/`) para jogar. Para exportar
+para os dois sistemas, precisa das duas.
+
+### 1.4 Testar pelo terminal
 
 Se isto tocar a frase, a instalação está correta:
 
@@ -115,12 +122,12 @@ Se isto tocar a frase, a instalação está correta:
 Tools/sherpa-onnx/linux/sherpa-onnx-offline-tts \
   --vits-model=Tools/sherpa-onnx/models/vits-piper-pt_BR-faber-medium/pt_BR-faber-medium.onnx \
   --vits-tokens=Tools/sherpa-onnx/models/vits-piper-pt_BR-faber-medium/tokens.txt \
-  --vits-data-dir=Tools/sherpa-onnx/espeak-ng-data \
+  --vits-data-dir=Tools/sherpa-onnx/models/vits-piper-pt_BR-faber-medium/espeak-ng-data \
   --output-filename=/tmp/test.wav \
   "Olá, este é um teste de voz." && aplay /tmp/test.wav
 ```
 
-### 1.6 Usar outra voz (opcional)
+### 1.5 Usar outra voz (opcional)
 
 Outras vozes pt-BR disponíveis na mesma página de modelos:
 `vits-piper-pt_BR-jeff-medium`, `vits-piper-pt_BR-miro-high`, `vits-piper-pt_BR-dii-high`,
@@ -256,7 +263,7 @@ export.sh               — exporta Linux e Windows
 
 | Sintoma | Causa provável |
 |---|---|
-| O jogo abre mas fica mudo | Falta o binário, o modelo ou o `espeak-ng-data` — refaça a [seção 1](#1-pré-requisitos-instalar-o-motor-de-voz) e rode o teste 1.5 |
+| O jogo abre mas fica mudo | Falta o binário ou o modelo — refaça a [seção 1](#1-pré-requisitos-instalar-o-motor-de-voz) e rode o teste 1.4 |
 | Frases fixas da interface não tocam | Pasta `speeches/` ausente ou fora do lugar (no jogo exportado ela fica **solta** ao lado do executável) |
 | Voz continua a antiga depois de trocar o modelo | Cache antigo — rode `clear_cache.sh` e `generate_speeches.sh --force` |
 | `Permission denied` ao gerar fala no Linux | Falta `chmod +x` no `sherpa-onnx-offline-tts` |
